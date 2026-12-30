@@ -1,0 +1,20 @@
+// ============================================================
+//  這一篇新的音效和音樂（原創曲）：都小小聲、輕輕的，像半夜踮著腳走路
+// ============================================================
+const addSfx = (k, gap, fn) => { SOUNDS[k] = [gap, fn]; SFX[k] = () => { const n = performance.now(); if (n - (sfxLast[k] || 0) < gap) return; sfxLast[k] = n; fn(); }; };
+addSfx('hoot', 260, () => { tone(620, 0.12, 'sine', 0.05, 0.9); tone(520, 0.16, 'sine', 0.05, 0.9, 0.13); }); addSfx('door', 120, () => { tone(170, 0.16, 'triangle', 0.09, 0.7); noise(0.08, 0.06, 500, 0.12); }); addSfx('swish', 80, () => noise(0.24, 0.08, 1700)); addSfx('puff', 80, () => noise(0.28, 0.07, 900)); addSfx('lit', 80, () => { noise(0.18, 0.05, 3000); tone(440, 0.25, 'triangle', 0.05, 1.6); });
+addSfx('boing', 80, () => { tone(210, 0.22, 'triangle', 0.1, 2.4); tone(330, 0.14, 'sine', 0.05, 1.6, 0.12); }); addSfx('cp', 200, () => [784, 1047].forEach((f, i) => tone(f, 0.2, 'triangle', 0.05, 0, i * 0.09))); addSfx('step', 120, () => { noise(0.07, 0.07, 500); tone(120, 0.07, 'sine', 0.07, 0.7); });
+addSfx('huh', 200, () => { tone(520, 0.09, 'triangle', 0.075, 1.15); tone(740, 0.16, 'triangle', 0.075, 1.25, 0.1); }); addSfx('alert', 200, () => { [880, 1175].forEach((f, i) => tone(f, 0.14, 'square', 0.05, 1.05, i * 0.07)); tone(660, 0.3, 'triangle', 0.08, 1.4, 0.14); }); addSfx('lost', 200, () => { tone(560, 0.14, 'triangle', 0.06, 0.85); tone(420, 0.24, 'triangle', 0.06, 0.8, 0.14); });
+addSfx('meow', 300, () => { tone(620, 0.16, 'triangle', 0.075, 1.5); tone(880, 0.24, 'triangle', 0.075, 0.62, 0.15); }); addSfx('purr', 600, () => { for (let i = 0; i < 6; i++) tone(88, 0.06, 'triangle', 0.07, 0.9, i * 0.075); tone(740, 0.16, 'sine', 0.04, 1.3, 0.1); }); addSfx('caught', 600, () => { tone(700, 0.18, 'triangle', 0.08, 1.4); tone(980, 0.28, 'triangle', 0.08, 0.55, 0.17); [392, 330, 262].forEach((f, i) => tone(f, 0.22, 'triangle', 0.07, 0, 0.45 + i * 0.14)); });
+addSfx('warn', 300, () => { tone(392, 0.16, 'square', 0.035); tone(370, 0.24, 'square', 0.035, 0, 0.17); }); addSfx('clear', 800, () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.3, 'triangle', 0.1, 0, i * 0.11)));
+Object.assign(TRACKS, {
+  // 標題：月亮下的寶庫，三拍子的感覺
+  vault: { bpm: 96, lead: 'triangle', leadVol: 0.07, len: 2.2, padVol: 0.02, bassType: 'sine', bassVol: 0.09, bassPat: [0, 3, 6], chords: [[62, 65, 69], [58, 62, 65], [55, 58, 62], [57, 61, 64]], bass: [38, 46, 43, 45], mel: [81, 0, 0, 77, 0, 0, 74, 0, 82, 0, 0, 77, 0, 0, 74, 0, 79, 0, 0, 74, 0, 0, 70, 0, 76, 0, 73, 0, 69, 0, 0, 0], kick: [0], hat: [3, 6] },
+  // 潛入：撥弦的低音，踮著腳
+  sneak: { bpm: 104, lead: 'triangle', leadVol: 0.05, len: 0.8, padVol: 0.012, bassType: 'triangle', bassVol: 0.1, bassPat: [0, 2, 3, 5, 6], chords: [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]], bass: [33, 41, 38, 40], mel: [0, 0, 76, 0, 0, 75, 76, 0, 0, 0, 72, 0, 0, 69, 0, 0, 0, 0, 74, 0, 0, 73, 74, 0, 0, 71, 0, 68, 0, 0, 0, 0], hat: [2, 6] },
+  // 拿到寶物以後：多一點鼓，回家的路
+  home: { bpm: 116, lead: 'triangle', leadVol: 0.058, len: 0.9, padVol: 0.014, bassType: 'triangle', bassVol: 0.1, bassPat: [0, 2, 3, 5, 6], chords: [[57, 60, 64], [60, 64, 67], [53, 57, 60], [55, 59, 62]], bass: [33, 36, 41, 43], mel: [76, 0, 81, 0, 79, 76, 0, 0, 79, 0, 76, 0, 72, 0, 74, 0, 77, 0, 76, 0, 72, 0, 69, 0, 74, 0, 71, 0, 74, 79, 0, 0], kick: [0, 4], hat: [2, 6] },
+  chase: { bpm: 156, lead: 'square', leadVol: 0.03, len: 0.9, padVol: 0.012, bassType: 'triangle', bassVol: 0.1, bassPat: ALL8, bassOct: true, chords: [[57, 60, 64], [58, 62, 65], [57, 60, 64], [56, 59, 62]], bass: [45, 46, 45, 44], mel: [81, 0, 84, 81, 0, 80, 81, 0, 82, 0, 86, 82, 0, 81, 82, 0, 81, 0, 84, 81, 0, 76, 0, 0, 80, 0, 83, 80, 0, 76, 74, 0], kick: [0, 2, 4, 6], snare: [2, 6], hat: ALL8 },
+  // 夢遊：慢慢的搖籃曲
+  walk: { bpm: 80, lead: 'sine', leadVol: 0.085, len: 2.6, padVol: 0.024, bassType: 'sine', bassVol: 0.09, bassPat: [0, 4], chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], bass: [36, 45, 41, 43], mel: [79, 0, 76, 0, 72, 0, 76, 0, 77, 0, 76, 0, 72, 0, 0, 0, 81, 0, 77, 0, 72, 0, 77, 0, 79, 0, 74, 0, 71, 0, 0, 0], hat: [4] },
+});

@@ -51,7 +51,7 @@ function moveBody(L, P, dx, dy) {
 // ---------- 現在按下去會做什麼 ----------
 function actionOf(G) {
   const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
-  if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 20); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
+  if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 34); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
   L.candles.forEach((c, i) => add(c.x, c.y, { k: 'fire', i, n: G.fire[i] ? '吹熄' : '點亮' })); L.chests.forEach((c, i) => { if (!G.opened[i]) add(c.x, c.y, { k: 'chest', i, n: '打開' }); }); return b;
 }
 function doAction(G) {
@@ -66,7 +66,9 @@ function setCp(G, i) { if (G.cp === i) return; G.cp = i; G.seg = 0; note(G, 'cp'
 // ---------- 毛線球 ----------
 // 往 (ax, ay) 丟，看會落在哪裡：碰到牆或高的東西就停，落點一定是走得到的地方
 function landing(G, ax, ay) {
-  const P = G.P, m = Math.hypot(ax, ay) || 1, k = clamp(m, 0.25, 1), dx = ax / m, dy = ay / m, max = Math.min(SPELLS.yarn.far * TS * k, castRay(G.L.opaque, P.x, P.y, dx, dy, 9999) - 20); for (let d = max; d > 20; d -= 8) { const x = P.x + dx * d, y = P.y + dy * d; if (freeAt(G.L, x, y) && !hits(G.L, x, y)) return { x, y }; } return { x: P.x, y: P.y };
+  const P = G.P, m = Math.hypot(ax, ay) || 1, k = clamp(m, 0.25, 1), dx = ax / m, dy = ay / m, wall = castRay(G.L.opaque, P.x, P.y, dx, dy, 9999) - 20, max = Math.min(SPELLS.yarn.far * TS * k, wall);
+  // 落在桌子上就滾下來：找離那裡最近、走得到的地方（可以滾遠一點，也可以近一點）
+  for (let q = 0; q < Math.max(max, 260); q += 8) for (const d of q ? [max + q, max - q] : [max]) { if (d < 20 || d > wall || d > max + 230) continue; const x = P.x + dx * d, y = P.y + dy * d; if (freeAt(G.L, x, y) && !hits(G.L, x, y)) return { x, y }; } return { x: P.x, y: P.y };
 }
 const FACES = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 };
 function throwYarn(G, v) {
