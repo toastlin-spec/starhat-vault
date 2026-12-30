@@ -29,7 +29,7 @@ const FLOORS = [
   { n: '鏡子書房', sub: '月光會轉彎', song: 'sneak', gain: '', open: false },
   { n: '月光寶庫', sub: '寶物最多的地方', song: 'sneak', gain: '', open: false },
 ];
-const GAINS = { vase: ['變花瓶', '變成一個花瓶，不動就不會被懷疑。走動的花瓶，小貓會覺得怪怪的'] };
+const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'] };
 // 寶物：名字、主人、拿到時咕咕說的話
 const TREASURES = {
   cup: { n: '師父的茶杯', who: 'master' },

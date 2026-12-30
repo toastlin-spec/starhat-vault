@@ -47,9 +47,9 @@ function drawHouse() {
 // ---------- 怎麼玩 ----------
 function drawHelp() {
   layer(); if (UI.helpBack === 'play' && X) drawStage(); else nightBack(); veil(0.5); const w = Math.min(1080, W - 40), x = W / 2 - w / 2, tc = G7.touch; card(x, 16, w, H - 32); txt('怎麼玩', W / 2, 54, 34, '#7a4fe0'); const can = G7.S && spellsOf(beatOf(G7.S)).vase, R = [
-    [(a, b) => drawMage(a, b + 30, 0.6, WIZ_PAL, { face: 'right', t: T, step: T * 8 }), '走、跑', tc ? '左手按住滑動就會走。按住「跑」比較快，可是小貓會聽到' : '方向鍵或 WASD，也可以用滑鼠按住地板。按 Shift 用跑的，小貓會聽到'],
+    [(a, b) => drawMage(a, b + 36, 0.5, WIZ_PAL, { face: 'right', t: T, step: T * 8 }), '走、跑', tc ? '左手按住滑動就會走。按住「跑」比較快，可是小貓會聽到' : '方向鍵或 WASD，也可以用滑鼠按住地板。按 Shift 用跑的，小貓會聽到'],
     [(a, b) => { ctx.beginPath(); ctx.moveTo(a - 40, b); ctx.arc(a - 40, b, 84, -0.42, 0.42); ctx.closePath(); ctx.fillStyle = 'rgba(255,206,120,.55)'; ctx.fill(); ctx.beginPath(); ctx.moveTo(a - 40, b); ctx.arc(a - 40, b, 50, -0.42, 0.42); ctx.closePath(); ctx.fillStyle = 'rgba(255,128,24,.8)'; ctx.fill(); drawCat(a - 40, b + 20, 1, { face: 'right', t: T, cap: 1 }); }, '小貓的眼睛', '深橘色走進去就會被看到。淺橘色是遠的地方，站在亮處才會被看到'],
-    [(a, b) => at0(a, b + 34, () => { ctx.translate(-30, 0); wardrobe(60, 40, { in: 1, look: Math.round(Math.sin(T)) }); }, { s: 0.68 }), '衣櫃', `走到前面按${tc ? '「躲進去」' : '空白鍵'}。被小貓叼走，也會回到最後看到的衣櫃`],
+    [(a, b) => at0(a, b + 34, () => { ctx.translate(-30, 0); wardrobe(60, 40, { in: 1, look: Math.round(Math.sin(T)) }); }, { s: 0.68 }), '衣櫃', `走到前面按${tc ? '「躲進去」' : '空白鍵'}。被小貓叼走，會回到最後躲過的衣櫃`],
     [(a, b) => { at0(a - 22, b + 32, () => windowArt(-64, 0, 0.5 + Math.sin(T * 1.5) * 0.5, T), { s: 0.5 }); rrect(a + 20, b - 6, 10, 30, 3); fillStroke('#fff8e8', 3); flame(a + 25, b - 4, 0.6); }, '月光和蠟燭', `按${tc ? '大按鈕' : '空白鍵'}拉窗簾、吹蠟燭，那裡就變暗了`],
     [(a, b) => yarnAt(a, b, 24, T), '毛線球', tc ? '點一下往前丟。按住再拖，可以選丟到哪裡。小貓會跑去玩' : '按 1 往前丟，按住可以看到會丟到哪裡。小貓會跑去玩'],
     can ? [(a, b) => at0(a, b + 34, () => vaseArt(), { s: 0.58 }), '變花瓶', `按${tc ? '「變花瓶」' : ' 2'}。站著不動，小貓就以為你是花瓶`] : [(a, b) => { fishAt(a, b, 1.7); }, '三個印章', '拿到寶物、找到 3 條小魚乾、一次都沒被叼走']];
