@@ -20,6 +20,8 @@ const stampsOf = S => Object.values(S.lv).reduce((a, o) => a + bitsOf(o.s), 0);
 const fishOf = S => LEVELS.filter(l => !l.boss).reduce((a, l) => a + bitsOf((S.lv[l.id] || {}).f || 0), 0);
 const doneOf = S => LEVELS.filter(l => S.lv[l.id] && S.lv[l.id].c).length;
 const beatOf = S => { let k = 0; while (k < 5 && S.lv[`${k + 1}-4`] && S.lv[`${k + 1}-4`].c) k++; return k; };          // 連續走完幾層（最後的夢遊關過了才算）
+// 這一關能用的魔法：學會的，加上到這一層應該會的（家長全部打開時也不會缺）
+const spellsFor = (S, id) => spellsOf(Math.max(beatOf(S), LV[id].f));
 const idxOf = id => LEVELS.findIndex(l => l.id === id);
 // 前一關過了才能玩下一關；家長可以全部打開
 function levelOpen(S, id) { const i = idxOf(id); if (i <= 0 || S.all) return i >= 0; const p = S.lv[LEVELS[i - 1].id]; return !!(p && p.c); }

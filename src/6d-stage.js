@@ -4,7 +4,7 @@
 let X = null;                          // 正在玩的這一關：{ id, L, G, cam, fx, ... }
 const PADB = 104;                      // 手機時，下面多留一點，角落才不會被按鈕擋住
 function openLevel(id, S) {
-  const L = getLevel(id), o = S.lv[id] || {}; X = { id, L, G: newGame(L, { diff: S.diff, spells: spellsOf(beatOf(S)), fish: o.f || 0, chest: !!o.o || !S.cfg.quiz }), cam: null, fx: [], shut: null, done: 0, t: 0, pop: 0, tre: 0, aim: null, cpT: 9, heads: {}, lit: '', litF: [], old: S.lv[id] ? S.lv[id].s : 0 }; X.shut = X.G.moon.map(m => m ? 0 : 1); V.parts.length = 0; snapCam();
+  const L = getLevel(id), o = S.lv[id] || {}; X = { id, L, G: newGame(L, { diff: S.diff, spells: spellsFor(S, id), fish: o.f || 0, chest: !!o.o || !S.cfg.quiz }), cam: null, fx: [], shut: null, done: 0, t: 0, pop: 0, tre: 0, aim: null, cpT: 9, heads: {}, lit: '', litF: [], old: S.lv[id] ? S.lv[id].s : 0 }; X.shut = X.G.moon.map(m => m ? 0 : 1); V.parts.length = 0; snapCam();
 }
 const viewH = () => H;
 function camTo() { const P = X.G.P, L = X.L, b = G7.touch ? PADB : 0, lim = (v, len, size, more) => len + more <= size ? (len - size) / 2 : clamp(v, 0, len + more - size); let tx = P.x, ty = P.y - 30; if (L.walk && X.G.king) { const K = X.G.king, d = dist(K, P); if (d < 560) { tx = lerp(P.x, K.x, 0.3); ty = lerp(P.y - 30, K.y - 30, 0.25); } } return { x: lim(tx - W / 2, L.pw, W, 0), y: lim(ty - H / 2 - 10, L.ph, H, b) }; }
