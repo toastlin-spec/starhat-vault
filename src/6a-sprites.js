@@ -70,7 +70,7 @@ function drawBartonW(x, y, s, o) {
   else { ell(0, -24, 19, 17); fillStroke('#b4713f', 3.5); ctx.beginPath(); ctx.moveTo(-18, -17); ctx.quadraticCurveTo(0, -12, 18, -17); ctx.lineWidth = 5; ctx.strokeStyle = '#5b3a26'; ctx.stroke(); head(0, -52, 21); ctx.beginPath(); ctx.arc(0, -52, 21, Math.PI * 0.94, Math.PI * 0.06); ctx.quadraticCurveTo(0, -40, -20, -48); ctx.closePath(); fillStroke('#e8484f', 3.5); ctx.fillStyle = '#fff'; for (const [a, b] of [[-9, -60], [6, -66], [10, -54], [-3, -52]]) { circ(a, b, 2.2); ctx.fill(); } for (const m of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(m * 11, -36); ctx.lineTo(m * 3, -32); ctx.closePath(); fillStroke('#e8484f', 3); } circ(0, -45, 4); fillStroke('#e8484f', 3); }
   if (HAT3[o.head]) HAT3[o.head](back);
   if (o.cap) { ctx.beginPath(); ctx.moveTo(-23, -58); ctx.quadraticCurveTo(-22, -80, 0, -80); ctx.quadraticCurveTo(22, -80, 23, -58); ctx.closePath(); fillStroke('#a87a50', 3.5); rrect(-26, -64, 52, 11, 5); fillStroke('#fff', 3); for (const m of [-1, 1]) { ell(m * 23, -50, 5.5, 9); fillStroke('#fff', 2.5); } ctx.translate(0, -5); }
-  ctx.beginPath(); ctx.moveTo(-12, -72); ctx.lineTo(-9, -83); ctx.lineTo(-3, -75); ctx.lineTo(3, -86); ctx.lineTo(8, -75); ctx.lineTo(14, -81); ctx.lineTo(14, -69); ctx.lineTo(-12, -69); ctx.closePath(); fillStroke('#ffd84d', 2.5); ctx.restore();
+  if (!o.bare) { ctx.beginPath(); ctx.moveTo(-12, -72); ctx.lineTo(-9, -83); ctx.lineTo(-3, -75); ctx.lineTo(3, -86); ctx.lineTo(8, -75); ctx.lineTo(14, -81); ctx.lineTo(14, -69); ctx.lineTo(-12, -69); ctx.closePath(); fillStroke('#ffd84d', 2.5); } ctx.restore();
 }
 function drawFolk(kind, x, y, s, o) {
   const t = o.t || 0, b = Math.sin(t * 2.6) * 1.2; ctx.save(); ctx.translate(x, y); ctx.scale(o.face === 'left' ? -s : s, s); ctx.lineJoin = ctx.lineCap = 'round';
@@ -114,7 +114,7 @@ function drawYukiW(x, y, s, o = {}) {
     ctx.fillStyle = 'rgba(255,140,180,.55)'; if (!side) { ell(-15, hy + 10, 4.5, 2.8); ctx.fill(); } ell(15 + (side ? 3 : 0), hy + 10, 4.5, 2.8); ctx.fill(); ctx.beginPath(); if (o.angry || o.sad) ctx.arc(dx * 1.2, hy + 16, 4, 1.15 * Math.PI, 1.85 * Math.PI); else ctx.arc(dx * 1.2, hy + 9, 4.4, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
   }
   // 紅圍巾
-  rrect(-19, -66 + br, 38, 12, 6); fillStroke('#e8484f', 3); const fl = Math.sin(t * 3) * 4 - st * 5; ctx.beginPath(); if (back || side) { ctx.moveTo(-14, -62 + br); ctx.quadraticCurveTo(-26, -52, -33 + fl, -38); ctx.lineTo(-22 + fl, -32); ctx.quadraticCurveTo(-14, -44, -4, -56 + br); } else { ctx.moveTo(4, -58 + br); ctx.lineTo(16, -58 + br); ctx.lineTo(17 + fl * 0.4, -34); ctx.lineTo(6 + fl * 0.4, -34); } ctx.closePath(); fillStroke('#e8484f', 3);
+  if (!o.bare) { rrect(-19, -66 + br, 38, 12, 6); fillStroke('#e8484f', 3); const fl = Math.sin(t * 3) * 4 - st * 5; ctx.beginPath(); if (back || side) { ctx.moveTo(-14, -62 + br); ctx.quadraticCurveTo(-26, -52, -33 + fl, -38); ctx.lineTo(-22 + fl, -32); ctx.quadraticCurveTo(-14, -44, -4, -56 + br); } else { ctx.moveTo(4, -58 + br); ctx.lineTo(16, -58 + br); ctx.lineTo(17 + fl * 0.4, -34); ctx.lineTo(6 + fl * 0.4, -34); } ctx.closePath(); fillStroke('#e8484f', 3); }
   // 皇冠或花冠
   if (o.crown === 'crownSun') { for (let i = 0; i < 5; i++) { const a = -20 + i * 10, b = hy - 20 - Math.cos((i - 2) * 0.6) * 8; circ(a, b, 6.5); fillStroke(['#ff9fc4', '#ffe46b', '#ffffff', '#ffb84d', '#ff9fc4'][i], 2.5); circ(a, b, 2.2); ctx.fillStyle = '#ffb03d'; ctx.fill(); } }
   else if (CROWN3[o.crown]) CROWN3[o.crown](hy);

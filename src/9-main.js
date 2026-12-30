@@ -7,7 +7,7 @@ const G7 = { S: null, slot: 1, slots: cleanSlots(readJson(KEY)), rest: cleanRest
   lastSlot() { return SLOT_IDS.filter(n => this.slots[n] && this.slots[n].save).sort((a, b) => this.slots[b].at - this.slots[a].at)[0] || 0; },
   open(S, n) { this.slot = n; this.S = S; X = null; Object.assign(UI, { slotMode: '', over: '', quiz: null, tale: null, res: null, back2: '', focus: '' }); },
   start(n) { this.open(newSave(), n); this.S.id = Math.random().toString(36).slice(2, 12); UI.screen = 'diff'; this.store(true); },
-  load(n) { const S = this.slots[n] && cleanSave(this.slots[n].save); if (!S) { toast('這一格讀不到'); return; } this.open(S, n); UI.screen = S.seen.intro ? 'house' : 'diff'; },
+  load(n) { const S = this.slots[n] && cleanSave(this.slots[n].save); if (!S) { toast('這一格讀不到'); return; } S.w = freshFloor(S); this.open(S, n); UI.screen = S.seen.intro ? 'house' : 'diff'; },
   erase(n) { this.slots[n] = { at: Math.max(Date.now(), this.slots[n].at + 1), save: null }; writeJson(KEY, this.slots); Cloud.want[n] = 1; pushCloud(this); toast('刪掉了'); },
   toTitle() { this.store(true); delete Cloud.hold[this.slot]; Object.assign(UI, { ask: null, over: '', slotMode: '', quiz: null, screen: 'title' }); this.S = null; X = null; SFX.click(); },
   // 說故事：說過的不再說。說完接著做 then
@@ -15,22 +15,22 @@ const G7 = { S: null, slot: 1, slots: cleanSlots(readJson(KEY)), rest: cleanRest
   taleDone() { const Z = UI.tale; if (!Z) return; this.S.seen[Z.k] = 1; UI.tale = null; this.store(); Z.then(); },
   play(id) { const S = this.S; S.w = LV[id].f; S.n = LV[id].n; SFX.star(); openLevel(id, S); UI.screen = 'play'; UI.over = ''; letGo(); snapCam(); this.store(); },
   keep() { if (X) { keepFinds(this.S, X.id, X.G); this.store(); } },
-  finish() { const S = this.S, id = X.id, G = X.G, boss = LV[id].boss, had = beatOf(S), r = recordLevel(S, id, G), gain = beatOf(S) > had ? FLOORS[LV[id].f].gain : ''; UI.res = { t: 0, id, stamps: S.lv[id].s, time: G.t, best: r.best, caught: G.caught, bumps: G.king ? G.king.bumps : 0, fishN: bitsOf(S.lv[id].f), gain, snd: 0, cheer: CHEERS[Math.floor(Math.random() * CHEERS.length)] }; X = null; this.store(true); this.tell('e' + id, () => { UI.screen = 'result'; UI.focus = ''; }); } };
+  finish() { const S = this.S, id = X.id, G = X.G, boss = LV[id].boss, had = beatOf(S), r = recordLevel(S, id, G), gain = beatOf(S) > had ? FLOORS[LV[id].f].gain : ''; UI.res = { t: 0, id, stamps: S.lv[id].s, time: G.t, best: r.best, caught: G.caught, bumps: G.king ? G.king.bumps : 0, fishN: bitsOf(S.lv[id].f), gain, snd: 0, cheer: CHEERS[Math.floor(Math.random() * CHEERS.length)] }; X = null; if (gain && FLOORS[S.w + 1] && FLOORS[S.w + 1].open) S.w++; this.store(true); this.tell('e' + id, () => { UI.screen = 'result'; UI.focus = ''; }); } };
 Object.assign(save, (s => ({ muted: s.muted === true, musicOff: s.musicOff === true }))(obj(readJson(KEY_SET))));
 const frozen = () => UI.over || UI.quiz || UI.ask || UI.pinFor || G7.stopWhy, playing = () => UI.screen === 'play' && X && !frozen();
-function pickSong() { const s = UI.screen; if (s === 'play' && X) { const G = X.G; if (G.king) return 'walk'; if (G.guards.some(g => g.st === 'chase')) return 'chase'; return G.got ? 'home' : 'sneak'; } return s === 'story' ? 'dream' : 'vault'; }
+function pickSong() { const s = UI.screen; if (s === 'play' && X) { const G = X.G; if (G.king) return 'walk'; if (G.guards.some(g => g.st === 'chase')) return 'chase'; return G.got ? 'home' : FLOORS[LV[X.id].f].song; } return s === 'story' ? 'dream' : 'vault'; }
 
 // ---------- 按鍵、手指、滑鼠的狀態 ----------
 // stick 左手的搖桿、aim 正在瞄準毛線球、goal 滑鼠點的地方
 const In = { keys: {}, down: {}, press: {}, ptr: new Map(), stick: null, goal: null, mouse: null, path: null };
-const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ShiftLeft: 'run', ShiftRight: 'run', Space: 'act', Enter: 'act', NumpadEnter: 'act', KeyE: 'act', Digit1: 'yarn', Numpad1: 'yarn', KeyJ: 'yarn', Digit2: 'vase', Numpad2: 'vase', KeyK: 'vase', KeyQ: 'owl', KeyH: 'owl' };
+const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ShiftLeft: 'run', ShiftRight: 'run', Space: 'act', Enter: 'act', NumpadEnter: 'act', KeyE: 'act', Digit1: 'yarn', Numpad1: 'yarn', KeyJ: 'yarn', Digit2: 'vase', Numpad2: 'vase', KeyK: 'vase', Digit3: 'twin', Numpad3: 'twin', KeyL: 'twin', KeyQ: 'owl', KeyH: 'owl' };
 function readIn() { const d = {}; for (const k in In.keys) d[In.keys[k]] = 1; for (const o of In.ptr.values()) d[o.k] = 1; In.down = d; }
 const letGo = () => { In.keys = {}; In.press = {}; In.ptr.clear(); In.stick = In.goal = In.mouse = In.path = null; if (X) X.aim = null; readIn(); UI.press = null; };
 const padAt = p => { const P = PAD(); let b = '', bd = 1e9; for (const k in P) { const [x, y, r] = P[k], d = Math.hypot(p.x - x, p.y - y) / r; if (d < bd) { bd = d; b = k; } } return bd < (G7.touch ? 1.28 : 1.1) ? b : ''; };
 // 滑鼠點的地方：找路走過去
 function mouseWalk() {
   const P = X.G.P; if (In.mouse) { const w = toWorld(In.mouse); if (!In.goal || Math.hypot(w.x - In.goal.x, w.y - In.goal.y) > 26) { In.goal = w; In.path = null; } } const g = In.goal; if (!g || P.hide >= 0) { In.goal = null; return null; }
-  if (!In.path) { const L = X.L, straight = !hits(L, g.x, g.y) && clear(L.fat, P, g); In.path = straight ? [{ x: g.x, y: g.y }] : findPath(L, P.x, P.y, g.x, g.y) || []; In.stuck = 0; } const p = In.path[0]; if (!p) { if (!In.mouse) In.goal = null; return null; } const dx = p.x - P.x, dy = p.y - P.y, d = Math.hypot(dx, dy); if (d < 6) { In.path.shift(); return mouseWalk(); } if (!P.mv && ++In.stuck > 30) { In.goal = null; return null; } if (P.mv) In.stuck = 0; return { dx: dx / d, dy: dy / d };
+  if (!In.path) { const go = L => !hits(L, g.x, g.y) && clear(L.fat, P, g) ? [{ x: g.x, y: g.y }] : findPath(L, P.x, P.y, g.x, g.y), L = X.L; In.path = !bellAt(L, g.x, g.y) && go(quietOf(L)) || go(L) || []; In.stuck = 0; } const p = In.path[0]; if (!p) { if (!In.mouse) In.goal = null; return null; } const dx = p.x - P.x, dy = p.y - P.y, d = Math.hypot(dx, dy); if (d < 6) { In.path.shift(); return mouseWalk(); } if (!P.mv && ++In.stuck > 30) { In.goal = null; return null; } if (P.mv) In.stuck = 0; return { dx: dx / d, dy: dy / d };
 }
 // 這一格要給規則的輸入
 function readStep() {
@@ -76,7 +76,7 @@ function moveFocus([a, b]) { const list = UI.btns.filter(o => !o.nokey), cur = l
 window.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const d = DIRS[e.code], ok = e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space' || e.code === 'KeyZ', no = e.code === 'Escape' || e.code === 'Backspace' || e.code === 'KeyX', num = /^(Digit|Numpad)\d$/.test(e.code), k = KEYS[e.code], ps = e.code === 'KeyP'; if (!d && !ok && !no && !num && !k && !ps) return; e.preventDefault(); audio(); G7.touch = false;
   if (UI.pinFor && num) { const b = UI.btns.find(o => o.id === 'p' + e.code.slice(-1)); if (b) b.fn(); return; }
-  if (playing()) { if (e.repeat) return; if (e.code === 'Escape' || ps) { UI.over = 'menu'; letGo(); SFX.click(); return; } if (k && !X.G.over) { if (k === 'yarn') { if (!canYarn()) return; X.aim = {}; } else if (k === 'act' || k === 'vase' || k === 'owl') In.press[k] = 1; In.keys[e.code] = k; readIn(); } return; }
+  if (playing()) { if (e.repeat) return; if (e.code === 'Escape' || ps) { UI.over = 'menu'; letGo(); SFX.click(); return; } if (k && !X.G.over) { if (k === 'yarn') { if (!canYarn()) return; X.aim = {}; } else if (k === 'act' || k === 'vase' || k === 'twin' || k === 'owl') In.press[k] = 1; In.keys[e.code] = k; readIn(); } return; }
   UI.keys = true; if (d) { moveFocus(d); return; } if (e.repeat) return; if (UI.pinFor && no && UI.pin) { UI.pin = UI.pin.slice(0, -1); return; } if (ps && UI.over === 'menu') { UI.over = ''; return; } const b = no ? UI.btns.filter(o => o.cancel).pop() : ok ? UI.btns.find(o => o.id === UI.focus) : null; if (b) b.fn();
 });
 window.addEventListener('keyup', e => { const k = In.keys[e.code]; if (k) { delete In.keys[e.code]; readIn(); if (k === 'yarn') aimOff(); } });
@@ -87,7 +87,7 @@ function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1
 resize(); openCloud(G7);
 // 作品頁更新版本時會重新載入：回到剛剛玩的那一格
 try { const hot_ = window.claude && window.claude.hot; if (hot_) { hot_.snapshot(() => { G7.store(true); return { slot: G7.S ? G7.slot : 0 }; }); hot_.ready(d => { if (d && d.slot && G7.slots[d.slot] && G7.slots[d.slot].save && !G7.S) G7.load(d.slot); }); } } catch (_) {}
-if (/[?&#]test/.test(location.search + location.hash)) window.GAME = { G: G7, UI, V, In, Cloud, X: () => X, update, render, step: stepView, W: () => W, PAD, R: { LEVELS, LV, STORY, DIFFS, TS, newSave, cleanSave, openLevel, askWord, snapCam, chestDone, step, KEY, getLevel, SFX, catchUp, actionOf, findPath, newGame, litAt, canSee, setLow: () => { lowFx = true; resize(); } } };
+if (/[?&#]test/.test(location.search + location.hash)) window.GAME = { G: G7, UI, V, In, Cloud, X: () => X, update, render, step: stepView, W: () => W, PAD, R: { LEVELS, LV, STORY, DIFFS, TS, newSave, cleanSave, openLevel, askWord, snapCam, chestDone, step, KEY, getLevel, SFX, catchUp, actionOf, findPath, newGame, litAt, canSee, makeNoise, setLow: () => { lowFx = true; resize(); } } };
 requestAnimationFrame(frame);
 })();
 </script>

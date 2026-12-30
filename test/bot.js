@@ -47,7 +47,7 @@ function solve(id, diff, o = {}) {
 }
 // 小貓巡邏一圈幾秒
 function periods(id, diff, second) { const L = R.getLevel(id), G = R.newGame(L, { diff }); if (second) { G.got = true; R.resetGuards(G); } G.P.x = G.P.y = -9999; return G.guards.map(g => { const marks = []; let last = -1; for (let i = 0; i < 60 * 60 && marks.length < 4; i++) { R.stepGuard(G, g, R.STEP); if (g.n === 1 % g.path.length && last !== g.n) marks.push(i); last = g.n; } return (marks[3] - marks[2]) / 60; }); }
-const quiet = L => L.quiet || (L.quiet = { ...L, free: L.free.map((v, i) => v && !R.bellAt(L, mid(i % L.w), mid(Math.floor(i / L.w))) ? 1 : 0), fat: [...L.fat, ...L.bells] });
+const quiet = R.quietOf;
 // 夢遊關：先清最近的，手上滿了就去玩具箱
 function solveWalk(id, diff) {
   const L = R.getLevel(id), G = R.newGame(L, { diff }), P = G.P; let path = null, key = '', idle = 0; for (let n = 0; n < 60 * 400 && !G.over; n++) {

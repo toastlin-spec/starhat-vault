@@ -49,6 +49,8 @@ function blocked(G, x, y) {
   const P = G.P, inn = (cx, cy, w, h) => Math.abs(x - cx) < w && Math.abs(y - cy) < h && Math.hypot(x - cx, (y - cy) * 1.4) < Math.hypot(P.x - cx, (P.y - cy) * 1.4);
   for (const g of G.guards) if (g.k === 'fat' && (g.st === 'nap' || g.st === 'yawn') && inn(g.x, g.y, FAT.w, FAT.h)) return true; for (const d of G.L.doors) if (!G.doors[d.i] && inn(d.cx, d.cy, d.w / 2 + PV.bx, d.h / 2 - 4 + PV.by)) return true; return false;
 }
+// 把鈴鐺地毯也當成不能走，找安靜的路（滑鼠走路和自動玩家用）
+const quietOf = L => L.quiet || (L.quiet = { ...L, free: L.free.map((v, i) => v && !bellAt(L, mid(i % L.w), mid(Math.floor(i / L.w))) ? 1 : 0), fat: [...L.fat, ...L.bells] });
 const bellAt = (L, x, y) => L.bells.some(b => inBox(b, x, y));
 // 走一步。左右和上下分開算，卡到角落會自己滑過去
 function moveBody(L, P, dx, dy, G) {

@@ -3,9 +3,9 @@
 // ============================================================
 // 地板的樣子：兩種顏色、花樣
 const FLOORART = {
-  tile: { a: '#b6a6e4', b: '#c9bcf0', line: 'rgba(70,50,130,.28)' }, wood: { a: '#c99a6c', b: '#d6a97c', line: 'rgba(90,50,30,.35)' }, stone: { a: '#a9b0cc', b: '#b8bfd8', line: 'rgba(50,50,100,.32)' }, hall: { a: '#a3aee6', b: '#b3bdf0', line: 'rgba(50,50,120,.28)' },
+  tile: { a: '#b6a6e4', b: '#c9bcf0', line: 'rgba(70,50,130,.28)' }, wood: { a: '#c99a6c', b: '#d6a97c', line: 'rgba(90,50,30,.35)' }, stone: { a: '#a9b0cc', b: '#b8bfd8', line: 'rgba(50,50,100,.32)' }, hall: { a: '#a3aee6', b: '#b3bdf0', line: 'rgba(50,50,120,.28)' }, wool: { a: '#9cc6c4', b: '#aad2cf', line: 'rgba(40,90,100,.26)' },
 };
-const WALLART = { tile: ['#7f9fe0', '#92b0ea', '#e8b070'], wood: ['#a85a86', '#b96a96', '#8a5a34'], stone: ['#7a72b0', '#8a82c0', '#6a5a4a'], hall: ['#6a58b8', '#7a68c8', '#c89a50'] };
+const WALLART = { tile: ['#7f9fe0', '#92b0ea', '#e8b070'], wood: ['#a85a86', '#b96a96', '#8a5a34'], stone: ['#7a72b0', '#8a82c0', '#6a5a4a'], hall: ['#6a58b8', '#7a68c8', '#c89a50'], wool: ['#a8608c', '#b8709c', '#e0a868'] };
 // 這一格的牆：'' 不是牆、top 牆頂、face 牆面（下面兩格以內是地板）
 const wallAt = (L, x, y) => { const m = (a, b) => a < 0 || b < 0 || a >= L.w || b >= L.h || L.map[b][a] === '#'; if (!m(x, y)) return ''; return !m(x, y + 1) || !m(x, y + 2) && y + 2 < L.h ? 'face' : 'top'; };
 function paintGround(L) {
@@ -14,9 +14,11 @@ function paintGround(L) {
     if (L.map[y][x] === '#') continue; const X0 = x * TS, Y0 = y * TS;
     if (kind === 'wood') { for (let j = 0; j < 2; j++) { ctx.fillStyle = h2(x >> 1, y * 2 + j, 3) < 0.5 ? F.a : F.b; ctx.fillRect(X0, Y0 + j * 32, TS, 32); ctx.fillStyle = F.line; ctx.fillRect(X0, Y0 + j * 32 + 30, TS, 2); if ((x + j + y) % 2 === 0) ctx.fillRect(X0, Y0 + j * 32, 2, 32); } }
     else if (kind === 'stone') { ctx.fillStyle = h2(x, y, 3) < 0.5 ? F.a : F.b; ctx.fillRect(X0, Y0, TS, TS); ctx.fillStyle = F.line; ctx.fillRect(X0, Y0 + 62, TS, 2); ctx.fillRect(X0 + (y % 2 ? 0 : 32), Y0, 2, TS); if (h2(x, y, 8) < 0.2) { ctx.fillStyle = 'rgba(60,60,110,.18)'; ell(X0 + 24, Y0 + 30, 9, 5); ctx.fill(); } }
+    else if (kind === 'wool') { ctx.fillStyle = (x + y) % 2 ? F.a : F.b; ctx.fillRect(X0, Y0, TS + 1, TS + 1); ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = F.line; ctx.beginPath(); for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const a = X0 + 11 + i * 21, b = Y0 + 8 + j * 21; ctx.moveTo(a - 6, b); ctx.lineTo(a, b + 9); ctx.lineTo(a + 6, b); } ctx.stroke(); }
     else { ctx.fillStyle = (x + y) % 2 ? F.a : F.b; ctx.fillRect(X0, Y0, TS, TS); ctx.fillStyle = F.line; ctx.fillRect(X0, Y0 + 62, TS, 2); ctx.fillRect(X0 + 62, Y0, 2, TS); if (kind === 'hall' && (x + y) % 2) drawStar(X0 + 31, Y0 + 32, 9, 'rgba(255,255,255,.28)', OUT, 0); }
   }
   for (const [x, y, w, h, c] of L.d.rugs || []) { rrect(x * TS + 6, y * TS + 6, w * TS - 12, h * TS - 12, 18); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(58,42,74,.55)'; ctx.stroke(); rrect(x * TS + 18, y * TS + 18, w * TS - 36, h * TS - 36, 12); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,224,140,.85)'; ctx.setLineDash([12, 9]); ctx.stroke(); ctx.setLineDash([]); }
+  for (const b of L.bells) bellRug(b);
   // 牆
   for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) {
     const k = wallAt(L, x, y); if (!k) continue; const X0 = x * TS, Y0 = y * TS; if (k === 'top') { ctx.fillStyle = '#4a3a80'; ctx.fillRect(X0, Y0, TS + 1, TS + 1); continue; }
@@ -34,7 +36,7 @@ function paintGround(L) {
 const frameArt = (x, y, w, h, c) => { rrect(x - w / 2, y - h / 2, w, h, 5); fillStroke('#e0a848', 4); rrect(x - w / 2 + 7, y - h / 2 + 7, w - 14, h - 14, 3); fillStroke(c, 2.6); };
 const WALLDECO = [
   (x, y) => { frameArt(x, y, 70, 54, '#bfe8ff'); fishAt(x, y + 2, 0.95); }, (x, y) => { frameArt(x, y, 54, 62, '#2f3f86'); circ(x, y - 2, 14); ctx.fillStyle = '#ffe98a'; ctx.fill(); circ(x + 6, y - 6, 12); ctx.fillStyle = '#2f3f86'; ctx.fill(); }, (x, y) => { frameArt(x, y, 62, 56, '#ffe2c4'); at0(x + 1, y + 21, () => drawCat(0, 0, 0.95, { c: 1, t: 0.4 })); },
-  (x, y, k) => { if (k !== 'tile') { rrect(x - 32, y + 8, 64, 9, 3); fillStroke('#a06a3c', 3); jar(x - 18, y + 8, '#ff9f7a'); jar(x + 2, y + 8, '#9be07a', 18, 18); jar(x + 21, y + 8, '#8fc8ff', 14, 24); return; } line([[x - 46, y - 18], [x + 46, y - 18]], 6, OUT); for (const [q, r] of [[-28, 13], [2, 16], [32, 11]]) { line([[x + q, y - 18], [x + q, y]], 5, OUT); circ(x + q, y + r - 4, r); fillStroke('#8a92b8', 3.4); ctx.fillStyle = 'rgba(255,255,255,.4)'; ell(x + q - r * 0.35, y + r - 8, 3, 5); ctx.fill(); } },
+  (x, y, k) => { if (k === 'wool') { rrect(x - 36, y + 8, 72, 9, 3); fillStroke('#a06a3c', 3); yarnAt(x - 22, y - 3, 11, 0.4, '#8fd0e8'); yarnAt(x, y - 5, 13, 1.4, '#ffd277'); yarnAt(x + 23, y - 3, 11, 2.2, '#ff9fc0'); return; } if (k !== 'tile') { rrect(x - 32, y + 8, 64, 9, 3); fillStroke('#a06a3c', 3); jar(x - 18, y + 8, '#ff9f7a'); jar(x + 2, y + 8, '#9be07a', 18, 18); jar(x + 21, y + 8, '#8fc8ff', 14, 24); return; } line([[x - 46, y - 18], [x + 46, y - 18]], 6, OUT); for (const [q, r] of [[-28, 13], [2, 16], [32, 11]]) { line([[x + q, y - 18], [x + q, y]], 5, OUT); circ(x + q, y + r - 4, r); fillStroke('#8a92b8', 3.4); ctx.fillStyle = 'rgba(255,255,255,.4)'; ell(x + q - r * 0.35, y + r - 8, 3, 5); ctx.fill(); } },
   (x, y) => { circ(x, y, 26); fillStroke('#c98a4a', 4); circ(x, y, 19); fillStroke('#fff8e4', 3); line([[x, y], [x, y - 13]], 4, OUT); line([[x, y], [x + 8, y - 5]], 4, OUT); circ(x, y, 2.6); ctx.fillStyle = OUT; ctx.fill(); },
 ];
 const groundOf = L => { const pad = 0, res = Math.min(K, Math.sqrt(5.6e6 / (L.pw * L.ph))); return sprite('g' + L.id, L.pw + pad, L.ph + pad, 0, 0, () => paintGround(L), res); };
@@ -65,7 +67,7 @@ function drawLight(G) {
 }
 // ---------- 小貓的視線：深橘色站進去就會被看到；淺橘色只有亮的地方才會 ----------
 function drawView(G, g) {
-  const [near, far] = reachOf(G, g), fan = viewFan(G, g, far), poly = m => { ctx.moveTo(g.x, g.y); for (const [a, d] of fan) ctx.lineTo(g.x + Math.cos(a) * Math.min(d, m), g.y + Math.sin(a) * Math.min(d, m)); ctx.closePath(); }, hotc = g.st === 'chase' ? '255,70,60' : '255,128,24';
+  const [near, far] = reachOf(G, g); if (!near) return; const fan = viewFan(G, g, far), poly = m => { ctx.moveTo(g.x, g.y); for (const [a, d] of fan) ctx.lineTo(g.x + Math.cos(a) * Math.min(d, m), g.y + Math.sin(a) * Math.min(d, m)); ctx.closePath(); }, hotc = g.st === 'chase' ? '255,70,60' : '255,128,24';
   if (far > near) { ctx.beginPath(); poly(far); ctx.fillStyle = 'rgba(255,206,120,.2)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,214,140,.5)'; ctx.setLineDash([9, 8]); ctx.stroke(); ctx.setLineDash([]); ctx.save(); ctx.beginPath(); poly(far); ctx.clip(); ctx.fillStyle = `rgba(${hotc},.5)`; for (const p of litPolys(G)) { ctx.beginPath(); tracePoly(p); ctx.fill(); } ctx.restore(); }
   ctx.beginPath(); poly(near); ctx.fillStyle = `rgba(${hotc},.52)`; ctx.fill(); ctx.lineWidth = 3.4; ctx.strokeStyle = `rgba(${g.st === 'chase' ? '255,170,150' : '255,206,120'},.95)`; ctx.stroke();
 }

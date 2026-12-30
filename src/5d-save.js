@@ -50,3 +50,5 @@ function tickRest(R, dt, now) {
   if (!c.on) return ''; if (R.until > now) return 'rest'; if (c.day && R.today >= c.day * 60) return 'day';
   R.used += dt; R.today += dt; if (R.used >= c.play * 60) { R.used = 0; R.until = now + c.rest * 60000; return 'rest'; } return c.day && R.today >= c.day * 60 ? 'day' : '';
 }
+// 這一層都過了、下一層開了還沒玩過：打開存檔時直接翻到下一層
+const freshFloor = S => { let w = S.w; const did = f => LEVELS.filter(l => l.f === f && S.lv[l.id] && S.lv[l.id].c).length; while (FLOORS[w + 1] && FLOORS[w + 1].open && did(w) === 4 && !did(w + 1)) w++; return w; };

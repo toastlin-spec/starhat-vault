@@ -122,5 +122,5 @@ function wardrobe(w, h, o) {
 }
 const NIGHT = 'rgba(28,22,104,.36)';
 function furnSprite(k, f, lit, o = {}) {
-  const w = f.w, h = f.h, key = `f${k}|${w}|${h}|${'CKT'.includes(k) ? f.tx + ',' + f.ty : ''}|${lit ? 1 : 0}|${o.on ? 1 : 0}${o.in ? 1 : 0}${o.look || 0}`; return sprite(key, w + 24, h + 134, 12, h + 118, () => { if (k === 'H') wardrobe(w, h, o); else FURNART[k](f, w, h, o); if (!lit) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = NIGHT; ctx.fillRect(-20, -h - 130, w + 40, h + 150); ctx.globalCompositeOperation = 'source-over'; } });
+  const w = f.w, h = f.h, key = `f${k}|${w}|${h}|${'CKTYV'.includes(k) ? f.tx + ',' + f.ty : ''}|${lit ? 1 : 0}|${o.on ? 1 : 0}${o.in ? 1 : 0}${o.look || 0}`; return sprite(key, w + 24, h + 134, 12, h + 118, () => { if (k === 'H') wardrobe(w, h, o); else FURNART[k](f, w, h, o); if (!lit) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = NIGHT; ctx.fillRect(-20, -h - 130, w + 40, h + 150); ctx.globalCompositeOperation = 'source-over'; } });
 }
