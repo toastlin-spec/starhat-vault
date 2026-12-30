@@ -1,5 +1,5 @@
 // 截圖：node test/shot.js 場景[,場景…]　寬x高　touch（可省略）。要看的圖放在 SHOTS
-const { chromium } = require('playwright'), path = require('path'), OUT = process.env.SHOTS || '/tmp/claude-0/s/917056854753/scratchpad/shots', [w, h] = (process.argv[3] || '1280x720').split('x').map(Number), touch = process.argv[4] === 'touch'; require('fs').mkdirSync(OUT, { recursive: true });
+const { chromium } = require('playwright'), path = require('path'), OUT = process.env.SHOTS || path.join(require('os').tmpdir(), 'starhat-shots'), [w, h] = (process.argv[3] || '1280x720').split('x').map(Number), touch = process.argv[4] === 'touch'; require('fs').mkdirSync(OUT, { recursive: true });
 // 每個場景：準備好狀態的程式（在頁面裡跑）
 const SC = {
   title: () => {}, title2: () => { GAME.G.start(1); GAME.G.S.seen.intro = 1; GAME.G.toTitle(); }, pick: () => { GAME.G.start(1); GAME.G.toTitle(); GAME.UI.slotMode = 'pick'; }, diff: () => GAME.G.start(1),
