@@ -1,0 +1,112 @@
+// ============================================================
+//  規則：走路、碰撞、視線、光、拿東西、毛線球、被抓到（不碰畫面）
+//  發生的事都放進 G.ev，畫面再把它們變成特效和聲音
+// ============================================================
+// 從 (x, y) 往 (dx, dy) 走，最多 max，碰到第一個擋住的東西停下來。畫面畫的視線和規則用同一個
+function castRay(R, x, y, dx, dy, max) {
+  let t = max; const ix = 1 / (dx || 1e-9), iy = 1 / (dy || 1e-9);
+  for (const r of R) { let a = (r.x - x) * ix, b = (r.x + r.w - x) * ix; if (a > b) { const q = a; a = b; b = q; } let c = (r.y - y) * iy, d = (r.y + r.h - y) * iy; if (c > d) { const q = c; c = d; d = q; } const n = a > c ? a : c, f = b < d ? b : d; if (n < f && f > 0 && n >= 0 && n < t) t = n; } return t;
+}
+const angTo = (a, b) => { let d = (b - a) % 6.2831853; if (d > Math.PI) d -= 6.2831853; if (d < -Math.PI) d += 6.2831853; return d; };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clear = (R, a, b) => { const d = dist(a, b); return d < 1 || castRay(R, a.x, a.y, (b.x - a.x) / d, (b.y - a.y) / d, d) >= d - 0.5; };
+const candleHits = (L, c, x, y) => { const d = Math.hypot(x - c.x, y - c.y); return d < c.r && (d < 2 || castRay(L.opaque, c.x, c.y, (x - c.x) / d, (y - c.y) / d, d) >= d - 0.5); };
+const litAt = (G, x, y) => G.L.moons.some((m, i) => G.moon[i] && inPoly(m.p, x, y)) || G.L.candles.some((c, i) => G.fire[i] && candleHits(G.L, c, x, y));
+// 小貓現在看多遠：[一定看得到, 亮的地方才看得到]
+const reachOf = (G, g) => g.st === 'play' ? [118, 118] : [CAT.near * G.D.range, CAT.far * G.D.range];
+function canSee(G, g, x, y) {
+  const [near, far] = reachOf(G, g), dx = x - g.x, dy = y - g.y, d = Math.hypot(dx, dy); if (d > far || d < 1) return false;
+  if (Math.abs(angTo(g.a, Math.atan2(dy, dx))) > CAT.half) return false; if (castRay(G.L.opaque, g.x, g.y, dx / d, dy / d, d) < d - 0.5) return false; return d <= near || litAt(G, x, y);
+}
+// 視線的形狀（畫面用）：一根一根往外看，遇到轉角再細分，邊邊才會準
+function viewFan(G, g, max) {
+  const n = 26, out = [], R = G.L.opaque.filter(r => r.x < g.x + max && r.x + r.w > g.x - max && r.y < g.y + max && r.y + r.h > g.y - max), at = a => castRay(R, g.x, g.y, Math.cos(a), Math.sin(a), max);
+  const cut = (a, da, b, db, k) => { if (k > 0 && Math.abs(da - db) > 14) { const m = (a + b) / 2, dm = at(m); cut(a, da, m, dm, k - 1); out.push([m, dm]); cut(m, dm, b, db, k - 1); } };
+  let pa = g.a - CAT.half, pd = at(pa); out.push([pa, pd]); for (let i = 1; i <= n; i++) { const a = g.a - CAT.half + CAT.half * 2 * i / n, d = at(a); cut(pa, pd, a, d, 5); out.push([a, d]); pa = a; pd = d; } return out;
+}
+// ---------- 找路：格子上最短的路，再把可以直直走的地方拉直 ----------
+const freeAt = (L, x, y) => { const tx = Math.floor(x / TS), ty = Math.floor(y / TS); return tx >= 0 && ty >= 0 && tx < L.w && ty < L.h && !!L.free[ty * L.w + tx]; };
+function nearFree(L, x, y, n = 3) { const tx = Math.floor(x / TS), ty = Math.floor(y / TS); let b = null, bd = 1e9; for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const a = tx + i, c = ty + j; if (a < 0 || c < 0 || a >= L.w || c >= L.h || !L.free[c * L.w + a]) continue; const d = Math.hypot(mid(a) - x, mid(c) - y); if (d < bd) { bd = d; b = [a, c]; } } return b; }
+function findPath(L, x0, y0, x1, y1) {
+  const s = nearFree(L, x0, y0), e = nearFree(L, x1, y1); if (!s || !e) return null; const w = L.w, from = new Int32Array(w * L.h).fill(-1), S = s[1] * w + s[0], E = e[1] * w + e[0], q = [S]; from[S] = S;
+  for (let i = 0; i < q.length && from[E] < 0; i++) { const c = q[i], x = c % w; for (const d of [1, -1, w, -w]) { const n = c + d; if (d === 1 && x === w - 1 || d === -1 && x === 0 || n < 0 || n >= from.length || from[n] >= 0 || !L.free[n]) continue; from[n] = c; q.push(n); } }
+  if (from[E] < 0) return null; const p = []; for (let c = E; c !== S; c = from[c]) p.push({ x: mid(c % w), y: mid(Math.floor(c / w)) }); p.reverse(); const len = p.length;
+  const out = []; let cur = { x: x0, y: y0 }, i = 0; while (i < p.length) { let j = i; while (j + 1 < p.length && j - i < 7 && clear(L.fat, cur, p[j + 1])) j++; out.push(p[j]); cur = p[j]; i = j + 1; } out.len = len; return out;
+}
+// ---------- 開始一關 ----------
+function newGame(L, o = {}) {
+  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0 }, said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
+    P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [] }, guards: [] };
+  if (L.walk) startWalk(G); else resetGuards(G); return G;
+}
+const note = (G, k, o = {}) => G.ev.push({ k, ...o });
+const speak = (G, text, life = 4) => { G.say = { text, t: 0, life }; note(G, 'say'); };
+// 站在這裡會不會撞到東西
+const hits = (L, x, y) => L.solid.some(r => x + PV.bx > r.x && x - PV.bx < r.x + r.w && y + PV.by > r.y && y - PV.by < r.y + r.h);
+// 走一步。左右和上下分開算，卡到角落會自己滑過去
+function moveBody(L, P, dx, dy) {
+  const x0 = P.x, y0 = P.y; if (dx && !hits(L, P.x + dx, P.y)) P.x += dx; if (dy && !hits(L, P.x, P.y + dy)) P.y += dy;
+  if (P.x === x0 && P.y === y0 && (dx || dy)) { const s = Math.hypot(dx, dy); for (const k of [10, 20, 30]) { for (const m of [-1, 1]) { if (Math.abs(dx) > Math.abs(dy) * 2 && !hits(L, P.x + dx, P.y + m * k) && !hits(L, P.x, P.y + m * Math.min(k, s))) { P.y += m * Math.min(k, s); return true; } if (Math.abs(dy) > Math.abs(dx) * 2 && !hits(L, P.x + m * k, P.y + dy) && !hits(L, P.x + m * Math.min(k, s), P.y)) { P.x += m * Math.min(k, s); return true; } } } } return P.x !== x0 || P.y !== y0;
+}
+// ---------- 現在按下去會做什麼 ----------
+function actionOf(G) {
+  const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
+  if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 20); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
+  L.candles.forEach((c, i) => add(c.x, c.y, { k: 'fire', i, n: G.fire[i] ? '吹熄' : '點亮' })); L.chests.forEach((c, i) => { if (!G.opened[i]) add(c.x, c.y, { k: 'chest', i, n: '打開' }); }); return b;
+}
+function doAction(G) {
+  const a = actionOf(G), P = G.P; if (!a) return; if (a.k === 'out') { const h = G.L.hides[P.hide]; P.hide = -1; P.x = h.x; P.y = h.y; P.face = 'down'; note(G, 'unhide', { x: P.x, y: P.y }); }
+  else if (a.k === 'hide') { const h = G.L.hides[a.i]; P.hide = a.i; P.x = h.x; P.y = h.y; P.mv = false; setCp(G, a.i); note(G, 'hide', { x: P.x, y: P.y }); }
+  else if (a.k === 'take') { G.got = true; note(G, 'take', { x: a.x, y: a.y }); if (G.L.walk) return; swapGuards(G); if (G.L.d.reopen) G.moon = G.moon.map((_, i) => G.L.moons[i].open); }
+  else if (a.k === 'moon') { G.moon[a.i] = !G.moon[a.i]; note(G, 'curtain', { i: a.i, on: G.moon[a.i], x: a.x, y: a.y }); } else if (a.k === 'fire') { G.fire[a.i] = !G.fire[a.i]; note(G, 'candle', { i: a.i, on: G.fire[a.i], x: a.x, y: a.y }); }
+  else if (a.k === 'chest') note(G, 'ask', { i: a.i });
+}
+const chestDone = (G, i, ok) => { G.opened[i] = true; if (ok) G.helps++; note(G, 'chest', { ok, x: G.L.chests[i].x, y: G.L.chests[i].y }); };
+function setCp(G, i) { if (G.cp === i) return; G.cp = i; G.seg = 0; note(G, 'cp', { i, x: G.L.hides[i].x, y: G.L.hides[i].y }); }
+// ---------- 毛線球 ----------
+// 往 (ax, ay) 丟，看會落在哪裡：碰到牆或高的東西就停，落點一定是走得到的地方
+function landing(G, ax, ay) {
+  const P = G.P, m = Math.hypot(ax, ay) || 1, k = clamp(m, 0.25, 1), dx = ax / m, dy = ay / m, max = Math.min(SPELLS.yarn.far * TS * k, castRay(G.L.opaque, P.x, P.y, dx, dy, 9999) - 20); for (let d = max; d > 20; d -= 8) { const x = P.x + dx * d, y = P.y + dy * d; if (freeAt(G.L, x, y) && !hits(G.L, x, y)) return { x, y }; } return { x: P.x, y: P.y };
+}
+const FACES = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 };
+function throwYarn(G, v) {
+  if (!G.spells.yarn || G.wait.yarn > 0 || G.P.hide >= 0 || G.P.form || G.L.walk) return false; const P = G.P, ax = v && v.x != null ? v.x : Math.cos(P.ang) * 0.85, ay = v && v.x != null ? v.y : Math.sin(P.ang) * 0.85, to = landing(G, ax, ay);
+  G.wait.yarn = SPELLS.yarn.wait; G.ball = { x0: P.x, y0: P.y - 40, x: to.x, y: to.y, fly: 0, T: 0.28 + dist(P, to) / 900, left: SPELLS.yarn.play + 2, on: false }; P.ang = Math.atan2(ay, ax); P.face = faceOf(P.ang); note(G, 'throw', { x: P.x, y: P.y }); return true;
+}
+const faceOf = a => { const c = Math.cos(a), s = Math.sin(a); return Math.abs(c) > Math.abs(s) * 0.85 ? c > 0 ? 'right' : 'left' : s > 0 ? 'down' : 'up'; };
+function stepBall(G, dt) {
+  const b = G.ball; if (!b) return; if (b.fly < b.T) { b.fly += dt; if (b.fly >= b.T) { note(G, 'land', { x: b.x, y: b.y }); lure(G, b, SPELLS.yarn.hear); } return; } b.left -= dt; if (b.left <= 0) { note(G, 'unball', { x: b.x, y: b.y }); G.ball = null; }
+}
+// 咕咕幫忙：飛到最近的小貓旁邊，把牠帶到遠一點的地方
+function callOwl(G) {
+  const P = G.P; if (G.helps < 1 || G.owl || G.L.walk) return false; const list = G.guards.filter(g => g.st !== 'play' && dist(g, P) < 760).sort((a, b) => (b.st === 'chase') - (a.st === 'chase') || dist(a, P) - dist(b, P)), g = list[0]; if (!g) { note(G, 'nope', { text: '附近沒有小貓咕' }); return false; }
+  let best = null, bs = -1e9; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const x = mid(Math.floor(g.x / TS) + i), y = mid(Math.floor(g.y / TS) + j); if (!freeAt(G.L, x, y)) continue; const p = findPath(G.L, g.x, g.y, x, y); if (!p || p.len > 5) continue; const s = Math.min(6, Math.hypot(x - P.x, y - P.y) / TS) + p.len * 0.4; if (s > bs) { bs = s; best = { x, y }; } } if (!best) return false;
+  G.helps--; G.owl = { ...best, g: g.i, left: 9, on: false }; g.st = 'goto'; g.bait = 'owl'; g.go = null; g.m = 0; note(G, 'owl', { x: g.x, y: g.y }); return true;
+}
+// ---------- 被抓到 ----------
+function catchUp(G, g) { if (G.out) return; G.caught++; G.seg++; G.out = { t: 0, g: g.i }; G.P.mv = false; G.ball = null; G.owl = null; note(G, 'catch', { x: G.P.x, y: G.P.y, i: g.i }); }
+function sendBack(G) {
+  const P = G.P, L = G.L, c = G.D.back === 'hide' ? G.cp : -1, at = c >= 0 ? L.hides[c] : L.start; Object.assign(P, { x: at.x, y: at.y, hide: c, form: '', mv: false, run: false, face: 'down', ang: Math.PI / 2 }); G.wait.yarn = G.wait.vase = 0; resetGuards(G); note(G, 'back', { x: P.x, y: P.y });
+  if (G.D.help && G.seg >= 3) { G.seg = 0; note(G, 'offer'); }
+}
+// ---------- 一格 ----------
+function step(G, inp = {}) {
+  const dt = STEP, P = G.P, L = G.L; if (G.over) return; G.t += dt; if (G.say && (G.say.t += dt) > G.say.life) G.say = null; for (const k in G.wait) G.wait[k] = Math.max(0, G.wait[k] - dt);
+  if (G.out) { G.out.t += dt; if (G.out.t > 1.8) { G.out = null; sendBack(G); } return; }
+  if (inp.act) doAction(G); if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.owl) callOwl(G);
+  let dx = inp.dx || 0, dy = inp.dy || 0; const m = Math.hypot(dx, dy); P.mv = false; P.run = false;
+  if (m > 0.2 && P.hide < 0) { dx /= m; dy /= m; const run = !!inp.run && !P.form, v = (P.form ? PV.vase : run ? PV.run : PV.walk) * dt; P.ang = Math.atan2(dy, dx); P.face = faceOf(P.ang); P.mv = moveBody(L, P, dx * v, dy * v); P.run = run && P.mv; if (P.mv) P.step += v * 0.055; }
+  P.still = P.mv ? 0 : P.still + dt; if (P.form) { P.formT -= dt; if (P.formT <= 0) turnVase(G); }
+  if (P.run) { G.noiseT -= dt; if (G.noiseT <= 0) { G.noiseT = 0.34; const r = L.bell && G.got ? PV.bell : PV.noise; note(G, 'noise', { x: P.x, y: P.y, r }); makeNoise(G, P.x, P.y, r); } } else G.noiseT = Math.min(G.noiseT, 0.1);
+  if (P.hide < 0) pickUp(G); stepBall(G, dt); if (G.owl && (G.owl.left -= dt) <= 0) G.owl = null; if (L.walk) stepWalk(G, dt); else for (const g of G.guards) stepGuard(G, g, dt);
+  L.tips.forEach((q, i) => { if (!G.tips[i] && !(q.got && !G.got) && !(q.before && G.got) && Math.hypot(P.x - q.x, P.y - q.y) < q.r) { G.tips[i] = true; speak(G, q.t, q.life || 5); } });
+}
+function pickUp(G) {
+  const P = G.P, L = G.L; L.fish.forEach((f, i) => { if (!(G.fish >> i & 1) && Math.hypot(P.x - f.x, P.y - f.y) < 40) { G.fish |= 1 << i; note(G, 'fish', { x: f.x, y: f.y, old: G.had >> i & 1 }); } });
+  L.hides.forEach((h, i) => { if (G.cp !== i && Math.hypot(P.x - h.x, P.y - h.y) < 96 && clear(L.walls, P, h)) setCp(G, i); });
+  if (!L.walk && Math.hypot(P.x - L.exit.x, P.y - L.exit.y) < 46) { if (G.got) finish(G, (((G.fish | G.had) === 7) ? 2 : 0) | (G.caught ? 0 : 4)); }
+}
+const finish = (G, more) => { G.over = true; G.stamps = 1 | more; note(G, 'clear'); };
+function turnVase(G) {
+  const P = G.P; if (P.form) { P.form = ''; G.wait.vase = SPELLS.vase.wait; note(G, 'unvase', { x: P.x, y: P.y }); return; } if (!G.spells.vase || G.wait.vase > 0 || P.hide >= 0 || G.L.walk) return; P.form = 'vase'; P.formT = SPELLS.vase.last; P.still = 0; note(G, 'vase', { x: P.x, y: P.y });
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星帽小法師：帽子裡的世界</title>
+<meta name="claude:search" content="橫向跳台遊戲，星帽小法師第七篇。小魔法師維維被吸進自己的星帽裡，裡面是布做的世界，到處都在脫線。按一下翻面，世界就在布的正面和反面切換，有些路只有一面才有。五個世界、十五關、五個頭目：口袋草原、毛線森林、獎盃倉庫、星空內襯、帽尖。用火球燒線團、冰錐把水凍成踏腳石，還會學到二段跳和掃帚衝刺。三種難度、單字寶箱、可以換帽子。手機橫放、平板和電腦都能玩，會自動存檔。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root{--bg:#1d1533;color-scheme:dark}
+  html{height:100%;background:var(--bg);overflow:hidden}
+  body{margin:0;height:100%;box-sizing:border-box;overflow:hidden;background:var(--bg);
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+    display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  canvas{display:block;touch-action:none;outline:none}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="星帽小法師：帽子裡的世界 遊戲畫面"></canvas>
+<script>
+(() => {
+'use strict';
+
+// ============================================================
+//  畫布與縮放：高度固定 720，寬度跟著視窗在 960～1560 之間變
+// ============================================================
+const OUT = '#3a2a4a';            // Q 版粗輪廓色（沿用前作）
+const FONT = '"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC","WenQuanYi Zen Hei",sans-serif';
+const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);   // 減少動態：不震動、不閃光
+const cv = document.getElementById('game');
+let ctx = cv.getContext('2d');
+function withCtx(c, fn) { const old = ctx; ctx = c; try { return fn(c); } finally { ctx = old; } }
+const H = 720;
+let W = 1280, scale = 1, K = 1, T = 0, lowFx = false, upright = false;
+let save = { muted: false, musicOff: false };     // 聲音設定（音效程式會讀）
+const artCache = new Map();
+function resize() {
+  const cs = getComputedStyle(document.body), dpr = window.devicePixelRatio || 1;
+  const aw = Math.max(50, document.body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), ah = Math.max(50, document.body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  W = Math.round(Math.max(960, Math.min(1560, aw / ah * H)) / 2) * 2; upright = aw / ah < 1;
+  scale = Math.min(aw / W, ah / H); const k = Math.min(scale * dpr, lowFx ? 0.8 : 1.6); if (Math.abs(k - K) > 0.01) artCache.clear(); K = k;
+  cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px'; cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+}
+// 把畫好的東西存成圖：原點在 (ox, oy)
+function sprite(key, w, h, ox, oy, fn, res = K) {
+  let s = artCache.get(key); if (!s) { const c = document.createElement('canvas'); c.width = Math.ceil(w * res); c.height = Math.ceil(h * res); const g = c.getContext('2d'); g.scale(res, res); g.translate(ox, oy); g.lineJoin = g.lineCap = 'round'; withCtx(g, fn); s = { c, w, h, ox, oy }; artCache.set(key, s); } return s;
+}
+const stamp = (s, x, y) => ctx.drawImage(s.c, x - s.ox, y - s.oy, s.w, s.h);
