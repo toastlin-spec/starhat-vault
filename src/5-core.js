@@ -35,8 +35,8 @@ function findPath(L, x0, y0, x1, y1) {
 }
 // ---------- 開始一關 ----------
 function newGame(L, o = {}) {
-  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0 }, twin: null, bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
-    P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [] }, guards: [] };
+  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0, mist: 0 }, twin: null, prints: [], printN: 0, pud: L.puds.map(() => false), slip: L.slips.map(() => false), bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
+    P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [], wet: 0, pd: 0, mist: 0, mats: 0, wipe: null }, guards: [] };
   if (L.walk) startWalk(G); else resetGuards(G); return G;
 }
 const note = (G, k, o = {}) => G.ev.push({ k, ...o });
@@ -49,9 +49,11 @@ function blocked(G, x, y) {
   const P = G.P, inn = (cx, cy, w, h) => Math.abs(x - cx) < w && Math.abs(y - cy) < h && Math.hypot(x - cx, (y - cy) * 1.4) < Math.hypot(P.x - cx, (P.y - cy) * 1.4);
   for (const g of G.guards) if (g.k === 'fat' && (g.st === 'nap' || g.st === 'yawn') && inn(g.x, g.y, FAT.w, FAT.h)) return true; for (const d of G.L.doors) if (!G.doors[d.i] && inn(d.cx, d.cy, d.w / 2 + PV.bx, d.h / 2 - 4 + PV.by)) return true; return false;
 }
-// 把鈴鐺地毯也當成不能走，找安靜的路（滑鼠走路和自動玩家用）
-const quietOf = L => L.quiet || (L.quiet = { ...L, free: L.free.map((v, i) => v && !bellAt(L, mid(i % L.w), mid(Math.floor(i / L.w))) ? 1 : 0), fat: [...L.fat, ...L.bells] });
+// 把鈴鐺地毯和積水也當成不能走，找安靜的路（滑鼠走路和自動玩家用）
+const quietOf = L => L.quiet || (L.quiet = { ...L, free: L.free.map((v, i) => v && !bellAt(L, mid(i % L.w), mid(Math.floor(i / L.w))) && !wetAt(L, mid(i % L.w), mid(Math.floor(i / L.w))) ? 1 : 0), fat: [...L.fat, ...L.bells, ...L.water] });
 const bellAt = (L, x, y) => L.bells.some(b => inBox(b, x, y));
+const wetAt = (L, x, y) => L.water.some(b => inBox(b, x, y));
+const matAt = (L, x, y) => L.mats.some(b => inBox(b, x, y));
 // 走一步。左右和上下分開算，卡到角落會自己滑過去
 function moveBody(L, P, dx, dy, G) {
   const hits = (L, x, y) => hitWall(L, x, y) || !!G && blocked(G, x, y);
@@ -60,10 +62,11 @@ function moveBody(L, P, dx, dy, G) {
 }
 // ---------- 現在按下去會做什麼 ----------
 function actionOf(G) {
-  const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
+  const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form || P.wipe) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
   if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 34); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
   L.candles.forEach((c, i) => add(c.x, c.y, { k: 'fire', i, n: G.fire[i] ? '吹熄' : '點亮' })); L.chests.forEach((c, i) => { if (!G.opened[i]) add(c.x, c.y, { k: 'chest', i, n: '打開' }); });
-  L.doors.forEach((o, i) => { if (!G.doors[i]) for (const y of [o.y - 14, o.y + o.h + 14]) add(clamp(P.x, o.x + 20, o.x + o.w - 20), y, { k: 'door', i, n: '開門' }, 14); }); L.alarms.forEach((o, i) => { if (G.snooze[i] < snoozeOf(G) - 1) add(o.x, o.y, { k: 'alarm', i, n: '按掉' }, 10); }); return b;
+  L.doors.forEach((o, i) => { if (!G.doors[i]) for (const y of [o.y - 14, o.y + o.h + 14]) add(clamp(P.x, o.x + 20, o.x + o.w - 20), y, { k: 'door', i, n: '開門' }, 14); }); L.alarms.forEach((o, i) => { if (G.snooze[i] < snoozeOf(G) - 1) add(o.x, o.y, { k: 'alarm', i, n: '按掉' }, 10); });
+  L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), { k: 'wipe', i, n: '擦乾' }); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), P.mats ? { k: 'mat', i, n: '鋪踏墊' } : { k: 'nomat', i, n: '要踏墊' }); }); L.rolls.forEach((o, i) => { if (P.mats < KING.mats) add(o.x, o.y, { k: 'roll', i, n: '拿踏墊' }, 20); }); return b;
 }
 function doAction(G) {
   const a = actionOf(G), P = G.P; if (!a) return; if (a.k === 'out') { const h = G.L.hides[P.hide]; P.hide = -1; P.x = h.x; P.y = h.y; P.face = 'down'; note(G, 'unhide', { x: P.x, y: P.y }); }
@@ -72,6 +75,7 @@ function doAction(G) {
   else if (a.k === 'moon') { G.moon[a.i] = !G.moon[a.i]; note(G, 'curtain', { i: a.i, on: G.moon[a.i], x: a.x, y: a.y }); } else if (a.k === 'fire') { G.fire[a.i] = !G.fire[a.i]; note(G, 'candle', { i: a.i, on: G.fire[a.i], x: a.x, y: a.y }); }
   else if (a.k === 'chest') note(G, 'ask', { i: a.i });
   else if (a.k === 'door') { G.doors[a.i] = true; note(G, 'door', { i: a.i, x: G.L.doors[a.i].cx, y: G.L.doors[a.i].cy }); } else if (a.k === 'alarm') { G.snooze[a.i] = snoozeOf(G); note(G, 'snooze', { i: a.i, x: a.x, y: a.y }); }
+  else if (a.k === 'wipe') { P.wipe = { i: a.i, t: 0 }; P.ang = Math.atan2(a.y - P.y, a.x - P.x); note(G, 'wipe', { x: a.x, y: a.y }); } else if (a.k === 'mat') { const o = G.L.slips[a.i]; P.mats--; G.slip[a.i] = true; note(G, 'mat', { i: a.i, x: o.cx, y: o.cy }); } else if (a.k === 'nomat') note(G, 'nope', { text: '先去籃子拿踏墊咕' }); else if (a.k === 'roll') { P.mats = KING.mats; note(G, 'roll', { x: a.x, y: a.y }); }
 }
 const chestDone = (G, i, ok) => { G.opened[i] = true; if (ok) G.helps++; note(G, 'chest', { ok, x: G.L.chests[i].x, y: G.L.chests[i].y }); };
 function setCp(G, i) { if (G.cp === i) return; G.cp = i; G.seg = 0; note(G, 'cp', { i, x: G.L.hides[i].x, y: G.L.hides[i].y }); }
@@ -100,19 +104,20 @@ function callOwl(G) {
 // ---------- 被抓到 ----------
 function catchUp(G, g) { if (G.out) return; G.caught++; G.seg++; G.out = { t: 0, g: g.i }; G.P.mv = false; G.ball = null; G.owl = null; G.twin = null; note(G, 'catch', { x: G.P.x, y: G.P.y, i: g.i }); }
 function sendBack(G) {
-  const P = G.P, L = G.L, c = G.D.back === 'hide' ? G.cp : -1, at = c >= 0 ? L.hides[c] : L.start; Object.assign(P, { x: at.x, y: at.y, hide: c, form: '', mv: false, run: false, face: 'down', ang: Math.PI / 2 }); G.wait.yarn = G.wait.vase = G.wait.twin = 0; resetGuards(G); note(G, 'back', { x: P.x, y: P.y });
+  const P = G.P, L = G.L, c = G.D.back === 'hide' ? G.cp : -1, at = c >= 0 ? L.hides[c] : L.start; Object.assign(P, { x: at.x, y: at.y, hide: c, form: '', mv: false, run: false, face: 'down', ang: Math.PI / 2, wet: 0, mist: 0 }); G.prints = []; for (const k in G.wait) G.wait[k] = 0; resetGuards(G); note(G, 'back', { x: P.x, y: P.y });
   if (G.D.help && G.seg >= 3) { G.seg = 0; note(G, 'offer'); }
 }
 // ---------- 一格 ----------
 function step(G, inp = {}) {
   const dt = STEP, P = G.P, L = G.L; if (G.over) return; G.t += dt; if (G.say && (G.say.t += dt) > G.say.life) G.say = null; for (const k in G.wait) G.wait[k] = Math.max(0, G.wait[k] - dt);
   if (G.out) { G.out.t += dt; if (G.out.t > 1.8) { G.out = null; sendBack(G); } return; }
-  if (inp.act) doAction(G); if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.owl) callOwl(G);
-  let dx = inp.dx || 0, dy = inp.dy || 0; const m = Math.hypot(dx, dy); P.mv = false; P.run = false; P.push = m > 0.2 && P.hide < 0;
-  if (m > 0.2 && P.hide < 0) { dx /= m; dy /= m; const run = !!inp.run && !P.form, v = (P.form ? PV.vase : run ? PV.run : PV.walk) * dt; P.ang = Math.atan2(dy, dx); P.face = faceOf(P.ang); P.mv = moveBody(L, P, dx * v, dy * v, G); P.run = run && P.mv; if (P.mv) P.step += v * 0.055; }
+  if (inp.act) doAction(G); if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.mist) callMist(G); if (inp.owl) callOwl(G);
+  let dx = inp.dx || 0, dy = inp.dy || 0; if (P.wipe) { dx = dy = 0; if ((P.wipe.t += dt) >= KING.wipe) { const o = L.puds[P.wipe.i]; G.pud[P.wipe.i] = true; P.wipe = null; note(G, 'wiped', { x: o.cx, y: o.cy }); } } const m = Math.hypot(dx, dy); P.mv = false; P.run = false; P.push = m > 0.2 && P.hide < 0;
+  if (m > 0.2 && P.hide < 0) { dx /= m; dy /= m; const run = !!inp.run && !P.form, v = (P.form ? PV.vase : run ? PV.run : PV.walk) * dt; P.ang = Math.atan2(dy, dx); P.face = faceOf(P.ang); P.mv = moveBody(L, P, dx * v, dy * v, G); P.run = run && P.mv; if (P.mv) { P.step += v * 0.055; footWet(G, v); } }
   P.still = P.mv ? 0 : P.still + dt; if (P.form) { P.formT -= dt; if (P.formT <= 0) turnVase(G); }
   if (P.run) { G.noiseT -= dt; if (G.noiseT <= 0) { G.noiseT = 0.34; const r = L.bell && G.got ? PV.bell : PV.noise; note(G, 'noise', { x: P.x, y: P.y, r }); makeNoise(G, P.x, P.y, r); } } else G.noiseT = Math.min(G.noiseT, 0.1);
   if (P.mv && L.bells.length && bellAt(L, P.x, P.y)) { G.bellT -= dt; if (G.bellT <= 0) { G.bellT = 0.36; jingle(G, P.x, P.y); } } else G.bellT = Math.min(G.bellT, 0.05);
+  if (G.prints.length) { for (const p of G.prints) p.t += dt; if (G.prints[0].t > WET.life) G.prints.shift(); } if (P.mist > 0 && (P.mist -= dt) <= 0) { P.mist = 0; note(G, 'unmist', { x: P.x, y: P.y }); }
   if (P.hide < 0) pickUp(G); if (G.twin && (G.twin.left -= dt) <= 0) endTwin(G); stepBall(G, dt); if (G.owl && (G.owl.left -= dt) <= 0) G.owl = null; if (L.walk) stepWalk(G, dt); else for (const g of G.guards) stepGuard(G, g, dt);
   L.tips.forEach((q, i) => { if (!G.tips[i] && !(q.got && !G.got) && !(q.before && G.got) && Math.hypot(P.x - q.x, P.y - q.y) < q.r) { G.tips[i] = true; speak(G, q.t, q.life || 5); } });
 }
@@ -127,6 +132,13 @@ function turnVase(G) {
 }
 // 鈴鐺地毯響了。夢遊關裡會吵到月貓王
 function jingle(G, x, y) { note(G, 'jingle', { x, y, r: PV.jingle }); if (!G.L.walk) makeNoise(G, x, y, PV.jingle); else if (G.king.st === 'walk' && G.king.inv <= 0 && Math.hypot(G.king.x - x, G.king.y - y) < PV.jingle) G.king.stir += 0.5; }
+// 腳濕了就會留下腳印：走過積水會濕，踩踏墊馬上乾，走遠了也會自己乾
+function footWet(G, v) {
+  const P = G.P, L = G.L; if (!L.water.length) return; if (wetAt(L, P.x, P.y)) { if (P.wet <= 0) note(G, 'splash', { x: P.x, y: P.y }); P.wet = WET.far; P.pd = 0; return; } if (P.wet <= 0) return; if (matAt(L, P.x, P.y)) { P.wet = 0; note(G, 'dry', { x: P.x, y: P.y }); return; }
+  P.wet -= v; P.pd += v; if (P.pd >= WET.gap) { P.pd = 0; G.prints.push({ x: P.x, y: P.y, a: P.ang, t: 0, n: ++G.printN, by: 0 }); } if (P.wet <= 0) { P.wet = 0; note(G, 'dry', { x: P.x, y: P.y, self: 1 }); }
+}
+// 星霧隱身：3 秒看不見。跑步的聲音和濕腳印還是會被發現
+function callMist(G) { const P = G.P; if (!G.spells.mist || G.wait.mist > 0 || P.hide >= 0 || P.form || G.L.walk) return false; G.wait.mist = SPELLS.mist.wait; P.mist = SPELLS.mist.last; note(G, 'mist', { x: P.x, y: P.y }); return true; }
 // 分身：原地留下一個維維，看到的小貓都跑去追它
 function callTwin(G) {
   const P = G.P; if (!G.spells.twin || G.wait.twin > 0 || P.hide >= 0 || P.form || G.L.walk) return false; G.wait.twin = SPELLS.twin.wait; G.twin = { x: P.x, y: P.y, face: P.face, left: SPELLS.twin.last }; note(G, 'twin', { x: P.x, y: P.y });

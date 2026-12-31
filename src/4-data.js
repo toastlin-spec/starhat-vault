@@ -12,6 +12,9 @@ const PV = { walk: 184, run: 300, vase: 84, bx: 15, by: 10, noise: 200, bell: 32
 const CAT = { walk: 114, hurry: 170, chase: 236, turn: 6.2, near: 215, far: 420, half: 0.42, grab: 40, bump: 34, give: 3 };
 // 胖胖貓：睡著時擋路的大小（半寬半高），醒來以後走得慢、追得慢
 const FAT = { w: 56, h: 34, walk: 0.82, chase: 0.84, see: 0.92, yawn: 0.9, look: 2.6 };
+// 濕腳印：濕了以後走多遠才會自己乾、每隔多遠一個腳印、腳印留幾秒。雙胞胎貓：站在中心旁邊多遠、一秒轉多少（弧度）
+const WET = { far: 760, gap: 40, life: 12, fade: 3 };
+const PAIR = { r: 21, spin: 0.66 };
 const DIFFS = {
   easy: { n: '輕鬆', t: '小貓走得慢、看得近。快被看到時，咕咕會先叫你', see: 2, walk: 0.8, range: 0.82, chase: 0.8, king: 50, warn: 1, bait: 1, help: 1, back: 'hide' },
   normal: { n: '普通', t: '被看到還有一點時間躲。被抓到，回上一個衣櫃', see: 1.2, walk: 1, range: 1, chase: 1, king: 60, warn: 0, bait: 1, help: 1, back: 'hide' },
@@ -22,17 +25,18 @@ const SPELLS = {
   yarn: { n: '毛線球', wait: 8, play: 5, far: 4.4, hear: 330 },
   vase: { n: '變花瓶', wait: 5, last: 10 },
   twin: { n: '分身', wait: 12, last: 4, near: 260 },
+  mist: { n: '星霧隱身', wait: 14, last: 3 },
 };
 // 第幾層開始有什麼魔法（打完前一層的夢遊關就學會）
-const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2 });
+const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2, mist: floors >= 3 });
 const FLOORS = [
   { n: '廚房和餐廳', sub: '好香的味道，還有好多小貓', song: 'sneak', gain: 'vase', open: true },
   { n: '毛線大廳', sub: '踩到鈴鐺地毯會叮叮響', song: 'wool', gain: 'twin', open: true },
-  { n: '泡泡澡堂', sub: '濕濕的腳印會洩漏祕密', song: 'sneak', gain: '', open: false },
+  { n: '泡泡澡堂', sub: '濕濕的腳印會洩漏祕密', song: 'bath', gain: 'mist', open: true },
   { n: '鏡子書房', sub: '月光會轉彎', song: 'sneak', gain: '', open: false },
   { n: '月光寶庫', sub: '寶物最多的地方', song: 'sneak', gain: '', open: false },
 ];
-const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'] };
+const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'], mist: ['星霧隱身', '3 秒內小貓看不見你，可以走動。跑步的聲音和濕腳印還是會被發現'] };
 // 寶物：名字、主人、拿到時咕咕說的話
 const TREASURES = {
   cup: { n: '師父的茶杯', who: 'master' },
@@ -43,4 +47,8 @@ const TREASURES = {
   scarf: { n: '雪姬的紅圍巾', who: 'yuki' },
   basket: { n: '團團的籃子', who: 'tuan' },
   lamp: { n: '小影的小夜燈', who: 'shade' },
+  duck: { n: '克拉肯的泡澡鴨子', who: 'kraken' },
+  conch: { n: '鯨魚的大海螺', who: 'whale' },
+  ship: { n: '老船長的船鈴', who: 'keeper' },
+  stars: { n: '諾克斯的星星瓶', who: 'noxx' },
 };
