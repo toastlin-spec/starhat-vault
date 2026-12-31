@@ -1,0 +1,77 @@
+// ============================================================
+//  第三層的圖：水窪、踏墊、濕腳印、屏風、大浴缸、踏墊籃、雙胞胎貓的轉圈記號、蒸氣、寶物，還有港口老船長
+// ============================================================
+const WATERC = ['#f2fcff', '#86cdf4', '#c4ebff'];
+// 一格一格畫，旁邊也是水就連在一起，角落才圓圓的。like(x, y) 是那一格算不算水
+function waterCells(cells, like, grow) {
+  for (const [x, y] of cells) {
+    const u = like(x, y - 1), d = like(x, y + 1), l = like(x - 1, y), r = like(x + 1, y), q = 7 - grow, x0 = x * TS + (l ? -0.5 : q), x1 = (x + 1) * TS + (r ? 0.5 : -q), y0 = y * TS + (u ? -0.5 : q), y1 = (y + 1) * TS + (d ? 0.5 : -q), R = 20 + grow, c = (a, b) => a || b ? 0 : R;
+    ctx.beginPath(); ctx.roundRect(x0, y0, x1 - x0, y1 - y0, [c(u, l), c(u, r), c(d, r), c(d, l)]); ctx.fill();
+  }
+}
+function waterArt(cells, like) {
+  ctx.fillStyle = OUT; waterCells(cells, like, 5); ctx.fillStyle = WATERC[0]; waterCells(cells, like, 2); ctx.fillStyle = WATERC[1]; waterCells(cells, like, -3);
+  // 水底下看得到地磚
+  ctx.fillStyle = 'rgba(40,110,180,.3)'; for (const [x, y] of cells) { const l = like(x - 1, y) ? 0 : 10, r = like(x + 1, y) ? 0 : 10, u = like(x, y - 1) ? 0 : 10, d = like(x, y + 1) ? 0 : 10; for (const q of [30, 62]) { if (q < 40 || !d) ctx.fillRect(x * TS + l, y * TS + q, TS - l - r, 2); if (q < 40 || !r) ctx.fillRect(x * TS + q, y * TS + u, 2, TS - u - d); } }
+  for (const [x, y] of cells) { const a = h2(x, y, 21), b = h2(x, y, 22), X0 = x * TS, Y0 = y * TS; ctx.fillStyle = WATERC[2]; ell(X0 + 20 + a * 22, Y0 + 20 + b * 22, 13 + a * 5, 5 + b * 2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ell(X0 + 16 + a * 24, Y0 + 17 + b * 20, 5, 2.2); ctx.fill(); }
+}
+const cellsOf = o => { const out = []; for (let j = 0; j * TS < o.h; j++) for (let i = 0; i * TS < o.w; i++) out.push([o.x / TS + i, o.y / TS + j]); return out; };
+const inCells = o => (x, y) => x >= o.x / TS && x < (o.x + o.w) / TS && y >= o.y / TS && y < (o.y + o.h) / TS;
+// 水面上慢慢變大的圈圈
+function waterWaves(o, n = 2) { for (let i = 0; i < n; i++) { const q = T * 0.42 + i / n + o.x * 0.013, k = q % 1, m = Math.floor(q), a = h2(m, i, o.y + 3), b = h2(m, i, o.x + 7), x = o.x + 24 + a * (o.w - 48), y = o.y + 20 + b * (o.h - 40); ell(x, y, 3 + k * 17, 1.6 + k * 8); ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(255,255,255,${0.8 * (1 - k)})`; ctx.stroke(); } }
+// 踏墊：毛毛的，上面有一雙腳
+function matArt(o, c = '#ff9f8a') {
+  const { x, y, w, h } = o; ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i * 9 < w - 20; i++) for (const q of [y + 7, y + h - 7]) line([[x + 11 + i * 9, q], [x + 11 + i * 9, q + (q > y + h / 2 ? 5 : -5)]], 4.5, '#fff6e0'); rrect(x + 5, y + 8, w - 10, h - 16, 16); fillStroke(c, 4.4); rrect(x + 12, y + 15, w - 24, h - 30, 10); ctx.lineWidth = 3.4; ctx.strokeStyle = '#fff6e0'; ctx.setLineDash([8, 7]); ctx.stroke(); ctx.setLineDash([]);
+  footPair(x + w / 2, y + h / 2, 1.15, '#fff6e0'); ctx.restore();
+}
+const footPair = (x, y, s, c) => at0(x, y, () => { ctx.fillStyle = c; for (const m of [-1, 1]) { ell(m * 7, m * 2 + 2, 4.2, 6.4); ctx.fill(); ell(m * 7, m * 2 - 8, 3.4, 3); ctx.fill(); } }, { s });
+// 濕腳印：左腳右腳輪流，最後幾秒慢慢不見
+function printsArt(G) { for (const p of G.prints) { const k = clamp((WET.life - p.t) / WET.fade, 0, 1), m = p.n % 2 ? 1 : -1; at0(p.x, p.y + 4, () => { for (const [g, c] of [[2.2, `rgba(30,70,150,${0.75 * k})`], [0, `rgba(150,226,255,${0.98 * k})`]]) { ctx.fillStyle = c; ell(-3, m * 8, 8 + g, 5.4 + g); ctx.fill(); ell(8, m * 8, 4 + g, 4.4 + g); ctx.fill(); } }, { r: p.a }); } }
+// 腳濕濕的時候，腳邊掉下來的水滴
+const dropArt = (x, y, s = 1) => at0(x, y, () => shape([[0, -9], [6, -1, 5.4, 4], [0, 9, -5.4, 4], [-6, -1, 0, -9]], '#7ad0ff', 2.6), { s });
+function wetFeet(P) { const k = P.wet / WET.far; ell(P.x, P.y + 4, 31, 13); ctx.fillStyle = 'rgba(110,200,255,.42)'; ctx.fill(); for (let i = 0; i < 3; i++) { const q = (T * 1.3 + i / 3) % 1, m = [-22, 24, 4][i]; ctx.globalAlpha = Math.min(1, k * 3) * (1 - q); dropArt(P.x + m, P.y - 26 + q * 26, 0.95); } ctx.globalAlpha = 1; }
+// ---------- 傢俱 ----------
+Object.assign(FURNART, {
+  // 屏風（高，擋視線）：折起來的四片，上面有波浪
+  F: (f, w, h) => { const n = Math.max(2, Math.round(w / 42)), q = (w - 8) / n, H = h + 44; for (let i = 0; i < n; i++) { const x = 4 + i * q, up = i % 2 ? 9 : 0, c = i % 2 ? '#f6d9a8' : '#fff0cc'; ctx.beginPath(); ctx.moveTo(x, -up); ctx.lineTo(x + q, up - 9); ctx.lineTo(x + q, up - 9 - H); ctx.lineTo(x, -up - H); ctx.closePath(); fillStroke(c, 4.4); ctx.save(); ctx.clip(); const y = -H * 0.34 - up / 2; for (const [k, cc] of [[0, '#5fb0e0'], [15, '#8fd0f0'], [30, '#5fb0e0']]) { ctx.lineWidth = 7; ctx.strokeStyle = cc; ctx.beginPath(); for (let j = 0; j <= 4; j++) ctx.quadraticCurveTo(x + j * q / 4 - q / 8, y + k + (j % 2 ? 9 : -9), x + j * q / 4, y + k); ctx.stroke(); } if (i % 2 === 0) { circ(x + q / 2, -H * 0.72, 8); ctx.fillStyle = '#ff9f8a'; ctx.fill(); } else drawStar(x + q / 2, -H * 0.72, 8, '#ffd25a', OUT, 0); ctx.restore(); line([[x, -up], [x, -up - H]], 5, '#a8693c'); } line([[4 + n * q, n % 2 ? -9 : 0], [4 + n * q, (n % 2 ? -9 : 0) - H]], 5, '#a8693c'); },
+  // 大浴缸（矮，看得過去）
+  U: (f, w, h) => {
+    rrect(3, -h - 14, w - 6, h + 12, 26); fillStroke('#fffaf2', 5); ctx.fillStyle = 'rgba(120,140,200,.28)'; rrect(7, -22, w - 14, 17, 9); ctx.fill(); rrect(16, -h - 4, w - 32, h - 22, 18); fillStroke('#58aee8', 4.4); ctx.save(); rrect(18, -h - 2, w - 36, h - 26, 16); ctx.clip(); ctx.fillStyle = '#8fd0f6'; ctx.fillRect(16, -h - 4, w, 11);
+    for (let i = 0; i < w * h / 1500; i++) { const x = 22 + h3(f, i + 30) * (w - 44), y = -h + 4 + h3(f, i + 60) * (h - 34), edge = Math.abs(x - w / 2) > w * 0.24 || h3(f, i + 90) < 0.3; if (!edge) continue; const r = 8 + h3(f, i + 120) * 10; circ(x, y, r); fillStroke('#ffffff', 2.6, '#9ab8dc'); ctx.fillStyle = 'rgba(255,190,220,.5)'; circ(x - r * 0.3, y - r * 0.3, r * 0.3); ctx.fill(); } ctx.restore();
+    if (w > TS && h3(f, 7) < 0.72) at0(w * 0.52, -h * 0.5, () => TREART.duck(), { s: 0.5 }); for (const m of [-1, 1]) { const x = m < 0 ? 26 : w - 26; line([[x, -4], [x + m * 5, 3]], 8, OUT); line([[x, -5], [x + m * 4, 2]], 4, '#ffd25a'); }
+  },
+  // 踏墊籃（矮）：捲起來的踏墊
+  M: () => { for (const [x, c] of [[17, '#ff9f8a'], [33, '#8fd0b0'], [48, '#ffd277']]) { rrect(x - 8, -62, 16, 38, 6); fillStroke(c, 3.4); ell(x, -62, 8, 5); fillStroke('#fff6e0', 3); circ(x, -62, 1.8); ctx.fillStyle = OUT; ctx.fill(); } shape([[5, -36], [59, -36], [54, -4], [10, -4]], '#c98f52', 4.4); for (const q of [-26, -15]) line([[8, q], [56, q]], 3, '#8a5a34'); for (const q of [18, 32, 46]) line([[q, -34], [q, -6]], 3, '#8a5a34'); rrect(2, -41, 60, 10, 5); fillStroke('#e0b47a', 4); },
+});
+// ---------- 雙胞胎貓：地上的圈圈，箭頭告訴你往哪邊轉 ----------
+const TWINC = [{ c: 3, capc: '#ff8fb0', capd: '#d85a86' }, { c: 3, capc: '#5fc0c8', capd: '#2f8a98' }];
+// 每一隻守衛的樣子：雙胞胎是白貓，帽子一粉一藍；其他的不用白色，才不會認錯
+const catLook = (L, i) => L.guards[i] && L.guards[i].k === 'pair' ? TWINC[L.guards[i].side] : { c: [0, 1, 2, 4][i % 4] };
+function twinRing(G) { const g = G.guards.find(q => q.k === 'pair' && q.st === 'patrol'); if (!g) return; const c = g.path[0]; if (dist(g, c) > PAIR.r + 6) return; ctx.save(); ctx.translate(c.x, c.y + 2); circ(0, 0, 60); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,240,190,.55)'; ctx.setLineDash([12, 10]); ctx.lineDashOffset = -g.phi * 60; ctx.stroke(); ctx.setLineDash([]); for (const m of [0, 1]) { const a = g.phi + Math.PI / 2 + m * Math.PI; at0(Math.cos(a) * 60, Math.sin(a) * 60, () => shape([[-9, -11], [13, 0], [-9, 11]], '#ffe98a', 3.4), { r: a + g.spin * Math.PI / 2 }); } ctx.restore(); }
+// ---------- 蒸氣：淡淡的白霧，慢慢飄上去 ----------
+const puffArt = () => sprite('steam', 240, 240, 120, 120, () => { const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 118); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(0.5, 'rgba(255,255,255,.24)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(-120, -120, 240, 240); });
+function drawSteam(cam) { const n = lowFx ? 4 : 9, w = W + 320, h = H + 320; for (let i = 0; i < n; i++) { const x = ((i * 263 + Math.sin(T * 0.3 + i) * 40 - cam.x * 1.1) % w + w) % w - 160, y = ((i * 179 - T * (16 + i % 3 * 7) - cam.y * 1.1) % h + h) % h - 160; ctx.globalAlpha = 0.36 + Math.sin(T * 0.6 + i * 2) * 0.12; stamp(puffArt(), x, y); } ctx.globalAlpha = 1; }
+// ---------- 寶物 ----------
+Object.assign(TREART, {
+  duck: () => { shape([[-34, -26], [-38, -2, -8, 0], [30, 2, 32, -22], [32, -34, 14, -32], [-14, -28, -34, -26]], '#ffd84d', 4.4); circ(12, -42, 19); fillStroke('#ffd84d', 4.4); ctx.fillStyle = '#ffd84d'; ell(10, -28, 14, 6); ctx.fill(); shape([[-20, -22], [-14, -6, 4, -10], [10, -16, 6, -20]], '#ffc23d', 3.4); shape([[27, -44], [46, -42, 44, -35], [32, -30, 25, -34]], '#ff9f4a', 3.6); circ(16, -46, 3.8); ctx.fillStyle = OUT; ctx.fill(); circ(17.4, -47.6, 1.4); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = 'rgba(255,120,110,.55)'; ell(8, -37, 4.4, 2.8); ctx.fill(); shape([[2, -58], [4, -70, 12, -62], [20, -70, 18, -58]], '#ffd84d', 3.2); },
+  conch: () => { shape([[-36, -22], [-34, -58, 0, -60], [36, -58, 38, -24], [34, 0, 4, 0], [-26, 2, -36, -22]], '#f6b48e', 4.4); for (const [x, y, r] of [[-6, -34, 21], [-7, -34, 13], [-8, -34, 6]]) { circ(x, y, r); ctx.lineWidth = 3.6; ctx.strokeStyle = '#c9765a'; ctx.stroke(); } shape([[14, -44], [40, -34, 30, -8], [22, 0, 10, -4], [24, -22, 14, -44]], '#ffe0d0', 3.8); for (const [x, y] of [[-32, -46], [-16, -60], [8, -62]]) shape([[x - 6, y + 4], [x - 4, y - 10], [x + 6, y + 1]], '#ffd0a8', 3.4); ctx.fillStyle = 'rgba(255,255,255,.6)'; ell(-22, -44, 4, 7); ctx.fill(); },
+  ship: () => { line([[-30, 0], [-30, -62]], 11, OUT); line([[-30, 0], [-30, -62]], 5, '#b9783f'); line([[-32, -60], [22, -60]], 11, OUT); line([[-32, -60], [22, -60]], 5, '#b9783f'); rrect(-42, -7, 74, 9, 4); fillStroke('#b9783f', 4); line([[8, -58], [8, -50]], 5, OUT); shape([[-1, -50], [17, -50], [22, -30, 30, -18], [-14, -18], [-6, -30, -1, -50]], '#ffd25a', 4.4); rrect(-17, -21, 50, 8, 4); fillStroke('#ffb83d', 3.8); circ(8, -9, 5); fillStroke('#e8932a', 3); line([[1, -44], [-3, -26]], 4, 'rgba(255,255,255,.75)'); line([[13, -12], [20, -2, 17, 6]], 3.4, '#5fa8e0'); },
+  stars: () => { drawGlow(0, -30, 50, '#a8b8ff', 0.75); shape([[-13, -54], [13, -54], [12, -46, 24, -36], [32, -10, 20, 0], [-20, 0], [-32, -10, -24, -36], [-12, -46, -13, -54]], '#4a4fb0', 4.4); ctx.fillStyle = 'rgba(160,190,255,.4)'; ell(-14, -24, 5, 13); ctx.fill(); for (const [x, y, r, c] of [[-9, -14, 8, '#ffe46b'], [10, -11, 7, '#ff9fc4'], [2, -29, 8.5, '#ffe46b'], [14, -27, 5, '#9be0ff'], [-13, -31, 5, '#9be0ff']]) drawStar(x, y, r, c, OUT, 2.2); rrect(-13, -66, 26, 15, 5); fillStroke('#c98f52', 3.8); },
+});
+// ---------- 港口老船長（樣子和第五篇一樣） ----------
+function drawKeeper(x, y, s, t) {
+  const b = Math.sin(t * 2.6) * 1.2, hy = -78 + b, H = '#f4f4fa', S = '#f6d0ae'; ctx.save(); ctx.translate(x, y); ctx.scale(-s, s); ctx.lineJoin = ctx.lineCap = 'round'; for (const m of [-1, 1]) { ell(m * 10, -3, 9, 5.5); fillStroke('#6b4a3a'); } shape([[-25, -4], [-23, -34, -14, -48 + b], [14, -48 + b], [23, -34, 25, -4], [0, 4, -25, -4]], '#3f6a9a'); for (const a of [-7, 7]) for (const q of [-34, -22]) { circ(a, q, 3); fillStroke('#ffd84d', 2); }
+  for (const m of [-1, 1]) { ell(m * 23, hy + 4, 8, 13); fillStroke(H); } circ(0, hy, 29); fillStroke(S); shape([[-27, hy - 6], [-14, hy - 4, -4, hy - 15], [12, hy - 4, 27, hy - 7], [24, hy - 30, 0, hy - 30], [-24, hy - 30, -27, hy - 6]], H, 3); ctx.strokeStyle = OUT; ctx.lineWidth = 3; for (const m of [-1, 1]) { ctx.beginPath(); ctx.arc(m * 10, hy + 7, 5, 1.1 * Math.PI, 1.9 * Math.PI); ctx.stroke(); } ctx.fillStyle = 'rgba(255,120,150,.5)'; for (const m of [-18, 19]) { ell(m, hy + 13, 6, 3.5); ctx.fill(); }
+  shape([[-24, hy + 8], [-22, hy + 34, 0, hy + 40], [22, hy + 34, 24, hy + 8], [12, hy + 17, 0, hy + 12], [-12, hy + 17, -24, hy + 8]], H, 3.5); circ(0, hy + 8, 5); fillStroke('#ffb09a', 2.5); shape([[-34, hy - 34], [0, hy - 56, 34, hy - 34], [27, hy - 14], [-27, hy - 14]], '#ffffff'); rrect(-29, hy - 22, 58, 11, 4); fillStroke('#2f4a78', 3.5); ell(4, hy - 10, 27, 5); fillStroke('#22355a', 3); drawStar(0, hy - 34, 8, '#ffd84d', OUT, 2.5);
+  line([[10, hy + 15], [27, hy + 18]], 7, OUT); line([[10, hy + 15], [27, hy + 18]], 3, '#8a5a3a'); rrect(23, hy + 8, 10, 12, 3); fillStroke('#8a5a3a', 3); for (let i = 0; i < 2; i++) { const q = (t * 0.4 + i / 2) % 1; ctx.globalAlpha = 0.6 * (1 - q); circ(29 + q * 8, hy - q * 30, 4 + q * 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.globalAlpha = 1; } ctx.restore();
+}
+// ---------- 夢遊關：水灘、一直流水的地方、鋪好的踏墊 ----------
+function wetFloor(G, vis) {
+  const L = G.L; for (const o of L.puds) { if (!vis(o.cx, o.cy, 200)) continue; if (G.pud[o.i]) { for (let i = 0; i < 3; i++) { const q = (T * 0.6 + i / 3) % 1; drawStar(o.x + 24 + h2(i, o.i) * (o.w - 48), o.y + 24 + h2(i, o.i + 9) * (o.h - 48), 8 * Math.sin(q * 3.14), '#ffffff', OUT, 0); } continue; } const w = G.P.wipe && G.P.wipe.i === o.i ? 1 - G.P.wipe.t / KING.wipe * 0.8 : 1; ctx.save(); ctx.globalAlpha = G.hit['w' + o.i] ? 0.45 : 1; ctx.translate(o.cx, o.cy); ctx.scale(w, w); ctx.translate(-o.cx, -o.cy); waterArt(cellsOf(o), inCells(o)); waterWaves(o); ctx.restore(); }
+  for (const o of L.slips) { if (!vis(o.cx, o.cy, 200)) continue; ctx.save(); ctx.globalAlpha = G.hit['s' + o.i] ? 0.45 : 1; ctx.fillStyle = OUT; waterCells(cellsOf(o), inCells(o), 5); ctx.fillStyle = '#c4f0ff'; waterCells(cellsOf(o), inCells(o), 2); ctx.beginPath(); ctx.roundRect(o.x + 10, o.y + 10, o.w - 20, o.h - 20, 14); ctx.fillStyle = '#7cc8f2'; ctx.fill(); ctx.clip(); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,.75)'; for (let i = -1; i * 26 < o.h + 26; i++) { const y = o.y + i * 26 + (T * 44) % 26; ctx.beginPath(); for (let j = 0; j * 16 <= o.w + 16; j++) ctx.lineTo(o.x + j * 16, y + Math.sin(j * 1.5 + i) * 5); ctx.stroke(); } ctx.restore(); if (G.slip[o.i]) for (let j = 0; j * 128 < o.h; j++) for (let i = 0; i * 128 < o.w; i++) matArt({ x: o.x + i * 128 + 2, y: o.y + j * 128 + 2, w: Math.min(128, o.w - i * 128) - 4, h: Math.min(128, o.h - j * 128) - 4 }, (i + j) % 2 ? '#8fd0b0' : '#ff9f8a'); }
+}
+const rollArt = (x, y) => { rrect(x - 25, y - 9, 50, 17, 7); fillStroke('#ff9f8a', 3.6); ell(x - 25, y - 0.5, 6, 8.5); fillStroke('#fff6e0', 3.2); circ(x - 25, y - 0.5, 2); ctx.fillStyle = OUT; ctx.fill(); line([[x + 8, y - 9], [x + 8, y + 8]], 3.4, '#fff6e0'); };
+// 隱身中的維維：半透明，身邊有星星，圈圈是還剩多久
+function mistVivi(P) { const k = P.mist / SPELLS.mist.last; ctx.beginPath(); ctx.ellipse(P.x, P.y + 4, 36, 15, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.lineWidth = 5; ctx.strokeStyle = '#dfe8ff'; ctx.stroke(); drawGlow(P.x, P.y - 42, 78, '#9ab4ff', 0.55); ctx.globalAlpha = k < 0.28 && Math.sin(T * 24) > 0 ? 0.7 : 0.34; drawMage(P.x, P.y + 4, 0.84, palNow(), { face: P.face, t: T, step: P.mv ? P.step * 1.9 : 0 }); ctx.globalAlpha = 1; for (let i = 0; i < 6; i++) { const a = T * 2.4 + i * 1.047, z = Math.sin(a); drawStar(P.x + Math.cos(a) * 40, P.y - 42 + z * 14 - (i % 2 ? 18 : -14), 6 + z * 1.6, i % 2 ? '#fff3b0' : '#dfe8ff', OUT, 1.8); } }
+// 蹲下來擦地板
+function wipeVivi(P) { const c = Math.cos(P.ang), s = Math.sin(P.ang), q = Math.sin(T * 20) * 15; at0(P.x + c * 36 + q, P.y + s * 26 + 4, () => { rrect(-17, -8, 34, 16, 6); fillStroke('#fff6e0', 3.4); line([[-9, -2], [9, -2]], 2.6, '#ff9f8a'); }); at0(P.x, P.y + 4, () => drawMage(0, 0, 0.84, palNow(), { face: Math.abs(c) > 0.5 ? c > 0 ? 'right' : 'left' : s > 0 ? 'down' : 'up', t: T }), { sy: 0.84, r: Math.sin(T * 20) * 0.05 }); }
