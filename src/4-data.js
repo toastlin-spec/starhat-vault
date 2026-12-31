@@ -15,6 +15,8 @@ const FAT = { w: 56, h: 34, walk: 0.82, chase: 0.84, see: 0.92, yawn: 0.9, look:
 // 濕腳印：濕了以後走多遠才會自己乾、每隔多遠一個腳印、腳印留幾秒。雙胞胎貓：站在中心旁邊多遠、一秒轉多少（弧度）
 const WET = { far: 760, gap: 40, life: 12, fade: 3 };
 const PAIR = { r: 21, spin: 0.66 };
+// 貓頭鷹石像：視線多窄、看多遠（比小貓遠）、叫多久、叫聲傳多遠、光移走以後多久才醒；sweep 掃過去幾秒，hold 在兩邊停多久
+const STONE = { half: 0.88, see: 2, call: 1.5, hear: 1000, wake: 1, sweep: 2.1, hold: 0.5 };
 const DIFFS = {
   easy: { n: '輕鬆', t: '小貓走得慢、看得近。快被看到時，咕咕會先叫你', see: 2, walk: 0.8, range: 0.82, chase: 0.8, king: 50, warn: 1, bait: 1, help: 1, back: 'hide' },
   normal: { n: '普通', t: '被看到還有一點時間躲。被抓到，回上一個衣櫃', see: 1.2, walk: 1, range: 1, chase: 1, king: 60, warn: 0, bait: 1, help: 1, back: 'hide' },
@@ -26,17 +28,18 @@ const SPELLS = {
   vase: { n: '變花瓶', wait: 5, last: 10 },
   twin: { n: '分身', wait: 12, last: 4, near: 260 },
   mist: { n: '星霧隱身', wait: 14, last: 3 },
+  lull: { n: '搖籃曲', wait: 18, last: 8, far: 460 },
 };
 // 第幾層開始有什麼魔法（打完前一層的夢遊關就學會）
-const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2, mist: floors >= 3 });
+const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2, mist: floors >= 3, lull: floors >= 4 });
 const FLOORS = [
   { n: '廚房和餐廳', sub: '好香的味道，還有好多小貓', song: 'sneak', gain: 'vase', open: true },
   { n: '毛線大廳', sub: '踩到鈴鐺地毯會叮叮響', song: 'wool', gain: 'twin', open: true },
   { n: '泡泡澡堂', sub: '濕濕的腳印會洩漏祕密', song: 'bath', gain: 'mist', open: true },
-  { n: '鏡子書房', sub: '月光會轉彎', song: 'sneak', gain: '', open: false },
+  { n: '鏡子書房', sub: '月光會轉彎', song: 'study', gain: 'lull', open: true },
   { n: '月光寶庫', sub: '寶物最多的地方', song: 'sneak', gain: '', open: false },
 ];
-const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'], mist: ['星霧隱身', '3 秒內小貓看不見你，可以走動。跑步的聲音和濕腳印還是會被發現'] };
+const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'], mist: ['星霧隱身', '3 秒內小貓看不見你，可以走動。跑步的聲音和濕腳印還是會被發現'], lull: ['搖籃曲', '唱給最近的一隻小貓聽，牠會睡 8 秒。正在追你的也會睡著'] };
 // 寶物：名字、主人、拿到時咕咕說的話
 const TREASURES = {
   cup: { n: '師父的茶杯', who: 'master' },
@@ -51,4 +54,8 @@ const TREASURES = {
   conch: { n: '鯨魚的大海螺', who: 'whale' },
   ship: { n: '老船長的船鈴', who: 'keeper' },
   stars: { n: '諾克斯的星星瓶', who: 'noxx' },
+  gear: { n: '鐘錶匠的小齒輪', who: 'clocker' },
+  quill: { n: '渡鴉的羽毛筆', who: 'raven' },
+  tome: { n: '莫恩的舊魔法書', who: 'moen' },
+  music: { n: '媽媽的月亮音樂盒', who: 'mama' },
 };
