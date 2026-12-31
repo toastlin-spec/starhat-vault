@@ -1,6 +1,6 @@
 // 從標題一層一層點到走完：關卡裡用自動玩家算好的走法，選單用真的滑鼠點。node test/play.js [難度,難度] [第幾層]
 //  不寫第幾層就從頭玩到尾；寫了就從「前面都過關」的存檔接著玩那一層（可以分開同時跑）
-const { chromium } = require('playwright'), path = require('path'), assert = require('assert'), B = require('./bot.js'), { R } = B, ALL = R.LEVELS.map(l => l.id), only = process.argv[3] ? process.argv[3] - 1 : -1, IDS = only < 0 ? ALL : ALL.filter(i => R.LV[i].f === only), GAIN = ['vase', 'twin', 'mist'];
+const { chromium } = require('playwright'), path = require('path'), assert = require('assert'), B = require('./bot.js'), { R } = B, ALL = R.LEVELS.map(l => l.id), only = process.argv[3] ? process.argv[3] - 1 : -1, IDS = only < 0 ? ALL : ALL.filter(i => R.LV[i].f === only), GAIN = ['vase', 'twin', 'mist', 'lull'];
 // 把自動玩家按了什麼記下來
 function record(id, diff) { const log = new Map(), st = R.step; R.step = (G, i = {}) => { if (!log.has(G)) log.set(G, []); log.get(G).push(i); st(G, i); }; const r = R.LV[id].walk ? { G: B.solveWalk(id, diff) } : B.solve(id, diff); R.step = st; const G = r.G || r; return { list: log.get(G).map(i => [i.dx || 0, i.dy || 0, i.run ? 1 : 0, i.act ? 1 : 0, i.vase ? 1 : 0, i.yarn || 0, i.mist ? 1 : 0]), over: G.over, stamps: G.stamps, t: G.t }; }
 const VIEW = { easy: [1280, 720], normal: [844, 390], hard: [1024, 768] };

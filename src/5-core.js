@@ -24,7 +24,7 @@ function canSee(G, g, x, y) {
 // 視線的形狀（畫面用）：一根一根往外看，遇到轉角再細分，邊邊才會準
 function viewFan(G, g, max) {
   const n = g.k === 'stone' ? 48 : 26, hf = halfOf(g), out = [], R = G.L.opaque.filter(r => r.x < g.x + max && r.x + r.w > g.x - max && r.y < g.y + max && r.y + r.h > g.y - max), at = a => castRay(R, g.x, g.y, Math.cos(a), Math.sin(a), max);
-  const cut = (a, da, b, db, k) => { if (k > 0 && Math.abs(da - db) > 14) { const m = (a + b) / 2, dm = at(m); cut(a, da, m, dm, k - 1); out.push([m, dm]); cut(m, dm, b, db, k - 1); } };
+  const cut = (a, da, b, db, k) => { if (k > 0 && Math.abs(da - db) > 8) { const m = (a + b) / 2, dm = at(m); cut(a, da, m, dm, k - 1); out.push([m, dm]); cut(m, dm, b, db, k - 1); } };
   let pa = g.a - hf, pd = at(pa); out.push([pa, pd]); for (let i = 1; i <= n; i++) { const a = g.a - hf + hf * 2 * i / n, d = at(a); cut(pa, pd, a, d, 5); out.push([a, d]); pa = a; pd = d; } return out;
 }
 // ---------- 找路：格子上最短的路，再把可以直直走的地方拉直 ----------

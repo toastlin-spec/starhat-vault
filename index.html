@@ -1765,6 +1765,9 @@ addSfx('jingle', 120, () => [1568, 2093, 1760, 2349].forEach((f, i) => tone(f, 0
 addSfx('bang', 300, () => { tone(110, 0.26, 'triangle', 0.14, 0.6); noise(0.14, 0.1, 400); tone(880, 0.2, 'sine', 0.04, 0.7, 0.1); }); addSfx('snore', 900, () => { tone(98, 0.5, 'triangle', 0.06, 1.35); tone(180, 0.5, 'sine', 0.03, 0.7, 0.55); });
 addSfx('splash', 200, () => { noise(0.22, 0.09, 1500); tone(520, 0.14, 'sine', 0.06, 0.5); tone(780, 0.12, 'sine', 0.05, 1.5, 0.09); }); addSfx('dry', 200, () => { noise(0.12, 0.05, 2600); tone(660, 0.12, 'triangle', 0.05, 1.3, 0.05); }); addSfx('track', 300, () => { [440, 440, 587].forEach((f, i) => tone(f, 0.1, 'triangle', 0.06, 1.1, i * 0.12)); });
 addSfx('mist', 300, () => { noise(0.5, 0.05, 3200); [988, 1319, 1661, 1976].forEach((f, i) => tone(f, 0.3, 'sine', 0.04, 1.02, i * 0.07)); }); addSfx('wipe', 200, () => { for (let i = 0; i < 4; i++) setTimeout(() => noise(0.12, 0.06, i % 2 ? 1500 : 2100), i * 160); });
+addSfx('mirror', 120, () => { [1568, 2093, 2637].forEach((f, i) => tone(f, 0.26, 'sine', 0.045, 1, i * 0.06)); noise(0.06, 0.03, 4200); }); addSfx('shelf', 200, () => { noise(0.34, 0.09, 420); tone(92, 0.32, 'triangle', 0.09, 1.25); tone(150, 0.1, 'triangle', 0.08, 0.7, 0.3); }); addSfx('squint', 300, () => { tone(520, 0.22, 'sine', 0.05, 0.7); tone(392, 0.3, 'sine', 0.05, 0.75, 0.16); });
+addSfx('call', 500, () => { tone(392, 0.34, 'triangle', 0.11, 0.9); tone(330, 0.6, 'triangle', 0.11, 0.86, 0.34); tone(784, 0.3, 'sine', 0.04, 0.9); }); addSfx('sniff', 300, () => { for (const d of [0, 0.16, 0.32]) setTimeout(() => noise(0.09, 0.05, 1900), d * 1000); tone(660, 0.24, 'triangle', 0.05, 1.3, 0.45); }); addSfx('nibble', 200, () => { for (let i = 0; i < 3; i++) setTimeout(() => noise(0.05, 0.08, 900), i * 110); });
+addSfx('topple', 300, () => { for (let i = 0; i < 5; i++) { tone(170 - i * 12, 0.1, 'triangle', 0.1, 0.6, i * 0.08); setTimeout(() => noise(0.07, 0.07, 500), i * 80); } }); addSfx('lull', 600, () => [1319, 1047, 784, 1047, 1175, 988, 784].forEach((f, i) => tone(f, 0.42, 'sine', 0.06, 1, i * 0.17)));
 Object.assign(TRACKS, {
   // 標題：月亮下的寶庫，三拍子的感覺
   vault: { bpm: 96, lead: 'triangle', leadVol: 0.07, len: 2.2, padVol: 0.02, bassType: 'sine', bassVol: 0.09, bassPat: [0, 3, 6], chords: [[62, 65, 69], [58, 62, 65], [55, 58, 62], [57, 61, 64]], bass: [38, 46, 43, 45], mel: [81, 0, 0, 77, 0, 0, 74, 0, 82, 0, 0, 77, 0, 0, 74, 0, 79, 0, 0, 74, 0, 0, 70, 0, 76, 0, 73, 0, 69, 0, 0, 0], kick: [0], hat: [3, 6] },
@@ -1774,6 +1777,8 @@ Object.assign(TRACKS, {
   wool: { bpm: 98, lead: 'triangle', leadVol: 0.052, len: 0.75, padVol: 0.012, bassType: 'triangle', bassVol: 0.095, bassPat: [0, 3, 4, 6], chords: [[55, 58, 62], [51, 55, 58], [48, 51, 55], [50, 54, 57]], bass: [31, 39, 36, 38], mel: [74, 0, 0, 79, 0, 77, 0, 0, 75, 0, 0, 79, 0, 74, 0, 0, 72, 0, 75, 0, 79, 0, 77, 75, 74, 0, 0, 78, 0, 0, 81, 0], hat: [2, 6] },
   // 泡泡澡堂：像水滴一滴一滴，懶洋洋的
   bath: { bpm: 92, lead: 'sine', leadVol: 0.07, len: 1.1, padVol: 0.014, bassType: 'triangle', bassVol: 0.09, bassPat: [0, 3, 6], chords: [[60, 64, 69], [57, 62, 65], [55, 59, 64], [56, 59, 62]], bass: [33, 38, 36, 40], mel: [81, 0, 0, 84, 0, 0, 88, 0, 86, 0, 84, 0, 81, 0, 0, 0, 79, 0, 0, 83, 0, 0, 86, 0, 84, 0, 83, 0, 80, 0, 0, 76], hat: [4] },
+  // 鏡子書房：滴答滴答的鐘，上面有小小的音樂盒
+  study: { bpm: 100, lead: 'triangle', leadVol: 0.055, len: 1.1, padVol: 0.013, bassType: 'triangle', bassVol: 0.09, bassPat: [0, 3, 6], chords: [[57, 62, 65], [58, 62, 67], [60, 64, 67], [57, 61, 64]], bass: [38, 43, 36, 45], mel: [86, 0, 81, 0, 77, 0, 81, 0, 82, 0, 0, 79, 0, 74, 0, 0, 84, 0, 79, 0, 76, 0, 79, 0, 81, 0, 0, 77, 76, 0, 73, 0], hat: [0, 2, 4, 6] },
   // 拿到寶物以後：多一點鼓，回家的路
   home: { bpm: 116, lead: 'triangle', leadVol: 0.058, len: 0.9, padVol: 0.014, bassType: 'triangle', bassVol: 0.1, bassPat: [0, 2, 3, 5, 6], chords: [[57, 60, 64], [60, 64, 67], [53, 57, 60], [55, 59, 62]], bass: [33, 36, 41, 43], mel: [76, 0, 81, 0, 79, 76, 0, 0, 79, 0, 76, 0, 72, 0, 74, 0, 77, 0, 76, 0, 72, 0, 69, 0, 74, 0, 71, 0, 74, 79, 0, 0], kick: [0, 4], hat: [2, 6] },
   chase: { bpm: 156, lead: 'square', leadVol: 0.03, len: 0.9, padVol: 0.012, bassType: 'triangle', bassVol: 0.1, bassPat: ALL8, bassOct: true, chords: [[57, 60, 64], [58, 62, 65], [57, 60, 64], [56, 59, 62]], bass: [45, 46, 45, 44], mel: [81, 0, 84, 81, 0, 80, 81, 0, 82, 0, 86, 82, 0, 81, 82, 0, 81, 0, 84, 81, 0, 76, 0, 0, 80, 0, 83, 80, 0, 76, 74, 0], kick: [0, 2, 4, 6], snare: [2, 6], hat: ALL8 },
@@ -1797,6 +1802,8 @@ const FAT = { w: 56, h: 34, walk: 0.82, chase: 0.84, see: 0.92, yawn: 0.9, look:
 // 濕腳印：濕了以後走多遠才會自己乾、每隔多遠一個腳印、腳印留幾秒。雙胞胎貓：站在中心旁邊多遠、一秒轉多少（弧度）
 const WET = { far: 760, gap: 40, life: 12, fade: 3 };
 const PAIR = { r: 21, spin: 0.66 };
+// 貓頭鷹石像：視線多窄、看多遠（比小貓遠）、叫多久、叫聲傳多遠、光移走以後多久才醒；sweep 掃過去幾秒，hold 在兩邊停多久
+const STONE = { half: 0.88, see: 2, call: 1.5, hear: 1000, wake: 1, sweep: 2.1, hold: 0.5 };
 const DIFFS = {
   easy: { n: '輕鬆', t: '小貓走得慢、看得近。快被看到時，咕咕會先叫你', see: 2, walk: 0.8, range: 0.82, chase: 0.8, king: 50, warn: 1, bait: 1, help: 1, back: 'hide' },
   normal: { n: '普通', t: '被看到還有一點時間躲。被抓到，回上一個衣櫃', see: 1.2, walk: 1, range: 1, chase: 1, king: 60, warn: 0, bait: 1, help: 1, back: 'hide' },
@@ -1808,17 +1815,18 @@ const SPELLS = {
   vase: { n: '變花瓶', wait: 5, last: 10 },
   twin: { n: '分身', wait: 12, last: 4, near: 260 },
   mist: { n: '星霧隱身', wait: 14, last: 3 },
+  lull: { n: '搖籃曲', wait: 18, last: 8, far: 460 },
 };
 // 第幾層開始有什麼魔法（打完前一層的夢遊關就學會）
-const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2, mist: floors >= 3 });
+const spellsOf = floors => ({ yarn: true, vase: floors >= 1, twin: floors >= 2, mist: floors >= 3, lull: floors >= 4 });
 const FLOORS = [
   { n: '廚房和餐廳', sub: '好香的味道，還有好多小貓', song: 'sneak', gain: 'vase', open: true },
   { n: '毛線大廳', sub: '踩到鈴鐺地毯會叮叮響', song: 'wool', gain: 'twin', open: true },
   { n: '泡泡澡堂', sub: '濕濕的腳印會洩漏祕密', song: 'bath', gain: 'mist', open: true },
-  { n: '鏡子書房', sub: '月光會轉彎', song: 'sneak', gain: '', open: false },
+  { n: '鏡子書房', sub: '月光會轉彎', song: 'study', gain: 'lull', open: true },
   { n: '月光寶庫', sub: '寶物最多的地方', song: 'sneak', gain: '', open: false },
 ];
-const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'], mist: ['星霧隱身', '3 秒內小貓看不見你，可以走動。跑步的聲音和濕腳印還是會被發現'] };
+const GAINS = { vase: ['變花瓶', '變成花瓶站著不動，小貓就認不出來。走動會被懷疑'], twin: ['分身', '原地留下一個分身。小貓跑去追它的時候，你趕快溜走'], mist: ['星霧隱身', '3 秒內小貓看不見你，可以走動。跑步的聲音和濕腳印還是會被發現'], lull: ['搖籃曲', '唱給最近的一隻小貓聽，牠會睡 8 秒。正在追你的也會睡著'] };
 // 寶物：名字、主人、拿到時咕咕說的話
 const TREASURES = {
   cup: { n: '師父的茶杯', who: 'master' },
@@ -1833,6 +1841,10 @@ const TREASURES = {
   conch: { n: '鯨魚的大海螺', who: 'whale' },
   ship: { n: '老船長的船鈴', who: 'keeper' },
   stars: { n: '諾克斯的星星瓶', who: 'noxx' },
+  gear: { n: '鐘錶匠的小齒輪', who: 'clocker' },
+  quill: { n: '渡鴉的羽毛筆', who: 'raven' },
+  tome: { n: '莫恩的舊魔法書', who: 'moen' },
+  music: { n: '媽媽的月亮音樂盒', who: 'mama' },
 };
 // ============================================================
 //  把文字地圖變成關卡：牆、傢俱、月光、蠟燭、躲藏的地方、守衛路線
@@ -1841,9 +1853,11 @@ const TREASURES = {
 //  u 玩具箱　o 玩具　D 床
 //  第二層：Y 大毛線球 A 貓跳台（高）　S 沙發 V 真的花瓶（矮）　~ 鈴鐺地毯（走得過去）　d 門　a 鬧鐘
 //  第三層：F 屏風（高）　U 大浴缸（矮）　w 積水　m 踏墊　夢遊關：w 水灘（擦得乾）　= 濕滑的地方（要鋪踏墊）　M 踏墊籃
+//  第四層：L 書櫃 O 貓頭鷹石像（高）　N 書桌 E 扶手椅 G 地球儀 R 鏡子（矮）　夢遊關：Q 高高的書堆
+//  推得動的書架寫在 shelves：a、b 是兩個位置的左上角，s 一開始在哪一邊；岔路寫在 walk 的 fork
 // ============================================================
-const TALL = { C: 1, B: 1, H: 1, Y: 1, A: 1, F: 1 };
-const FURN = 'CBTKbHPiuD$*YASVaFUM';
+const TALL = { C: 1, B: 1, H: 1, Y: 1, A: 1, F: 1, L: 1, O: 1 };
+const FURN = 'CBTKbHPiuD$*YASVaFUMLNEGRQO';
 const rects = (map, ch) => blocks(map, ch).map((b, i) => ({ i, ...box(b.x * TS, b.y * TS, b.w * TS, b.h * TS), cx: (b.x + b.w / 2) * TS, cy: (b.y + b.h / 2) * TS }));
 const box = (x, y, w, h, o) => ({ x, y, w, h, ...o });
 const mid = t => (t + 0.5) * TS;
@@ -1859,27 +1873,53 @@ function blocks(map, ch) {
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) used.add((y + j) * w + x + i); out.push({ x, y, w: n, h: m });
   } return out;
 }
+const fatOf = r => box(r.x - PV.bx - 2, r.y - PV.by - 2, r.w + PV.bx * 2 + 4, r.h + PV.by * 2 + 4);
 const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [ax, ay] = p[i], [bx, by] = p[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) c = !c; } return c; };
 function buildLevel(d) {
   const map = d.map, h = map.length, w = map[0].length; if (map.some(r => r.length !== w)) throw new Error(d.id + ' 地圖寬度不一樣');
-  const L = { id: d.id, d, w, h, pw: w * TS, ph: h * TS, map, walls: blocks(map, '#').map(b => box(b.x * TS, b.y * TS, b.w * TS, b.h * TS, { wall: 1 })), furn: [], opaque: [], solid: [], hides: [], candles: [], fish: [], chests: [], boxes: [], toys: [], moons: [], alarms: [], bells: rects(map, '~'), doors: rects(map, 'd'), water: d.walk ? [] : rects(map, 'w'), mats: rects(map, 'm'), puds: d.walk ? rects(map, 'w') : [], slips: rects(map, '='), rolls: [], tips: (d.tips || []).map(t => ({ ...t, x: mid(t.x), y: mid(t.y), r: (t.r || 2) * TS })), bell: d.tre === 'bell' };
+  const L = { id: d.id, d, w, h, pw: w * TS, ph: h * TS, map, walls: blocks(map, '#').map(b => box(b.x * TS, b.y * TS, b.w * TS, b.h * TS, { wall: 1 })), furn: [], opaque: [], solid: [], hides: [], candles: [], fish: [], chests: [], boxes: [], toys: [], moons: [], alarms: [], bells: rects(map, '~'), doors: rects(map, 'd'), water: d.walk ? [] : rects(map, 'w'), mats: rects(map, 'm'), puds: d.walk ? rects(map, 'w') : [], slips: rects(map, '='), rolls: [], mirrors: [], shelves: [], rails: [], towers: [], plates: [], stones: [], tips: (d.tips || []).map(t => ({ ...t, x: mid(t.x), y: mid(t.y), r: (t.r || 2) * TS })), bell: d.tre === 'bell' };
   for (const k of FURN) for (const b of blocks(map, k)) {
-    const x = b.x * TS, y = b.y * TS, W = b.w * TS, H = b.h * TS, cx = x + W / 2, cy = y + H / 2, small = 'i$*uPVa'.includes(k), f = { k, x, y, w: W, h: H, cx, cy, tx: b.x, ty: b.y, n: L.furn.length };
+    const x = b.x * TS, y = b.y * TS, W = b.w * TS, H = b.h * TS, cx = x + W / 2, cy = y + H / 2, small = 'i$*uPVaGRQO'.includes(k), f = { k, x, y, w: W, h: H, cx, cy, tx: b.x, ty: b.y, n: L.furn.length };
     const r = small ? box(cx - (k === 'i' ? 12 : 26), cy - (k === 'i' ? 6 : 14), k === 'i' ? 24 : 52, k === 'i' ? 18 : 36) : box(x + 4, y + 10, W - 8, H - 14); r.k = k; L.solid.push(r); f.r = r; if (TALL[k]) L.opaque.push(r); L.furn.push(f);
     if (k === 'H') { f.i = L.hides.length; L.hides.push({ x: cx, y: y + H + 16, f }); } if (k === 'i') { f.i = L.candles.length; L.candles.push({ x: cx, y: cy + 4, r: (d.glow || 2.5) * TS, f }); } if (k === '$') { f.i = L.chests.length; L.chests.push({ x: cx, y: cy + 14, f }); }
-    if (k === 'u') { f.i = L.boxes.length; L.boxes.push({ x: cx, y: cy, f }); } if (k === 'a') { f.i = L.alarms.length; L.alarms.push({ x: cx, y: cy + 4, r: 124, f }); } if (k === 'M') L.rolls.push({ x: cx, y: cy, f }); if (k === '*') L.tre = { x: cx, y: cy, f, id: d.tre }; if (k === 'D') L.bed = { x: cx, y: cy, f };
+    if (k === 'u') { f.i = L.boxes.length; L.boxes.push({ x: cx, y: cy, f }); } if (k === 'a') { f.i = L.alarms.length; L.alarms.push({ x: cx, y: cy + 4, r: 124, f }); } if (k === 'M') L.rolls.push({ x: cx, y: cy, f }); if (k === 'Q') { f.i = L.towers.length; L.towers.push({ i: f.i, x: cx, y: cy, f }); } if (k === 'O') L.stones.push({ x: cx, y: cy, r, f });
+    if (k === 'R') { const m = (d.mirrors || []).find(m => m.x === b.x && m.y === b.y); if (!m) throw new Error(d.id + ' 鏡子沒有設定 ' + b.x + ',' + b.y); f.i = L.mirrors.length; L.mirrors.push({ i: f.i, x: cx, y: cy, dirs: m.dirs, to: m.to || 0, f }); } if (k === '*') L.tre = { x: cx, y: cy, f, id: d.tre }; if (k === 'D') L.bed = { x: cx, y: cy, f };
   }
   L.solid.push(...L.walls); L.opaque.push(...L.walls);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = map[y][x]; if (c === 'f') L.fish.push({ x: mid(x), y: mid(y) }); if (c === '@') L.start = { x: mid(x), y: mid(y) + 6, tx: x, ty: y }; if (c === 'o') L.toys.push({ x: mid(x), y: mid(y), k: L.toys.length % 4 }); }
   // 月光：從窗戶往下照的一塊斜斜的地方。x 是窗戶左邊那一格，len 是照多長，lean 是往左邊斜幾格
   for (const m of d.moons || []) { const y0 = m.y * TS, x0 = m.x * TS + 6, ww = 2 * TS - 12, y1 = y0 + m.len * TS, s = (m.lean == null ? 1.4 : m.lean) * TS; L.moons.push({ x: x0 + ww / 2, y: y0, wx: m.x * TS, p: [[x0, y0], [x0 + ww, y0], [x0 + ww - s, y1], [x0 - s, y1]], open: !m.shut, sec: m.sec }); }
-  L.exit = L.start; L.fat = L.solid.map(r => box(r.x - PV.bx - 2, r.y - PV.by - 2, r.w + PV.bx * 2 + 4, r.h + PV.by * 2 + 4));
+  L.exit = L.start; L.fat = L.solid.map(fatOf);
   // 走得到的格子（給找路用）
   L.free = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!L.fat.some(r => inBox(r, mid(x), mid(y)))) L.free[y * w + x] = 1;
-  const route = p => p.map(q => ({ x: mid(q[0]), y: mid(q[1]), wait: q[2] == null ? 0.25 : q[2], look: q[3] })); L.guards = (d.guards || []).flatMap(g => g.k === 'twins' ? [{ ...g, k: 'pair', side: 0 }, { ...g, k: 'pair', side: 1 }] : [g]).map((g, i) => ({ i, k: g.k || 'yarn', fat: g.k === 'fat', side: g.side || 0, spin: g.spin || 1, path: route(g.path), path2: route(g.path2 || g.path) }));
-  if (d.walk) { L.walk = d.walk.map(q => ({ x: mid(q[0]), y: mid(q[1]), sec: q[2] })); let s = 0; for (const q of L.walk) { if (q.sec != null) s = q.sec; else q.sec = s; } for (const t of [...L.toys, ...L.candles, ...L.moons, ...L.alarms, ...L.doors, ...L.puds, ...L.slips]) t.sec = d.secs.findIndex(v => (t.cx || t.x) < v * TS); }
-  return L;
+  const route = p => p.map(q => ({ x: mid(q[0]), y: mid(q[1]), wait: q[2] == null ? 0.25 : q[2], look: q[3] })); L.guards = (d.guards || []).flatMap(g => g.k === 'twins' ? [{ ...g, k: 'pair', side: 0 }, { ...g, k: 'pair', side: 1 }] : [g]).map((g, i) => ({ i, k: g.k || 'yarn', fat: g.k === 'fat', side: g.side || 0, spin: g.spin || 1, from: g.from, to: g.to, path: route(g.path), path2: route(g.path2 || g.path) }));
+  L.rails = (d.shelves || []).map((q, i) => ({ i, s: q.s || 0, w: q.w * TS, h: q.h * TS, at: [q.a, q.b].map(([x, y]) => ({ x: x * TS, y: y * TS })), x: mid((q.a[0] + q.b[0] + q.w - 1) / 2) }));
+  if (d.walk) { L.walk = []; let nf = 0; for (const q of d.walk) { if (!q.fork) { L.walk.push({ x: mid(q[0]), y: mid(q[1]), sec: q[2] }); continue; } q.fork.forEach((o, n) => { L.plates.push({ i: L.plates.length, f: nf, o: n, x: mid(o.plate[0]), y: mid(o.plate[1]) }); for (const p of o.pts) L.walk.push({ x: mid(p[0]), y: mid(p[1]), f: nf, o: n }); }); nf++; } let s = 0; for (const q of L.walk) { if (q.sec != null) s = q.sec; else q.sec = s; } for (const t of [...L.toys, ...L.candles, ...L.moons, ...L.alarms, ...L.doors, ...L.puds, ...L.slips, ...L.mirrors, ...L.rails, ...L.towers, ...L.plates]) t.sec = d.secs.findIndex(v => (t.cx || t.x) < v * TS); }
+  return shelfAt(L, L.rails.map(r => r.s));
 }
+// 書架擋住的範圍：整格都擋滿，才不會有光或視線從縫裡穿過去
+const shelfBox = (p, r) => box(p.x, p.y, r.w, r.h, { k: 'shelf' });
+// 書架換位置，就是換一份地圖（每一種樣子只算一次）。G.L 永遠是現在的樣子
+function shelfAt(L, sh) {
+  if (!L.rails.length) return L; const base = L.base || L, key = sh.join(''), all = base.looks || (base.looks = {}); if (all[key]) return all[key];
+  const sv = base.rails.map((r, i) => { const p = r.at[sh[i]], o = shelfBox(p, r); return { i, x: p.x, y: p.y, w: r.w, h: r.h, cx: p.x + r.w / 2, cy: p.y + r.h / 2, r: o }; }), rs = sv.map(s => s.r), fats = rs.map(fatOf), V = { ...base, base, looks: null, beamC: null, quiet: null, shelves: sv, solid: [...base.solid, ...rs], opaque: [...base.opaque, ...rs], fat: [...base.fat, ...fats], free: base.free.slice(), candles: base.candles.map(c => ({ ...c })) };
+  for (let i = 0; i < V.free.length; i++) if (fats.some(r => inBox(r, mid(i % V.w), mid(Math.floor(i / V.w))))) V.free[i] = 0; return all[key] = V;
+}
+// ---------- 鏡子：月光照到，就往面對的方向再照出去 ----------
+const DIRV = { R: [1, 0], D: [0, 1], L: [-1, 0], U: [0, -1] };
+const BEAMW = 25;
+// 從一面鏡子照出去的光：碰到牆、高的東西或另一面鏡子就停下來
+function beamFrom(L, m, dir) {
+  const [dx, dy] = DIRV[dir]; let t = 3000; for (const q of [-1, -0.5, 0, 0.5, 1]) t = Math.min(t, castRay(L.opaque, m.x - dy * q * BEAMW, m.y + dx * q * BEAMW, dx, dy, 3000));
+  for (const o of L.mirrors) { const a = (o.x - m.x) * dx + (o.y - m.y) * dy, b = (o.x - m.x) * dy + (o.y - m.y) * dx; if (o !== m && a > 20 && Math.abs(b) < 30) t = Math.min(t, a + 6); }
+  const px = -dy * BEAMW, py = dx * BEAMW, ex = m.x + dx * t, ey = m.y + dy * t; return { m: m.i, x: m.x, y: m.y, dx, dy, len: t, ex, ey, p: [[m.x + px, m.y + py], [m.x - px, m.y - py], [ex - px, ey - py], [ex + px, ey + py]] };
+}
+function beamsOf(L, moon, mir) {
+  if (!L.mirrors.length) return []; const key = moon.map(v => v ? 1 : 0).join('') + mir.join(''), all = L.beamC || (L.beamC = {}); if (all[key]) return all[key];
+  const out = [], done = {}; let now = L.moons.filter((_, i) => moon[i]).map(m => m.p); while (now.length) { const next = []; for (const m of L.mirrors) if (!done[m.i] && now.some(p => inPoly(p, m.x, m.y))) { done[m.i] = 1; const b = beamFrom(L, m, m.dirs[mir[m.i]]); out.push(b); next.push(b.p); } now = next; } return all[key] = out;
+}
+// 光照在石像身上嗎
+const stoneLit = (L, moon, beams, x, y) => L.moons.some((m, i) => moon[i] && inPoly(m.p, x, y)) || beams.some(b => Math.abs((x - b.x) * b.dy + (y - b.y) * b.dx) < 30 && Math.hypot(x - b.ex, y - b.ey) < 48);
 const LEVELS = [];
 const LV = {};
 const levelCache = {};
@@ -2254,6 +2294,151 @@ addLevel({
   ],
 });
 // ============================================================
+//  第四層：鏡子書房。4-1 鏡子和石像、4-2 推得動的書架、4-3 一道月光兩座石像、4-4 夢遊（用小魚乾帶路）
+//  mirrors：鏡子在哪一格、可以朝哪幾邊（R 右 D 下 L 左 U 上，按一下換下一個）
+//  shelves：a、b 是兩個位置的左上角，w、h 幾格大，s 一開始在哪一邊（0 是 a）
+//  k: 'stone' 是貓頭鷹石像，path 是站的那一格，眼睛從 from 掃到 to
+// ============================================================
+const ANG = d => d * Math.PI / 180;
+addLevel({
+  id: '4-1', name: '會轉彎的月光', tre: 'gear', floor: 'study', rugs: [[23, 4, 5, 3, '#4a7ab8']], map: [
+    '##############################',
+    '##############################',
+    '##############################',
+    '#..@..#LLLL......LLLL#.P.*.P.#',
+    '#.....#..............#.......#',
+    '#.....#..............#.......#',
+    '#.....#..............#.......#',
+    '#............R......O#..NN...#',
+    '#....................#..NN...#',
+    '#HH...#..............#.......#',
+    '#.....#..NN...NN.............#',
+    '#..f..#..NN...NN.............#',
+    '#.....#..............#.......#',
+    '#######..............#....f..#',
+    '#######P..f..HH...G..#$......#',
+    '#######..............#..HH...#',
+    '#######..............#.......#',
+    '##############################'],
+  moons: [{ x: 13, y: 3, len: 5, lean: 0.3 }],
+  mirrors: [{ x: 13, y: 7, dirs: 'LR' }],
+  guards: [
+    { k: 'stone', path: [[20, 7]], from: ANG(74), to: ANG(107) },
+    { path: [[8, 12.5], [12, 12.5]], path2: [[17, 9], [13, 9]] },
+    { path: [[23.5, 5.5], [27.5, 5.5]], path2: [[24, 10.5], [27.5, 10.5]] },
+  ],
+  tips: [
+    { x: 5, y: 7.5, r: 1.6, life: 6, t: '前面有貓頭鷹石像！眼睛會左右掃，看到你就大聲叫小貓來。可是牠很怕亮咕。' },
+    { x: 12.5, y: 8.4, r: 1.7, before: 1, life: 6, t: '月光照到鏡子，就會轉彎！按{act}轉鏡子，把光照到石像臉上咕。' },
+    { x: 24.5, y: 11, r: 1.6, before: 1, t: '鐘錶匠的小齒輪在上面！等小貓走過去再拿咕。' },
+    { x: 22.5, y: 10.5, r: 1.6, got: 1, t: '小貓換地方了。看一下石像還有沒有瞇著眼睛，再走咕。' },
+  ],
+});
+addLevel({
+  id: '4-2', name: '會走路的書架', tre: 'quill', floor: 'study', rugs: [[23, 4, 7, 3, '#4a7ab8']], map: [
+    '###############################',
+    '###############################',
+    '###############################',
+    '#..@..#LLLL...O...LLLL#P..*..P#',
+    '#.....#...............#.......#',
+    '#.....#...............#.......#',
+    '#.....#...............#.......#',
+    '#.....................#..LL...#',
+    '#.....................#.......#',
+    '#.....#...............#......O#',
+    '#HH...#.......#.......#.......#',
+    '#.....#.NN....#..NN...#..LL...#',
+    '#..f..#.......#...............#',
+    '#######.......#...............#',
+    '#######.......#.......#..f....#',
+    '#######...f.LL#HH...G.#HH.....#',
+    '#######LL...LL#......$#.......#',
+    '###############################'],
+  shelves: [{ a: [7, 7], b: [7, 9], w: 1, h: 2 }, { a: [9, 5], b: [13, 5], w: 3, h: 1 }, { a: [21, 12], b: [21, 14], w: 1, h: 2 }],
+  guards: [
+    { k: 'stone', path: [[14, 3]], from: ANG(73), to: ANG(107) },
+    { path: [[8.5, 13.5], [12.5, 13.5]], path2: [[8.5, 9], [12, 9]] },
+    { path: [[20, 8.5], [16.5, 8.5]], path2: [[16, 13.5], [19, 13.5]] },
+    { k: 'stone', path: [[29, 9]], from: ANG(128), to: ANG(224) },
+  ],
+  tips: [
+    { x: 5, y: 7.6, r: 1.6, life: 6, t: '書架擋住門口了！藍綠色的書架下面有輪子，按{act}就可以推開咕。' },
+    { x: 10, y: 7.4, r: 1.8, before: 1, t: '書架也可以擋住石像的眼睛。推過去，從後面走過去咕！' },
+    { x: 24, y: 13, r: 1.8, before: 1, t: '渡鴉的羽毛筆在上面！這裡也有石像，躲在書櫃後面走咕。' },
+    { x: 20.5, y: 12.6, r: 2, got: 1, t: '小貓換地方了。推過的書架，可以再推回來咕。' },
+  ],
+});
+addLevel({
+  id: '4-3', name: '兩座石像的祕密', tre: 'tome', floor: 'study', rugs: [[12, 14, 7, 3, '#6a4aa8']], map: [
+    '#############################',
+    '#############################',
+    '#############################',
+    '#..@..#LLL.....LLLL..#..P..P#',
+    '#.....#..............#......#',
+    '#.....#..............#......#',
+    '#.....#..............#..f...#',
+    '#....................#......#',
+    '#..........R.......R.#..NN..#',
+    '#HH...#..............#......#',
+    '#.....#..............#......#',
+    '#.....#.....................#',
+    '#..f..#.....................#',
+    '#######....O.......O.#HH....#',
+    '#######..............#......#',
+    '#######.f............#......#',
+    '#######LLLLLLLP*PLLLL#$.....#',
+    '#############################'],
+  moons: [{ x: 11, y: 3, len: 6, lean: 0.3 }],
+  mirrors: [{ x: 11, y: 8, dirs: 'LR' }, { x: 19, y: 8, dirs: 'UD' }],
+  shelves: [{ a: [15, 7], b: [15, 9], w: 1, h: 2 }, { a: [13, 14], b: [17, 14], w: 1, h: 2 }],
+  guards: [
+    { k: 'stone', path: [[11, 13]], from: ANG(15), to: ANG(40) },
+    { k: 'stone', path: [[19, 13]], from: ANG(165), to: ANG(140) },
+    { path: [[8, 6], [12, 6]], path2: [[14, 11.5], [18, 11.5]] },
+    { path: [[24.5, 10], [24.5, 14]], path2: [[17, 6], [13, 6]] },
+  ],
+  tips: [
+    { x: 5, y: 7.6, r: 1.6, life: 6, t: '兩座石像一起看著莫恩的魔法書！可是月光只有一道，要好好想一想咕。' },
+    { x: 12, y: 9.2, r: 1.7, before: 1, life: 6, t: '把光送到右邊的鏡子，就可以再轉一次彎！中間的書架要推開咕。' },
+    { x: 15, y: 11.6, r: 1.8, before: 1, life: 6, t: '左邊的石像被書架擋住了。右邊的那一座，用月光讓牠瞇起眼睛咕。' },
+    { x: 15, y: 11.6, r: 2.4, got: 1, t: '拿到了！小貓換地方了，慢慢走回去咕。' },
+  ],
+});
+addLevel({
+  id: '4-4', name: '小魚乾的香味', tre: 'music', boss: 1, floor: 'study', rugs: [[1, 14, 4, 3, '#4a7ab8'], [36, 13, 6, 4, '#c8506a']], secs: [14, 28, 43], map: [
+    '###########################################',
+    '###########################################',
+    '###########################################',
+    '#..LLLL...LLL.#LLLL......LLL#LLL......LLL.#',
+    '#.............#.............#.............#',
+    '#.............#.............#.............#',
+    '#.............#.....R...R...#.............#',
+    '#.............#.............#.............#',
+    '#.............#...........................#',
+    '#.......Q.....#.........o........Q........#',
+    '#.............#...........................#',
+    '#.............#.............#.............#',
+    '#...........................#.............#',
+    '#............o...........Q..#.............#',
+    '#...........................#...Q.....DDD.#',
+    '#.....@.......#.............#.........DDD.#',
+    '#.............#.G...........#.............#',
+    '#....u...NN...#.....u...NN..#..u..........#',
+    '###########################################'],
+  moons: [{ x: 20, y: 3, len: 4.4, lean: 0.3 }, { x: 35, y: 3, len: 3.4, lean: 0.3 }],
+  mirrors: [{ x: 20, y: 6, dirs: 'DR' }, { x: 24, y: 6, dirs: 'DU' }],
+  shelves: [{ a: [10, 11], b: [6, 11], w: 3, h: 1 }, { a: [38, 11], b: [34, 11], w: 3, h: 1 }],
+  walk: [[2, 16, 0], [2, 9], [4, 9], { fork: [{ plate: [6, 10], pts: [[10, 9]] }, { plate: [5, 6], pts: [[4, 5], [11, 5]] }] }, [11, 9], [11, 13],
+    [16, 13, 1], [22, 13], { fork: [{ plate: [24, 14], pts: [[26, 13]] }, { plate: [23, 11], pts: [[22, 9]] }] }, [26, 9],
+    [30, 9, 2], [31, 9], { fork: [{ plate: [32.5, 10], pts: [[39, 9]] }, { plate: [32, 6], pts: [[31, 5], [39, 5]] }, { plate: [32.5, 12.6], pts: [[31, 14], [36, 14], [36, 12.6]] }] }, [39, 12.8]],
+  tips: [
+    { x: 6, y: 14.6, r: 2, life: 7, t: '前面有高高的書堆，收不走咕！走到盤子旁邊按{act}放小魚乾，月貓王就會往香香的那一邊走。' },
+    { x: 10.5, y: 12.6, r: 1.6, t: '書架擋在路上！按{act}推開它咕。' },
+    { x: 17, y: 12, r: 2.2, life: 6, t: '光照在路上了！把鏡子轉開，或是拉上窗簾咕。' },
+    { x: 30, y: 9.5, r: 2, life: 6, t: '這裡有三條路！看清楚，哪一條沒有書堆，也沒有月光咕？' },
+  ],
+});
+// ============================================================
 //  故事對話。每句 [誰, 文字]；'' 是旁白
 //  intro 開頭；'e1-1'～ 是過關以後主人來領寶物；end1 是第一層走完
 // ============================================================
@@ -2341,8 +2526,37 @@ const STORY = {
     ['vivi', '月貓王剛剛說「大家等一下」。牠是在想念誰呢？'],
     ['noxx', '這個教你。把星星的霧披在身上，小貓就看不見你。可是數到三，就會散掉喔。'],
   ],
+  'e4-1': [
+    ['clocker', '喔喔！我的小齒輪！少了它，家裡的大鐘就停在三點不動了。'],
+    ['vivi', '三點？三點是什麼時間呀？'],
+    ['clocker', '是和朋友喝茶的時間！鐘不會響，我就不知道大家要來了。'],
+    ['owl', '那我們三點再去找你喝茶咕！要有點心喔。'],
+  ],
+  'e4-2': [
+    ['raven', '……我的筆。這是用我自己的羽毛做的。'],
+    ['vivi', '渡鴉，你都用它寫什麼呢？'],
+    ['raven', '寫信。一個人划船很安靜，寫信給你們，就像在聊天。'],
+    ['vivi', '每一封我都有收到喔！我都放在枕頭旁邊。'],
+    ['raven', '……那我今天晚上，再多寫一封。'],
+  ],
+  'e4-3': [
+    ['moen', '我的舊魔法書。小時候，師父就是用這本教我認字的。'],
+    ['vivi', '咦？書裡夾著一張畫耶！大家在屋頂上喝茶，吃月亮餅乾。'],
+    ['moen', '那是我第一次，和這麼多人一起喝茶。我捨不得忘記，就畫下來了。'],
+    ['owl', '月貓王也在畫裡咕！牠坐在餅乾盒旁邊，笑得好開心。'],
+    ['moen', '茶會結束以後，大家都回家了。……牠好像一個人，在屋頂上坐了很久。'],
+  ],
+  'e4-4': [
+    ['', '月貓王抱著音樂盒，尾巴跟著音樂輕輕搖。搖著搖著，就睡著了。'],
+    ['mama', '是我的音樂盒呀。維維小時候睡不著，我就轉給你聽，一邊唱歌。'],
+    ['vivi', '我記得！啦啦啦……媽媽唱完，我就睡著了。'],
+    ['mama', '一個人睡不著的時候，最想聽到的，就是有人在旁邊唱歌。'],
+    ['vivi', '月貓王拿的，都是有「朋友味道」的東西。牠不是想要寶物……牠是想要大家！'],
+    ['owl', '那最上面那一層，一定藏著牠最喜歡的東西咕。'],
+    ['mama', '這首歌教給你。輕輕地唱，最近的小貓聽了，就會睡著喔。'],
+  ],
 };
-const WHO = { vivi: ['維維', '#7a4fe0'], owl: ['咕咕', '#a8662a'], master: ['師父', '#2f4fa8'], yuki: ['雪姬', '#3a8ac0'], hook: ['鉤鉤船長', '#3a5a9a'], deer: ['麋鹿王', '#c0303a'], dragon: ['飛龍', '#6a4ab0'], barton: ['巴頓', '#e8484f'], tuan: ['團團', '#d8901c'], shade: ['小影', '#5a4a8a'], kraken: ['克拉肯', '#8a4a9a'], whale: ['鯨魚', '#3a78c8'], keeper: ['老船長', '#4a7a9a'], noxx: ['諾克斯', '#4a3a9a'] };
+const WHO = { vivi: ['維維', '#7a4fe0'], owl: ['咕咕', '#a8662a'], master: ['師父', '#2f4fa8'], yuki: ['雪姬', '#3a8ac0'], hook: ['鉤鉤船長', '#3a5a9a'], deer: ['麋鹿王', '#c0303a'], dragon: ['飛龍', '#6a4ab0'], barton: ['巴頓', '#e8484f'], tuan: ['團團', '#d8901c'], shade: ['小影', '#5a4a8a'], kraken: ['克拉肯', '#8a4a9a'], whale: ['鯨魚', '#3a78c8'], keeper: ['老船長', '#4a7a9a'], noxx: ['諾克斯', '#4a3a9a'], clocker: ['鐘錶匠', '#a8782a'], raven: ['渡鴉', '#3b3a6b'], moen: ['莫恩', '#5a3a8a'], mama: ['媽媽', '#a05aa8'] };
 // ============================================================
 //  規則：走路、碰撞、視線、光、拿東西、毛線球、被抓到（不碰畫面）
 //  發生的事都放進 G.ev，畫面再把它們變成特效和聲音
@@ -2356,18 +2570,21 @@ const angTo = (a, b) => { let d = (b - a) % 6.2831853; if (d > Math.PI) d -= 6.2
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const clear = (R, a, b) => { const d = dist(a, b); return d < 1 || castRay(R, a.x, a.y, (b.x - a.x) / d, (b.y - a.y) / d, d) >= d - 0.5; };
 const candleHits = (L, c, x, y) => { const d = Math.hypot(x - c.x, y - c.y); return d < c.r && (d < 2 || castRay(L.opaque, c.x, c.y, (x - c.x) / d, (y - c.y) / d, d) >= d - 0.5); };
-const litAt = (G, x, y) => G.L.moons.some((m, i) => G.moon[i] && inPoly(m.p, x, y)) || G.L.candles.some((c, i) => G.fire[i] && candleHits(G.L, c, x, y));
+const litAt = (G, x, y) => G.L.moons.some((m, i) => G.moon[i] && inPoly(m.p, x, y)) || G.L.candles.some((c, i) => G.fire[i] && candleHits(G.L, c, x, y)) || !!G.beams && G.beams.some(b => inPoly(b.p, x, y));
+// 窗簾、鏡子、書架動了以後，重新算反射的光、哪些石像被照到
+function relight(G) { const L = G.L; G.beams = beamsOf(L, G.moon, G.mir); G.daz = L.guards.map(g => g.k === 'stone' && stoneLit(L, G.moon, G.beams, g.path[0].x, g.path[0].y)); }
 // 小貓現在看多遠：[一定看得到, 亮的地方才看得到]
-const reachOf = (G, g) => g.st === 'nap' || g.st === 'yawn' ? [0, 0] : g.k === 'fat' && g.st !== 'play' ? [CAT.near * G.D.range * FAT.see, CAT.far * G.D.range * FAT.see] : g.st === 'play' ? [118, 118] : [CAT.near * G.D.range, CAT.far * G.D.range];
+const halfOf = g => g.k === 'stone' ? CAT.half * STONE.half : CAT.half;
+const reachOf = (G, g) => g.k === 'stone' ? G.daz && G.daz[g.i] || !G.strict && (g.st === 'squint' || g.st === 'call') ? [0, 0] : [CAT.near * G.D.range * STONE.see, CAT.near * G.D.range * STONE.see] : g.st === 'nap' || g.st === 'yawn' || g.st === 'doze' ? [0, 0] : g.k === 'fat' && g.st !== 'play' ? [CAT.near * G.D.range * FAT.see, CAT.far * G.D.range * FAT.see] : g.st === 'play' ? [118, 118] : [CAT.near * G.D.range, CAT.far * G.D.range];
 function canSee(G, g, x, y) {
   const [near, far] = reachOf(G, g), dx = x - g.x, dy = y - g.y, d = Math.hypot(dx, dy); if (d > far || d < 1) return false;
-  if (Math.abs(angTo(g.a, Math.atan2(dy, dx))) > CAT.half) return false; if (castRay(G.L.opaque, g.x, g.y, dx / d, dy / d, d) < d - 0.5) return false; return d <= near || litAt(G, x, y);
+  if (Math.abs(angTo(g.a, Math.atan2(dy, dx))) > halfOf(g)) return false; if (castRay(G.L.opaque, g.x, g.y, dx / d, dy / d, d) < d - 0.5) return false; return d <= near || litAt(G, x, y);
 }
 // 視線的形狀（畫面用）：一根一根往外看，遇到轉角再細分，邊邊才會準
 function viewFan(G, g, max) {
-  const n = 26, out = [], R = G.L.opaque.filter(r => r.x < g.x + max && r.x + r.w > g.x - max && r.y < g.y + max && r.y + r.h > g.y - max), at = a => castRay(R, g.x, g.y, Math.cos(a), Math.sin(a), max);
-  const cut = (a, da, b, db, k) => { if (k > 0 && Math.abs(da - db) > 14) { const m = (a + b) / 2, dm = at(m); cut(a, da, m, dm, k - 1); out.push([m, dm]); cut(m, dm, b, db, k - 1); } };
-  let pa = g.a - CAT.half, pd = at(pa); out.push([pa, pd]); for (let i = 1; i <= n; i++) { const a = g.a - CAT.half + CAT.half * 2 * i / n, d = at(a); cut(pa, pd, a, d, 5); out.push([a, d]); pa = a; pd = d; } return out;
+  const n = g.k === 'stone' ? 48 : 26, hf = halfOf(g), out = [], R = G.L.opaque.filter(r => r.x < g.x + max && r.x + r.w > g.x - max && r.y < g.y + max && r.y + r.h > g.y - max), at = a => castRay(R, g.x, g.y, Math.cos(a), Math.sin(a), max);
+  const cut = (a, da, b, db, k) => { if (k > 0 && Math.abs(da - db) > 8) { const m = (a + b) / 2, dm = at(m); cut(a, da, m, dm, k - 1); out.push([m, dm]); cut(m, dm, b, db, k - 1); } };
+  let pa = g.a - hf, pd = at(pa); out.push([pa, pd]); for (let i = 1; i <= n; i++) { const a = g.a - hf + hf * 2 * i / n, d = at(a); cut(pa, pd, a, d, 5); out.push([a, d]); pa = a; pd = d; } return out;
 }
 // ---------- 找路：格子上最短的路，再把可以直直走的地方拉直 ----------
 const freeAt = (L, x, y) => { const tx = Math.floor(x / TS), ty = Math.floor(y / TS); return tx >= 0 && ty >= 0 && tx < L.w && ty < L.h && !!L.free[ty * L.w + tx]; };
@@ -2380,9 +2597,9 @@ function findPath(L, x0, y0, x1, y1) {
 }
 // ---------- 開始一關 ----------
 function newGame(L, o = {}) {
-  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0, mist: 0 }, twin: null, prints: [], printN: 0, pud: L.puds.map(() => false), slip: L.slips.map(() => false), bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
+  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0, mist: 0, lull: 0 }, mir: L.mirrors.map(m => m.to), sh: L.rails.map(r => r.s), plate: L.plates.map(() => 0), beams: [], daz: [], twin: null, prints: [], printN: 0, pud: L.puds.map(() => false), slip: L.slips.map(() => false), bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
     P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [], wet: 0, pd: 0, mist: 0, mats: 0, wipe: null }, guards: [] };
-  if (L.walk) startWalk(G); else resetGuards(G); return G;
+  G.L = L = shelfAt(L, G.sh); relight(G); if (L.walk) startWalk(G); else resetGuards(G); return G;
 }
 const note = (G, k, o = {}) => G.ev.push({ k, ...o });
 const speak = (G, text, life = 4) => { G.say = { text, t: 0, life }; note(G, 'say'); };
@@ -2411,16 +2628,26 @@ function actionOf(G) {
   if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 34); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
   L.candles.forEach((c, i) => add(c.x, c.y, { k: 'fire', i, n: G.fire[i] ? '吹熄' : '點亮' })); L.chests.forEach((c, i) => { if (!G.opened[i]) add(c.x, c.y, { k: 'chest', i, n: '打開' }); });
   L.doors.forEach((o, i) => { if (!G.doors[i]) for (const y of [o.y - 14, o.y + o.h + 14]) add(clamp(P.x, o.x + 20, o.x + o.w - 20), y, { k: 'door', i, n: '開門' }, 14); }); L.alarms.forEach((o, i) => { if (G.snooze[i] < snoozeOf(G) - 1) add(o.x, o.y, { k: 'alarm', i, n: '按掉' }, 10); });
-  L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), { k: 'wipe', i, n: '擦乾' }); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), P.mats ? { k: 'mat', i, n: '鋪踏墊' } : { k: 'nomat', i, n: '要踏墊' }); }); L.rolls.forEach((o, i) => { if (P.mats < KING.mats) add(o.x, o.y, { k: 'roll', i, n: '拿踏墊' }, 20); }); return b;
+  L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), { k: 'wipe', i, n: '擦乾' }); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), P.mats ? { k: 'mat', i, n: '鋪踏墊' } : { k: 'nomat', i, n: '要踏墊' }); }); L.rolls.forEach((o, i) => { if (P.mats < KING.mats) add(o.x, o.y, { k: 'roll', i, n: '拿踏墊' }, 20); });
+  L.mirrors.forEach((m, i) => add(m.x, m.y, { k: 'mirror', i, n: '轉鏡子' }, 4)); L.shelves.forEach((o, i) => add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 16, o.y + o.h - 10), { k: 'shelf', i, n: '推開' }, 10)); L.plates.forEach((o, i) => { if (forkOpen(G, o.f)) add(o.x, o.y, { k: 'plate', i, n: G.plate[i] ? '拿起來' : '放小魚乾' }, 10); }); return b;
 }
 function doAction(G) {
-  const a = actionOf(G), P = G.P; if (!a) return; if (a.k === 'out') { const h = G.L.hides[P.hide]; P.hide = -1; P.x = h.x; P.y = h.y; P.face = 'down'; note(G, 'unhide', { x: P.x, y: P.y }); }
+  const a = actionOf(G), P = G.P; if (!a) return; act(G, a, P); if (a.k === 'moon' || a.k === 'mirror' || a.k === 'take') relight(G);
+}
+function act(G, a, P) {
+  if (a.k === 'mirror') { G.mir[a.i] = (G.mir[a.i] + 1) % G.L.mirrors[a.i].dirs.length; note(G, 'mirror', { i: a.i, x: a.x, y: a.y }); return; } if (a.k === 'shelf') { pushShelf(G, a.i); return; } if (a.k === 'plate') { G.plate[a.i] = G.plate[a.i] ? 0 : 1; reroute(G); note(G, 'plate', { i: a.i, on: !!G.plate[a.i], x: a.x, y: a.y }); return; }
+  if (a.k === 'out') { const h = G.L.hides[P.hide]; P.hide = -1; P.x = h.x; P.y = h.y; P.face = 'down'; note(G, 'unhide', { x: P.x, y: P.y }); }
   else if (a.k === 'hide') { const h = G.L.hides[a.i]; P.hide = a.i; P.x = h.x; P.y = h.y; P.mv = false; setCp(G, a.i); note(G, 'hide', { x: P.x, y: P.y }); }
   else if (a.k === 'take') { G.got = true; note(G, 'take', { x: a.x, y: a.y }); if (G.L.walk) return; swapGuards(G); if (G.L.d.reopen) G.moon = G.moon.map((_, i) => G.L.moons[i].open); }
   else if (a.k === 'moon') { G.moon[a.i] = !G.moon[a.i]; note(G, 'curtain', { i: a.i, on: G.moon[a.i], x: a.x, y: a.y }); } else if (a.k === 'fire') { G.fire[a.i] = !G.fire[a.i]; note(G, 'candle', { i: a.i, on: G.fire[a.i], x: a.x, y: a.y }); }
   else if (a.k === 'chest') note(G, 'ask', { i: a.i });
   else if (a.k === 'door') { G.doors[a.i] = true; note(G, 'door', { i: a.i, x: G.L.doors[a.i].cx, y: G.L.doors[a.i].cy }); } else if (a.k === 'alarm') { G.snooze[a.i] = snoozeOf(G); note(G, 'snooze', { i: a.i, x: a.x, y: a.y }); }
   else if (a.k === 'wipe') { P.wipe = { i: a.i, t: 0 }; P.ang = Math.atan2(a.y - P.y, a.x - P.x); note(G, 'wipe', { x: a.x, y: a.y }); } else if (a.k === 'mat') { const o = G.L.slips[a.i]; P.mats--; G.slip[a.i] = true; note(G, 'mat', { i: a.i, x: o.cx, y: o.cy }); } else if (a.k === 'nomat') note(G, 'nope', { text: '先去籃子拿踏墊咕' }); else if (a.k === 'roll') { P.mats = KING.mats; note(G, 'roll', { x: a.x, y: a.y }); }
+}
+// 推書架：滑到另一邊。要去的地方有人、有小貓就推不動
+function pushShelf(G, i, quiet) {
+  const r = G.L.rails[i], to = 1 - G.sh[i], p = r.at[to], T = box(p.x, p.y, r.w, r.h), near = (q, m) => q.x > T.x - m && q.x < T.x + T.w + m && q.y > T.y - m && q.y < T.y + T.h + m, no = near(G.P, 14) && (G.P.hide < 0) ? '站開一點再推咕' : G.guards.some(g => near(g, 26)) || G.king && !quiet && near(G.king, 26) ? '有人擋住了，等一下咕' : ''; if (no) { if (!quiet) note(G, 'nope', { text: no }); return false; }
+  G.sh = G.sh.slice(); G.sh[i] = to; G.L = shelfAt(G.L, G.sh); relight(G); for (const g of G.guards) { g.go = null; g.goT = 0; } if (G.ball && near(G.ball, 6)) { note(G, 'unball', { x: G.ball.x, y: G.ball.y }); G.ball = null; } if (G.twin && near(G.twin, 6)) endTwin(G); note(G, 'shelf', { i, x: p.x + r.w / 2, y: p.y + r.h / 2 }); return true;
 }
 const chestDone = (G, i, ok) => { G.opened[i] = true; if (ok) G.helps++; note(G, 'chest', { ok, x: G.L.chests[i].x, y: G.L.chests[i].y }); };
 function setCp(G, i) { if (G.cp === i) return; G.cp = i; G.seg = 0; note(G, 'cp', { i, x: G.L.hides[i].x, y: G.L.hides[i].y }); }
@@ -2442,7 +2669,7 @@ function stepBall(G, dt) {
 }
 // 咕咕幫忙：飛到最近的小貓旁邊，把牠帶到遠一點的地方
 function callOwl(G) {
-  const P = G.P; if (G.helps < 1 || G.owl || G.L.walk) return false; const list = G.guards.filter(g => g.st !== 'play' && dist(g, P) < 760).sort((a, b) => (b.st === 'chase') - (a.st === 'chase') || dist(a, P) - dist(b, P)), g = list[0]; if (!g) { note(G, 'nope', { text: '附近沒有小貓咕' }); return false; }
+  const P = G.P; if (G.helps < 1 || G.owl || G.L.walk) return false; const list = G.guards.filter(g => g.k !== 'stone' && g.st !== 'play' && g.st !== 'doze' && dist(g, P) < 760).sort((a, b) => (b.st === 'chase') - (a.st === 'chase') || dist(a, P) - dist(b, P)), g = list[0]; if (!g) { note(G, 'nope', { text: '附近沒有小貓咕' }); return false; }
   let best = null, bs = -1e9; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const x = mid(Math.floor(g.x / TS) + i), y = mid(Math.floor(g.y / TS) + j); if (!freeAt(G.L, x, y)) continue; const p = findPath(G.L, g.x, g.y, x, y); if (!p || p.len > 5) continue; const s = Math.min(6, Math.hypot(x - P.x, y - P.y) / TS) + p.len * 0.4; if (s > bs) { bs = s; best = { x, y }; } } if (!best) return false;
   G.helps--; G.owl = { ...best, g: g.i, left: 9, on: false }; g.st = 'goto'; g.bait = 'owl'; g.go = null; g.m = 0; note(G, 'owl', { x: g.x, y: g.y }); return true;
 }
@@ -2454,9 +2681,9 @@ function sendBack(G) {
 }
 // ---------- 一格 ----------
 function step(G, inp = {}) {
-  const dt = STEP, P = G.P, L = G.L; if (G.over) return; G.t += dt; if (G.say && (G.say.t += dt) > G.say.life) G.say = null; for (const k in G.wait) G.wait[k] = Math.max(0, G.wait[k] - dt);
+  const dt = STEP, P = G.P; let L = G.L; if (G.over) return; G.t += dt; if (G.say && (G.say.t += dt) > G.say.life) G.say = null; for (const k in G.wait) G.wait[k] = Math.max(0, G.wait[k] - dt);
   if (G.out) { G.out.t += dt; if (G.out.t > 1.8) { G.out = null; sendBack(G); } return; }
-  if (inp.act) doAction(G); if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.mist) callMist(G); if (inp.owl) callOwl(G);
+  if (inp.act) { doAction(G); L = G.L; } if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.mist) callMist(G); if (inp.lull) callLull(G); if (inp.owl) callOwl(G);
   let dx = inp.dx || 0, dy = inp.dy || 0; if (P.wipe) { dx = dy = 0; if ((P.wipe.t += dt) >= KING.wipe) { const o = L.puds[P.wipe.i]; G.pud[P.wipe.i] = true; P.wipe = null; note(G, 'wiped', { x: o.cx, y: o.cy }); } } const m = Math.hypot(dx, dy); P.mv = false; P.run = false; P.push = m > 0.2 && P.hide < 0;
   if (m > 0.2 && P.hide < 0) { dx /= m; dy /= m; const run = !!inp.run && !P.form, v = (P.form ? PV.vase : run ? PV.run : PV.walk) * dt; P.ang = Math.atan2(dy, dx); P.face = faceOf(P.ang); P.mv = moveBody(L, P, dx * v, dy * v, G); P.run = run && P.mv; if (P.mv) { P.step += v * 0.055; footWet(G, v); } }
   P.still = P.mv ? 0 : P.still + dt; if (P.form) { P.formT -= dt; if (P.formT <= 0) turnVase(G); }
@@ -2484,10 +2711,15 @@ function footWet(G, v) {
 }
 // 星霧隱身：3 秒看不見。跑步的聲音和濕腳印還是會被發現
 function callMist(G) { const P = G.P; if (!G.spells.mist || G.wait.mist > 0 || P.hide >= 0 || P.form || G.L.walk) return false; G.wait.mist = SPELLS.mist.wait; P.mist = SPELLS.mist.last; note(G, 'mist', { x: P.x, y: P.y }); return true; }
+// 搖籃曲：最近的一隻小貓睡 8 秒。石像聽不見；沒有小貓的話不會用掉
+function callLull(G) {
+  const P = G.P; if (!G.spells.lull || G.wait.lull > 0 || P.hide >= 0 || P.form || G.L.walk) return false; const g = G.guards.filter(g => g.k !== 'stone' && g.st !== 'nap' && g.st !== 'doze' && dist(g, P) < SPELLS.lull.far).sort((a, b) => (b.st === 'chase') - (a.st === 'chase') || dist(a, P) - dist(b, P))[0]; if (!g) { note(G, 'nope', { text: '附近沒有醒著的小貓咕' }); return false; }
+  G.wait.lull = SPELLS.lull.wait; g.st = 'doze'; g.t = SPELLS.lull.last; g.m = 0; g.peek = 0; g.bait = ''; g.go = null; note(G, 'lull', { i: g.i, x: g.x, y: g.y, px: P.x, py: P.y }); return true;
+}
 // 分身：原地留下一個維維，看到的小貓都跑去追它
 function callTwin(G) {
   const P = G.P; if (!G.spells.twin || G.wait.twin > 0 || P.hide >= 0 || P.form || G.L.walk) return false; G.wait.twin = SPELLS.twin.wait; G.twin = { x: P.x, y: P.y, face: P.face, left: SPELLS.twin.last }; note(G, 'twin', { x: P.x, y: P.y });
-  for (const g of G.guards) { const d = dist(g, P); if (g.st === 'chase' || g.st === 'sniff' || !['nap', 'yawn', 'play'].includes(g.st) && (canSee(G, g, P.x, P.y) || d < SPELLS.twin.near && clear(G.L.opaque, g, P))) toTwin(G, g); } return true;
+  for (const g of G.guards) { if (g.k === 'stone') continue; const d = dist(g, P); if (g.st === 'chase' || g.st === 'sniff' || !['nap', 'yawn', 'play', 'doze'].includes(g.st) && (canSee(G, g, P.x, P.y) || d < SPELLS.twin.near && clear(G.L.opaque, g, P))) toTwin(G, g); } return true;
 }
 const toTwin = (G, g) => { g.st = 'goto'; g.bait = 'twin'; g.go = null; g.m = 0; g.peek = 0; };
 const endTwin = G => { note(G, 'untwin', { x: G.twin.x, y: G.twin.y }); G.twin = null; };
@@ -2497,7 +2729,9 @@ const endTwin = G => { note(G, 'untwin', { x: G.twin.x, y: G.twin.y }); G.twin =
 //  雙胞胎貓（pair）：兩隻背對背，phi 是現在該看的方向，一起慢慢轉。被引開的那一隻回來以後，還是跟另一隻背對背
 //  st：patrol 巡邏、track 跟著濕腳印走、hear 聽到聲音、goto 去找毛線球或咕咕、play 在玩、chase 追、lost 找不到、sniff 在衣櫃前聞聞、back 走回去
 // ============================================================
-const newGuard = (r, p) => ({ i: r.i, k: r.k, x: p[0].x, y: p[0].y, a: p[0].look != null ? p[0].look : Math.atan2(p[1 % p.length].y - p[0].y, p[1 % p.length].x - p[0].x), n: 1 % p.length, w: 0, st: r.fat ? 'nap' : 'patrol', t: 0, poke: 0, m: 0, path: p, go: null, goT: 0, last: null, lost: 0, see: false, mv: false, walk: r.i * 7, bait: '', hearN: 0, aim: 0, peek: 0, ...(r.k === 'pair' ? pairAt(p[0], (p[0].look || 0) + r.side * Math.PI, r.spin) : {}) });
+const newGuard = (r, p) => ({ i: r.i, k: r.k, x: p[0].x, y: p[0].y, a: p[0].look != null ? p[0].look : Math.atan2(p[1 % p.length].y - p[0].y, p[1 % p.length].x - p[0].x), n: 1 % p.length, w: 0, st: r.fat ? 'nap' : 'patrol', t: 0, poke: 0, m: 0, path: p, go: null, goT: 0, last: null, lost: 0, see: false, mv: false, walk: r.i * 7, bait: '', hearN: 0, aim: 0, peek: 0, ...(r.k === 'pair' ? pairAt(p[0], (p[0].look || 0) + r.side * Math.PI, r.spin) : r.k === 'stone' ? { st: 'scan', from: r.from, to: r.to, sw: 0, a: r.from } : {}) });
+// 石像的頭現在轉到哪裡：從 from 掃到 to、停一下、再掃回來
+const sweepAt = g => { const q = STONE.sweep + STONE.hold, k = g.sw % (q * 2), one = v => { v = clamp(v / STONE.sweep, 0, 1); return v * v * (3 - 2 * v); }; return g.from + (g.to - g.from) * (k < q ? one(k) : 1 - one(k - q)); };
 const pairAt = (c, phi, spin) => ({ phi, spin, a: phi, x: c.x + Math.cos(phi) * PAIR.r, y: c.y + Math.sin(phi) * PAIR.r });
 const resetGuards = G => { G.guards = G.L.guards.map(r => newGuard(r, G.got ? r.path2 : r.path)); };
 // 拿到寶物：小貓換路線，自己走過去
@@ -2515,14 +2749,24 @@ function goTo(G, g, x, y, v, dt, every = 0.3) {
 function wakeFat(G, g, x, y) { if (g.st === 'nap') { g.st = 'yawn'; g.t = FAT.yawn; note(G, 'yawn', { i: g.i, x: g.x, y: g.y }); } else if (['back', 'lost', 'look'].includes(g.st)) { g.st = 'look'; g.t = 0; g.go = null; } else if (g.st !== 'yawn') return; g.hx = x; g.hy = y; g.poke = 0; }
 function makeNoise(G, x, y, r) { for (const g of G.guards) { const d = Math.hypot(g.x - x, g.y - y); if (g.k === 'fat') { if (d <= r) wakeFat(G, g, x, y); continue; } if (d > r || !['patrol', 'back', 'hear', 'lost'].includes(g.st)) continue; if (g.st !== 'hear') { g.st = 'hear'; g.hearN = 0; note(G, 'hear', { i: g.i, x: g.x, y: g.y }); } g.t = 1.5; g.hearN++; g.aim = Math.atan2(y - g.y, x - g.x); g.hx = x; g.hy = y; } }
 // 毛線球落地：附近走得過去的小貓都跑來玩
-function lure(G, b, r) { for (const g of G.guards) { if (g.k === 'fat' || dist(g, b) > r || g.st === 'play' || g.bait === 'twin' || g.bait === 'owl' || g.st === 'chase' && !G.D.bait) continue; const p = findPath(G.L, g.x, g.y, b.x, b.y); if (!p || p.len > 10) continue; g.st = 'goto'; g.bait = 'yarn'; g.go = null; g.m = 0; note(G, 'want', { i: g.i, x: g.x, y: g.y }); } }
+function lure(G, b, r) { for (const g of G.guards) { if (g.k === 'fat' || g.k === 'stone' || dist(g, b) > r || g.st === 'play' || g.st === 'doze' || g.bait === 'twin' || g.bait === 'owl' || g.st === 'chase' && !G.D.bait) continue; const p = findPath(G.L, g.x, g.y, b.x, b.y); if (!p || p.len > 10) continue; g.st = 'goto'; g.bait = 'yarn'; g.go = null; g.m = 0; note(G, 'want', { i: g.i, x: g.x, y: g.y }); } }
 // 看到濕腳印：從最近的那一個開始，一個一個跟到最新的
 function spotPrint(G, g) { let b = null, bd = 1e9; for (const p of G.prints) { if (p.by >> g.i & 1) continue; const d = dist(p, g); if (d < bd && canSee(G, g, p.x, p.y)) { bd = d; b = p; } } if (!b) return false; g.st = 'track'; g.tn = b.n; g.t = 0.4; g.go = null; g.hearN = 0; note(G, 'track', { i: g.i, x: g.x, y: g.y }); return true; }
 const hidden = P => P.hide >= 0 || P.mist > 0 || P.form === 'vase' && P.still > 0.12;
+// 石像：左右掃。看到人就停下來盯著，看滿了叫一聲，附近的小貓都跑過去看
+function stepStone(G, g, dt) {
+  const P = G.P, D = G.D; g.mv = false; g.see = false; if (G.daz[g.i]) { if (g.st !== 'squint') { g.st = 'squint'; note(G, 'squint', { i: g.i, x: g.x, y: g.y }); } g.t = STONE.wake; g.m = g.peek = 0; g.sw += dt * D.walk; g.a = sweepAt(g); return; }
+  if (g.st === 'squint') { g.sw += dt * D.walk; g.a = sweepAt(g); if ((g.t -= dt) <= 0) { g.st = 'scan'; note(G, 'stare', { i: g.i, x: g.x, y: g.y }); } return; } if (g.st === 'call') { if ((g.t -= dt) <= 0) g.st = 'scan'; return; }
+  g.see = !hidden(P) && canSee(G, g, P.x, P.y); if (g.see) { if (g.m <= 0) { note(G, 'see', { i: g.i, x: g.x, y: g.y }); G.seen++; } g.m += dt / D.see; g.aim = Math.atan2(P.y - g.y, P.x - g.x); g.peek = 0.5; } else { g.m = Math.max(0, g.m - dt * 0.5); g.peek = Math.max(0, g.peek - dt); }
+  if (g.m >= 1) { g.st = 'call'; g.t = STONE.call; g.m = g.peek = 0; note(G, 'call', { i: g.i, x: g.x, y: g.y }); for (const c of G.guards) { if (c.k === 'stone' || dist(c, g) > STONE.hear) continue; if (c.k === 'fat') wakeFat(G, c, P.x, P.y); else if (['patrol', 'back', 'hear', 'lost', 'track'].includes(c.st)) { c.st = 'hear'; c.hearN = 4; c.hx = P.x; c.hy = P.y; c.aim = Math.atan2(P.y - c.y, P.x - c.x); c.t = 1.5; c.go = null; c.goT = 0; } } return; }
+  if (g.peek > 0) { turnTo(g, g.aim, 1.6 * dt); return; } g.sw += dt * D.walk; turnTo(g, sweepAt(g), 3 * dt);
+}
 function stepGuard(G, g, dt) {
+  if (g.k === 'stone') { stepStone(G, g, dt); return; }
   const P = G.P, D = G.D, fat = g.k === 'fat', v = CAT.walk * D.walk * (fat ? FAT.walk : 1), run = CAT.chase * D.chase * (fat ? FAT.chase : 1), d = Math.hypot(P.x - g.x, P.y - g.y); g.mv = false; if (g.k === 'pair') g.phi += g.spin * PAIR.spin * D.walk * dt; const free = !hidden(P); g.see = free && canSee(G, g, P.x, P.y);
   if (g.st === 'nap') { const p = g.path[0]; g.m = 0; g.peek = 0; if (p.look != null) turnTo(g, p.look, 3 * dt); if (free && P.push && Math.abs(P.x - g.x) < FAT.w + 8 && Math.abs(P.y - g.y) < FAT.h + 8) { g.poke += dt; if (g.poke > 0.5) wakeFat(G, g, P.x, P.y); } else g.poke = Math.max(0, g.poke - dt); return; }
   if (g.st === 'yawn') { turnTo(g, Math.atan2(g.hy - g.y, g.hx - g.x), 2.5 * dt); g.t -= dt; if (g.t <= 0) { g.st = 'look'; g.t = 0; g.go = null; } return; }
+  if (g.st === 'doze') { g.m = g.peek = 0; g.see = false; if ((g.t -= dt) <= 0) { note(G, 'wake', { i: g.i, x: g.x, y: g.y }); goBack(g); } return; }
   // 追分身：眼睛只看著它，除非維維就在旁邊
   if (G.twin && !g.bait && ['patrol', 'back', 'hear', 'look', 'lost'].includes(g.st) && canSee(G, g, G.twin.x, G.twin.y)) toTwin(G, g); if (g.bait === 'twin' && d > 90) g.see = false;
   // 撞到小貓，牠當然會發現
@@ -2570,17 +2814,23 @@ const goBack = g => { g.st = 'back'; g.go = null; g.bait = ''; g.m = 0; g.hearN 
 //  第三層：水灘要擦乾（蹲下來擦一下），一直流水的地方擦不乾，要去籃子拿踏墊來鋪
 //  碰到一樣就少一格「睡得多熟」。四格都沒了，牠走回這一段的開頭
 // ============================================================
-const KING = { r: 40, touch: 50, max: 4, heal: 14, bag: 2, back: 230, snooze: 900, wipe: 0.7, mats: 2 };
+const KING = { r: 40, touch: 50, max: 4, heal: 14, bag: 2, back: 230, snooze: 900, wipe: 0.7, mats: 2, book: 44 };
 const snoozeOf = G => KING.snooze / G.D.king;                                // 按掉以後安靜幾秒（月貓王走 900 點那麼久）
 const atDoor = (o, x, y) => Math.abs(x - o.cx) < o.w / 2 + 10 && Math.abs(y - o.cy) < o.h / 2 + 34;
 function startWalk(G) {
-  const L = G.L, w = L.walk; G.king = { x: w[0].x, y: w[0].y, n: 1, sec: 0, sleep: KING.max, heal: 0, st: 'wait', t: 5, face: 'right', walk: 0, stir: 0, inv: 0, bumps: 0, backs: 0, why: '' }; G.toys = L.toys.map(t => ({ ...t, st: 'on' })); G.hit = {};
+  const L = G.L, w = L.walk; G.king = { x: w[0].x, y: w[0].y, n: 1, sec: 0, sleep: KING.max, heal: 0, st: 'wait', t: 5, face: 'right', walk: 0, stir: 0, inv: 0, bumps: 0, backs: 0, why: '', pick: {}, path: [] }; reroute(G); G.toys = L.toys.map(t => ({ ...t, st: 'on' })); G.hit = {};
 }
+// ---------- 岔路：放了小魚乾的那一邊比較香。走進去以後（pick）就不能再改 ----------
+const forkOpen = (G, f) => !!G.king && G.king.pick[f] == null && G.king.st !== 'back' && G.king.st !== 'bed';
+const smellOf = (G, f) => { const p = G.L.plates.find(p => p.f === f && G.plate[p.i]); return p ? p.o : 0; };
+function reroute(G) { const K = G.king, L = G.L, sm = {}; K.path = L.walk.filter(q => { if (q.f == null) return true; if (sm[q.f] == null) sm[q.f] = K.pick[q.f] != null ? K.pick[q.f] : smellOf(G, q.f); return q.o === sm[q.f]; }); }
+const atShelf = (o, x, y) => x > o.r.x - 24 && x < o.r.x + o.r.w + 24 && y > o.r.y - 14 && y < o.r.y + o.r.h + 24;
 // 從現在的位置沿著路走，前面有什麼（畫面的提醒和自動玩家都用）：回傳 [{ k, i, d }]，d 是還要走多遠
 function aheadOf(G) {
-  const L = G.L, K = G.king, pts = [{ x: K.x, y: K.y }, ...L.walk.slice(K.n)], out = [], seen = {}; let d = 0; const put = (k, i, dd) => { if (!seen[k + i]) { seen[k + i] = 1; out.push({ k, i, d: dd }); } };
-  for (let s = 0; s + 1 < pts.length; s++) { const a = pts[s], b = pts[s + 1], n = dist(a, b); for (let q = 0; q <= n; q += 16) { const x = a.x + (b.x - a.x) * q / (n || 1), y = a.y + (b.y - a.y) * q / (n || 1); G.toys.forEach((t, i) => { if (t.st === 'on' && Math.hypot(t.x - x, t.y - y) < KING.r) put('toy', i, d + q); }); L.moons.forEach((m, i) => { if (G.moon[i] && !G.hit['m' + i] && inPoly(m.p, x, y)) put('moon', i, d + q); }); L.candles.forEach((c, i) => { if (G.fire[i] && !G.hit['c' + i] && candleHits(L, c, x, y)) put('fire', i, d + q); });
-    L.doors.forEach((o, i) => { if (!G.doors[i] && atDoor(o, x, y)) put('door', i, d + q); }); L.alarms.forEach((o, i) => { if (!G.hit['a' + i] && Math.hypot(o.x - x, o.y - y) < o.r && G.snooze[i] - 1 < (d + q) / G.D.king) put('alarm', i, d + q); }); L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i] && inBox(o, x, y)) put('wipe', i, d + q); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i] && inBox(o, x, y)) put('mat', i, d + q); }); } d += n; } return out.sort((a, b) => a.d - b.d);
+  const L = G.L, K = G.king, pts = [{ x: K.x, y: K.y }, ...K.path.slice(K.n)], out = [], seen = {}; let d = 0, node = null; const put = (k, i, dd) => { if (!seen[k + i]) { seen[k + i] = 1; out.push({ k, i, d: dd, f: node.f, o: node.o }); } };
+  for (let s = 0; s + 1 < pts.length; s++) { const a = pts[s], b = node = pts[s + 1], n = dist(a, b); for (let q = 0; q <= n; q += 16) { const x = a.x + (b.x - a.x) * q / (n || 1), y = a.y + (b.y - a.y) * q / (n || 1); G.toys.forEach((t, i) => { if (t.st === 'on' && Math.hypot(t.x - x, t.y - y) < KING.r) put('toy', i, d + q); }); L.moons.forEach((m, i) => { if (G.moon[i] && !G.hit['m' + i] && inPoly(m.p, x, y)) put('moon', i, d + q); }); L.candles.forEach((c, i) => { if (G.fire[i] && !G.hit['c' + i] && candleHits(L, c, x, y)) put('fire', i, d + q); });
+    L.doors.forEach((o, i) => { if (!G.doors[i] && atDoor(o, x, y)) put('door', i, d + q); }); L.alarms.forEach((o, i) => { if (!G.hit['a' + i] && Math.hypot(o.x - x, o.y - y) < o.r && G.snooze[i] - 1 < (d + q) / G.D.king) put('alarm', i, d + q); }); L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i] && inBox(o, x, y)) put('wipe', i, d + q); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i] && inBox(o, x, y)) put('mat', i, d + q); });
+    G.beams.forEach(m => { if (!G.hit['b' + m.m] && inPoly(m.p, x, y)) put('beam', m.m, d + q); }); L.towers.forEach((o, i) => { if (!G.hit['t' + i] && Math.hypot(o.x - x, o.y - y) < KING.book) put('tower', i, d + q); }); L.shelves.forEach((o, i) => { if (!G.hit['h' + i] && atShelf(o, x, y)) put('shelf', i, d + q); }); } d += n; } return out.sort((a, b) => a.d - b.d);
 }
 function stir(G, why, x, y) {
   const K = G.king; if (K.inv > 0 || K.st === 'back' || K.st === 'bed') return; K.sleep--; K.bumps++; K.heal = 0; K.inv = 1.6; K.why = why; note(G, 'stir', { why, x, y, left: K.sleep }); K.st = 'bump'; K.t = 1.1;
@@ -2590,24 +2840,29 @@ function stir(G, why, x, y) {
 function resetSec(G) {
   const L = G.L, K = G.king, P = G.P; G.toys.forEach((t, i) => { if (t.sec >= K.sec) t.st = 'on'; }); P.bag = P.bag.filter(i => G.toys[i].sec < K.sec); L.moons.forEach((m, i) => { if (m.sec >= K.sec) { G.moon[i] = m.open; delete G.hit['m' + i]; } }); L.candles.forEach((c, i) => { if (c.sec >= K.sec) { G.fire[i] = true; delete G.hit['c' + i]; } });
   L.doors.forEach((o, i) => { if (o.sec >= K.sec) G.doors[i] = false; }); L.alarms.forEach((o, i) => { if (o.sec >= K.sec) { G.snooze[i] = 0; delete G.hit['a' + i]; } }); L.puds.forEach((o, i) => { if (o.sec >= K.sec) { G.pud[i] = false; delete G.hit['w' + i]; } }); L.slips.forEach((o, i) => { if (o.sec >= K.sec) { G.slip[i] = false; delete G.hit['s' + i]; } });
+  L.mirrors.forEach((o, i) => { if (o.sec >= K.sec) { G.mir[i] = o.to; delete G.hit['b' + i]; } }); L.towers.forEach((o, i) => { if (o.sec >= K.sec) delete G.hit['t' + i]; }); L.rails.forEach((o, i) => { if (o.sec >= K.sec) { delete G.hit['h' + i]; if (G.sh[i] !== o.s) pushShelf(G, i, 1); } }); L.plates.forEach((o, i) => { if (o.sec >= K.sec) { G.plate[i] = 0; delete K.pick[o.f]; } }); relight(G); reroute(G);
 }
 function stepWalk(G, dt) {
-  const L = G.L, K = G.king, P = G.P; K.inv = Math.max(0, K.inv - dt); K.mv = false; G.snooze.forEach((s, i) => { if (s > 0 && (G.snooze[i] = Math.max(0, s - dt)) === 0) note(G, 'ring', { i, x: L.alarms[i].x, y: L.alarms[i].y }); });
+  let L = G.L; const K = G.king, P = G.P; K.inv = Math.max(0, K.inv - dt); K.mv = false; G.snooze.forEach((s, i) => { if (s > 0 && (G.snooze[i] = Math.max(0, s - dt)) === 0) note(G, 'ring', { i, x: L.alarms[i].x, y: L.alarms[i].y }); });
   // 拿玩具、放進玩具箱
   G.toys.forEach((t, i) => { if (t.st === 'on' && P.bag.length < KING.bag && Math.hypot(t.x - P.x, t.y - P.y) < 46) { t.st = 'bag'; P.bag.push(i); note(G, 'pick', { x: t.x, y: t.y, k: t.k }); } else if (t.st === 'on' && P.bag.length >= KING.bag && Math.hypot(t.x - P.x, t.y - P.y) < 40 && !(G.fullT > 0)) { G.fullT = 1.5; note(G, 'full', { x: P.x, y: P.y }); } }); G.fullT = (G.fullT || 0) - dt;
   if (P.bag.length) for (const b of L.boxes) if (Math.hypot(b.x - P.x, b.y - P.y) < 96) { P.bag.forEach(i => { G.toys[i].st = 'in'; }); note(G, 'drop', { x: b.x, y: b.y - 20, n: P.bag.length }); P.bag = []; break; }
   if (K.st === 'bed') { K.t += dt; if (K.t > 2.4 && !G.got) { G.got = true; note(G, 'take', { x: L.bed.x, y: L.bed.y }); } if (K.t > 4.2) finish(G, (K.bumps ? 0 : 2) | (K.backs ? 0 : 4)); return; }
   if (K.st === 'wait') { K.t -= dt; if (K.t <= 0) K.st = 'walk'; return; } if (K.st === 'bump') { K.t -= dt; if (K.t <= 0) K.st = 'walk'; return; }
-  if (K.st === 'back') { if (K.t > 0) { K.t -= dt; return; } if (!K.go) { let s = L.walk.findIndex(q => q.sec === K.sec); K.home = s; K.go = findPath(L, K.x, K.y, L.walk[s].x, L.walk[s].y) || []; K.gi = 0; } const p = K.go[K.gi]; if (!p) { K.st = 'wait'; K.t = 3; K.sleep = KING.max; K.n = Math.min(K.home + 1, L.walk.length - 1); K.inv = 1; resetSec(G); note(G, 'again', { x: K.x, y: K.y }); return; } const d = dist(K, p), s = Math.min(d, KING.back * dt); if (d < 2) { K.gi++; return; } K.face = faceOf(Math.atan2(p.y - K.y, p.x - K.x)); K.x += (p.x - K.x) / d * s; K.y += (p.y - K.y) / d * s; K.mv = true; K.walk += s; return; }
+  if (K.st === 'back') { if (K.t > 0) { K.t -= dt; return; } if (!K.go) { let s = K.path.findIndex(q => q.sec === K.sec); K.home = s; K.go = findPath(L, K.x, K.y, K.path[s].x, K.path[s].y) || []; K.gi = 0; } const p = K.go[K.gi]; if (!p) { K.st = 'wait'; K.t = 3; K.sleep = KING.max; K.inv = 1; resetSec(G); K.n = Math.min(K.home + 1, K.path.length - 1); note(G, 'again', { x: K.x, y: K.y }); return; } const d = dist(K, p), s = Math.min(d, KING.back * dt); if (d < 2) { K.gi++; return; } K.face = faceOf(Math.atan2(p.y - K.y, p.x - K.x)); K.x += (p.x - K.x) / d * s; K.y += (p.y - K.y) / d * s; K.mv = true; K.walk += s; return; }
   if (K.sleep < KING.max && (K.heal += dt) >= KING.heal) { K.heal = 0; K.sleep++; note(G, 'deeper', { x: K.x, y: K.y }); }
   // 走路
-  const p = L.walk[K.n], d = dist(K, p), s = Math.min(d, G.D.king * dt); if (d > 0.5) { K.face = faceOf(Math.atan2(p.y - K.y, p.x - K.x)); K.x += (p.x - K.x) / d * s; K.y += (p.y - K.y) / d * s; K.mv = true; K.walk += s; }
-  if (d - s < 0.5) { K.sec = Math.max(K.sec, p.sec); if (K.n + 1 >= L.walk.length) { K.st = 'bed'; K.t = 0; K.x = L.bed.x; K.y = L.bed.y; P.bag = []; note(G, 'bed', { x: K.x, y: K.y }); return; } K.n++; if (L.walk[K.n].sec > K.sec) { K.sec = L.walk[K.n].sec; note(G, 'sec', { n: K.sec }); } }
+  const p = K.path[K.n], d = dist(K, p), s = Math.min(d, G.D.king * dt); if (d > 0.5) { K.face = faceOf(Math.atan2(p.y - K.y, p.x - K.x)); K.x += (p.x - K.x) / d * s; K.y += (p.y - K.y) / d * s; K.mv = true; K.walk += s; }
+  if (d - s < 0.5) { K.sec = Math.max(K.sec, p.sec); if (K.n + 1 >= K.path.length) { K.st = 'bed'; K.t = 0; K.x = L.bed.x; K.y = L.bed.y; P.bag = []; note(G, 'bed', { x: K.x, y: K.y }); return; } K.n++; const q = K.path[K.n]; if (q.sec > K.sec) { K.sec = q.sec; note(G, 'sec', { n: K.sec }); } if (q.f != null && K.pick[q.f] == null) { K.pick[q.f] = q.o; const s = L.plates.find(o => o.f === q.f && o.o === q.o); if (s && G.plate[s.i]) note(G, 'smell', { x: K.x, y: K.y }); } }
+  // 走到盤子旁邊，小魚乾就吃掉了（還是閉著眼睛）
+  L.plates.forEach((o, i) => { if (G.plate[i] && K.pick[o.f] != null && Math.hypot(o.x - K.x, o.y - K.y) < 84) { G.plate[i] = 0; note(G, 'nibble', { x: o.x, y: o.y }); } });
   // 碰到東西
   G.toys.forEach((t, i) => { if (t.st === 'on' && Math.hypot(t.x - K.x, t.y - K.y) < KING.r) { t.st = 'hit'; note(G, 'kick', { x: t.x, y: t.y, k: t.k }); stir(G, 'toy', t.x, t.y); } });
   L.moons.forEach((m, i) => { if (G.moon[i] && !G.hit['m' + i] && inPoly(m.p, K.x, K.y)) { G.hit['m' + i] = 1; stir(G, 'light', K.x, K.y); } }); L.candles.forEach((c, i) => { if (G.fire[i] && !G.hit['c' + i] && candleHits(L, c, K.x, K.y)) { G.hit['c' + i] = 1; stir(G, 'light', K.x, K.y); } });
   L.doors.forEach((o, i) => { if (!G.doors[i] && atDoor(o, K.x, K.y)) { G.doors[i] = true; note(G, 'bang', { x: o.cx, y: o.cy }); stir(G, 'door', o.cx, o.cy); } }); L.alarms.forEach((o, i) => { if (!G.snooze[i] && !G.hit['a' + i] && Math.hypot(o.x - K.x, o.y - K.y) < o.r) { G.hit['a' + i] = 1; stir(G, 'ring', o.x, o.y); } });
   L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i] && inBox(o, K.x, K.y)) { G.hit['w' + i] = 1; note(G, 'splash', { x: K.x, y: K.y, big: 1 }); stir(G, 'wet', K.x, K.y); } }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i] && inBox(o, K.x, K.y)) { G.hit['s' + i] = 1; note(G, 'splash', { x: K.x, y: K.y, big: 1 }); stir(G, 'slip', K.x, K.y); } });
+  for (const b of G.beams) if (!G.hit['b' + b.m] && inPoly(b.p, K.x, K.y)) { G.hit['b' + b.m] = 1; stir(G, 'light', K.x, K.y); } L.towers.forEach((o, i) => { if (!G.hit['t' + i] && Math.hypot(o.x - K.x, o.y - K.y) < KING.book) { G.hit['t' + i] = 1; note(G, 'topple', { i, x: o.x, y: o.y }); stir(G, 'book', o.x, o.y); } });
+  for (const o of L.shelves) if (!G.hit['h' + o.i] && atShelf(o, K.x, K.y)) { G.hit['h' + o.i] = 1; note(G, 'bang', { x: o.cx, y: o.cy }); stir(G, 'shelf', o.cx, o.cy); pushShelf(G, o.i, 1); } L = G.L;
   // 維維太靠近，或在旁邊跑步
   const pd = Math.hypot(P.x - K.x, P.y - K.y); if (P.hide < 0 && pd < KING.touch && K.inv <= 0) { stir(G, 'you', P.x, P.y); const a = Math.atan2(P.y - K.y, P.x - K.x); for (let i = 0; i < 8; i++) moveBody(L, P, Math.cos(a) * 9, Math.sin(a) * 9, G); }
   // 跑步的聲音慢慢加，踩到鈴鐺地毯一次加很多（jingle）。滿了就吵到牠
@@ -3026,7 +3281,7 @@ function wardrobe(w, h, o) {
 }
 const NIGHT = 'rgba(28,22,104,.36)';
 function furnSprite(k, f, lit, o = {}) {
-  const w = f.w, h = f.h, key = `f${k}|${w}|${h}|${'CKTYVU'.includes(k) ? f.tx + ',' + f.ty : ''}|${lit ? 1 : 0}|${o.on ? 1 : 0}${o.in ? 1 : 0}${o.look || 0}`; return sprite(key, w + 24, h + 134, 12, h + 118, () => { if (k === 'H') wardrobe(w, h, o); else FURNART[k](f, w, h, o); if (!lit) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = NIGHT; ctx.fillRect(-20, -h - 130, w + 40, h + 150); ctx.globalCompositeOperation = 'source-over'; } });
+  const w = f.w, h = f.h, key = `f${k}|${w}|${h}|${'CKTYVULNQs'.includes(k) ? f.tx + ',' + f.ty : ''}|${lit ? 1 : 0}|${o.on ? 1 : 0}${o.in ? 1 : 0}${o.look || 0}`; return sprite(key, w + 24, h + 134, 12, h + 118, () => { if (k === 'H') wardrobe(w, h, o); else FURNART[k](f, w, h, o); if (!lit) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = NIGHT; ctx.fillRect(-20, -h - 130, w + 40, h + 150); ctx.globalCompositeOperation = 'source-over'; } });
 }
 // ============================================================
 //  第二層的圖：胖胖貓、大毛線球、貓跳台、真的花瓶、鈴鐺地毯、門、鬧鐘、寶物，還有團團
@@ -3172,13 +3427,114 @@ function mistVivi(P) { const k = P.mist / SPELLS.mist.last; ctx.beginPath(); ctx
 // 蹲下來擦地板
 function wipeVivi(P) { const c = Math.cos(P.ang), s = Math.sin(P.ang), q = Math.sin(T * 20) * 15; at0(P.x + c * 36 + q, P.y + s * 26 + 4, () => { rrect(-17, -8, 34, 16, 6); fillStroke('#fff6e0', 3.4); line([[-9, -2], [9, -2]], 2.6, '#ff9f8a'); }); at0(P.x, P.y + 4, () => drawMage(0, 0, 0.84, palNow(), { face: Math.abs(c) > 0.5 ? c > 0 ? 'right' : 'left' : s > 0 ? 'down' : 'up', t: T }), { sy: 0.84, r: Math.sin(T * 20) * 0.05 }); }
 // ============================================================
+//  第四層的圖：書櫃、推得動的書架和軌道、鏡子和反射的光、貓頭鷹石像、地球儀、書堆、小魚乾盤子、寶物，還有新來的主人
+// ============================================================
+const BOOKC = ['#e8606a', '#ffb84d', '#6fbf7a', '#5fa8e0', '#a884e8', '#f0e2c4', '#ff94b8', '#4a8a9a'];
+// 一排書：x0 到 x1，站在 y 上面，最高 h。sd 讓每一排都不一樣
+function bookRow(f, sd, x0, x1, y, h) {
+  let x = x0, i = 0; while (x < x1 - 9) { const q = h3(f, sd + i * 3), w = Math.min(x1 - x, 9 + Math.floor(h3(f, sd + i * 5 + 1) * 7)), k = h * (0.66 + h3(f, sd + i * 7 + 2) * 0.3), c = BOOKC[Math.floor(q * 8)]; if (q > 0.93 && x1 - x > 30) { circ(x + 12, y - 10, 9); fillStroke('#ffe9a0', 2.6); x += 27; i++; continue; } rrect(x, y - k, w, k, 2.4); fillStroke(c, 2.6); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(x + 2, y - k * 0.76, w - 4, 3); ctx.fillRect(x + 2, y - k * 0.3, w - 4, 2.4); x += w + 1.4; i++; }
+}
+const spinBook = (x, y, w, c, r = 0) => at0(x, y, () => { rrect(-w / 2, -10, w, 11, 2.6); fillStroke(c, 2.8); ctx.fillStyle = '#fff8e6'; ctx.fillRect(w / 2 - 5, -7.4, 4, 6); }, { r });
+Object.assign(FURNART, {
+  // 書櫃（高，擋視線）：靠牆不會動
+  L: (f, w, h) => {
+    const top = -h - 62, fy = -112; rrect(3, top, w - 6, h + 58, 8); fillStroke('#5a3030', 4.5); rrect(9, top + 6, w - 18, h + 60 + fy - 4, 5); ctx.fillStyle = '#7a4640'; ctx.fill(); if (h > TS) for (let i = 0; i * 62 < w - 44; i++) { const x = 34 + i * 62 + h3(f, i + 50) * 8, y = top + 60 + h3(f, i + 51) * 20; spinBook(x, y, 40, BOOKC[Math.floor(h3(f, i + 52) * 8)], h3(f, i + 53) * 0.3 - 0.15); if (h3(f, i + 54) > 0.4) spinBook(x + 3, y - 12, 34, BOOKC[Math.floor(h3(f, i + 55) * 8)], h3(f, i + 56) * 0.3 - 0.15); }
+    rrect(3, fy, w - 6, -fy - 3, 7); fillStroke('#7a4640', 4.5); for (const [r, y] of [[0, fy + 9], [1, fy + 57]]) { rrect(11, y, w - 22, 42, 3); fillStroke('#3a2028', 3); bookRow(f, r * 40 + 3, 15, w - 15, y + 40, 38); }
+  },
+  // 推得動的書架：藍綠色，下面有金色的輪子
+  s: (f, w, h) => {
+    const top = -h - 58, fy = -110; for (const x of [15, w - 15]) { circ(x, -3, 9); fillStroke('#ffd25a', 3.6); circ(x, -3, 3); ctx.fillStyle = OUT; ctx.fill(); } rrect(3, top, w - 6, h + 50, 9); fillStroke('#2f6a7a', 4.5); rrect(9, top + 6, w - 18, h + 54 + fy - 2, 5); ctx.fillStyle = '#4a94a4'; ctx.fill(); if (h > TS) { for (let i = 0; i * 62 < w - 44; i++) { const x = 33 + i * 62; spinBook(x, top + 58, 40, BOOKC[Math.floor(h3(f, i + 52) * 8)], 0.06); spinBook(x + 2, top + 46, 32, BOOKC[Math.floor(h3(f, i + 55) * 8)], -0.1); yarnAt(x, top + 92, 12, 0.4, '#ffd277'); } }
+    rrect(3, fy, w - 6, -fy - 10, 7); fillStroke('#4a94a4', 4.5); for (const [r, y] of [[0, fy + 8], [1, fy + 53]]) { rrect(11, y, w - 22, 39, 3); fillStroke('#1f4654', 3); bookRow(f, r * 40 + 7, 15, w - 15, y + 37, 35); } for (const x of [w / 2]) { rrect(x - 15, -18, 30, 9, 4.5); fillStroke('#ffd25a', 3); }
+  },
+  // 書桌（矮）：攤開的書、墨水、檯燈
+  N: (f, w, h) => {
+    rrect(3, -h - 6, w - 6, h - 16, 8); fillStroke('#a8644a', 4.5); rrect(11, -h + 1, w - 22, h - 32, 5); ctx.fillStyle = '#3f8a72'; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(255,224,140,.8)'; ctx.stroke(); rrect(3, -30, w - 6, 26, 6); fillStroke('#8a4a38', 4.5); for (let i = 0; i * TS < w - 8; i++) { rrect(12 + i * TS, -25, TS - 24, 15, 3); ctx.lineWidth = 2.6; ctx.strokeStyle = '#5a2c28'; ctx.stroke(); circ(TS / 2 + i * TS, -17, 3); fillStroke('#ffd84d', 2); }
+    const n = Math.round(w / TS), m = Math.max(1, Math.round((h - 20) / 58)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = TS / 2 + i * TS, y = -h + 30 + j * 56, k = (Math.floor(h3(f, 3) * 5) + i * 2 + j) % 5; if (k === 0) { shape([[x - 24, y - 7], [x - 12, y - 14, x, y - 7], [x + 12, y - 14, x + 24, y - 7], [x + 24, y + 11], [x + 12, y + 4, x, y + 11], [x - 12, y + 4, x - 24, y + 11]], '#fffaf0', 3.2); line([[x, y - 7], [x, y + 10]], 2.4, OUT); for (const q of [-16, -11, 9, 14]) line([[x + q - 3, y - 4], [x + q - 3, y + 4]], 2, '#b8a8c8'); } else if (k === 1) { rrect(x - 9, y - 9, 18, 17, 5); fillStroke('#3a4a9a', 3.2); rrect(x - 6, y - 14, 12, 7, 2); fillStroke('#c8d8ff', 2.8); shape([[x + 3, y - 12], [x + 10, y - 34, x + 24, y - 40], [x + 20, y - 22, x + 6, y - 10]], '#fff', 2.8); } else if (k === 2) { spinBook(x, y + 8, 38, '#e8606a'); spinBook(x + 2, y - 3, 32, '#5fa8e0', 0.06); spinBook(x - 1, y - 14, 34, '#ffb84d', -0.05); } else if (k === 3) { rrect(x - 13, y + 1, 26, 8, 4); fillStroke('#ffd84d', 3); line([[x, y], [x, y - 20]], 7, OUT); line([[x, y], [x, y - 20]], 3, '#ffd84d'); shape([[x - 19, y - 16], [x - 12, y - 36, x, y - 36], [x + 12, y - 36, x + 19, y - 16]], '#6fbf7a', 3.4); } else { rrect(x - 19, y - 10, 38, 21, 3); fillStroke('#fff3d6', 3); line([[x - 13, y - 4], [x + 11, y - 4]], 2.2, '#b8a8c8'); line([[x - 13, y + 2], [x + 5, y + 2]], 2.2, '#b8a8c8'); drawStar(x + 10, y + 5, 5, '#ffd84d', OUT, 1.6); } }
+  },
+  // 地球儀（矮）
+  G: f => { ctx.save(); ctx.translate(TS / 2, -10); ell(0, -3, 20, 7); fillStroke('#8a4a38', 4); rrect(-4, -20, 8, 18, 2); fillStroke('#c98a4a', 3.2); circ(0, -42, 23); fillStroke('#5fb0e0', 4.2); ctx.save(); circ(0, -42, 21); ctx.clip(); ctx.fillStyle = '#8fd07a'; for (const [x, y, a, b] of [[-10, -52, 11, 7], [9, -40, 10, 9], [-12, -30, 8, 6]]) { ell(x, y, a, b); ctx.fill(); } ctx.fillStyle = 'rgba(255,255,255,.4)'; ell(-9, -53, 5, 8); ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.arc(0, -42, 28, -1.9, 1.3); ctx.lineWidth = 9; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 4.4; ctx.strokeStyle = '#ffd25a'; ctx.stroke(); drawStar(6, -69, 6, '#ffd84d', OUT, 2); ctx.restore(); },
+  // 扶手椅（矮）
+  E: (f, w, h) => { rrect(7, -h - 32, w - 14, h + 8, 16); fillStroke('#3f7a92', 4.5); rrect(15, -36, w - 30, 22, 7); fillStroke('#6fb0c4', 4); for (const m of [2, w - 20]) { rrect(m, -44, 18, 40, 9); fillStroke('#4a8ea8', 4.4); } },
+  // 石像的台座（頭會動，另外畫）
+  O: () => { ctx.save(); ctx.translate(TS / 2, -10); rrect(-30, -10, 60, 14, 4); fillStroke('#7a7ea8', 4.2); shape([[-22, -10], [-19, -40], [19, -40], [22, -10]], '#9a9ec6', 4.2); rrect(-25, -48, 50, 12, 4); fillStroke('#b8bce0', 4); drawStar(0, -25, 8, '#ffd84d', OUT, 2.4); ctx.restore(); },
+  // 鏡子的腳
+  R: () => { ctx.save(); ctx.translate(TS / 2, -12); ell(0, -2, 21, 8); fillStroke('#c98a2a', 4); fat([[0, -4], [0, -24]], 6, '#ffd25a', 3); ctx.restore(); },
+  // 高高的書堆。on：已經倒下來了
+  Q: (f, w, h, o) => {
+    ctx.save(); ctx.translate(TS / 2, -8); if (o.on) { for (const [x, y, r, c] of [[-26, -2, 0.2, 0], [22, 2, -0.3, 1], [-4, -12, 0.5, 2], [30, -12, 0.9, 3], [-34, -16, -0.6, 4], [6, 2, 0.1, 5], [-10, -24, -0.2, 6]]) spinBook(x, y, 38, BOOKC[c], r); ctx.restore(); return; }
+    for (let i = 0; i < 9; i++) spinBook(Math.sin(i * 2.1 + f.tx) * (2 + i * 0.7), -i * 10.6, 46 - (i % 3) * 5, BOOKC[(i * 3 + f.tx) % 8], Math.sin(i * 1.7 + f.ty) * 0.05); shape([[-20, -98], [-9, -105, 0, -98], [9, -105, 20, -98], [20, -86], [9, -92, 0, -86], [-9, -92, -20, -86]], '#fffaf0', 3); ctx.restore();
+  },
+});
+// ---------- 推得動的書架：地上的軌道、要滑去的地方 ----------
+function railArt(r) {
+  const [a, b] = r.at, x0 = Math.min(a.x, b.x), y0 = Math.min(a.y, b.y), x1 = Math.max(a.x, b.x) + r.w, y1 = Math.max(a.y, b.y) + r.h; ctx.save(); rrect(x0 + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 10); ctx.fillStyle = 'rgba(40,50,100,.3)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,224,140,.6)'; ctx.stroke(); const flat = a.y === b.y; for (const m of [0.24, 0.76]) { const p = flat ? [[x0 + 12, y0 + r.h * m], [x1 - 12, y0 + r.h * m]] : [[x0 + r.w * m, y0 + 12], [x0 + r.w * m, y1 - 12]]; line(p, 9, OUT); line(p, 4.4, '#e0b04a'); } ctx.restore();
+}
+const shelfPos = i => { const r = X.L.rails[i], k = X.sh[i]; return { x: lerp(r.at[0].x, r.at[1].x, k), y: lerp(r.at[0].y, r.at[1].y, k), w: r.w, h: r.h }; };
+// 走過去的時候，畫出它會滑到哪裡
+function shelfGhost(G, i) { const r = G.L.rails[i], p = r.at[1 - G.sh[i]], o = G.L.shelves[i]; ctx.save(); rrect(p.x + 5, p.y + 5, r.w - 10, r.h - 10, 10); ctx.fillStyle = 'rgba(150,240,255,.24)'; ctx.fill(); ctx.setLineDash([12, 9]); ctx.lineDashOffset = -T * 30; ctx.lineWidth = 4; ctx.strokeStyle = '#b8f4ff'; ctx.stroke(); ctx.setLineDash([]); ctx.restore(); const a = Math.atan2(p.y + r.h / 2 - o.cy, p.x + r.w / 2 - o.cx), k = Math.sin(T * 5) * 5; at0(p.x + r.w / 2 + Math.cos(a) * k, p.y + r.h / 2 + Math.sin(a) * k, () => shape([[-14, -15], [15, 0], [-14, 15]], '#b8f4ff', 4), { r: a }); }
+// ---------- 鏡子 ----------
+const mirLit = (G, i) => G.beams.some(b => b.m === i);
+function mirrorHead(G, m) {
+  const [dx, dy] = DIRV[m.dirs[G.mir[m.i]]], lit = mirLit(G, m.i), y = m.y - 35, wob = Math.sin(clamp(X.mirT[m.i] || 0, 0, 1) * 9) * (X.mirT[m.i] || 0) * 0.3; if (lit) drawGlow(m.x, y, 62 + Math.sin(T * 4) * 5, '#dcecff', 0.85);
+  at0(m.x, y, () => {
+    const face = dy < 0 ? 0 : 1, rx = dx ? 17 : 25; if (dx) { ctx.scale(dx, 1); ell(-5, 0, rx + 5, 32); fillStroke('#c98a2a', 4); ell(3, 0, rx, 28); fillStroke(lit ? '#f4faff' : '#9ab4dc', 4); } else { ell(0, 0, rx + 5, 32); fillStroke('#ffd25a', 4.2); if (face) { ell(0, 0, rx, 26); fillStroke(lit ? '#f4faff' : '#9ab4dc', 3.6); } else { ell(0, 0, rx - 2, 24); fillStroke('#c98a2a', 3); drawStar(0, 0, 11, '#ffd84d', OUT, 2.4); } }
+    if (face) { ctx.save(); ell(dx ? 3 : 0, 0, rx - 3, 24); ctx.clip(); line([[-14, 16], [12, -18]], 6, 'rgba(255,255,255,.75)'); line([[-6, 20], [18, -10]], 3, 'rgba(255,255,255,.75)'); ctx.restore(); } drawStar(0, -37, 8, '#ffd84d', OUT, 2.6);
+  }, { r: wob });
+}
+// 地上的箭頭：這面鏡子現在朝哪一邊
+function mirrorArrow(G, m) { const [dx, dy] = DIRV[m.dirs[G.mir[m.i]]], lit = mirLit(G, m.i), k = 50 + (lit ? Math.sin(T * 5) * 4 : 0); at0(m.x + dx * k, m.y + 6 + dy * (k - 4), () => shape([[-11, -13], [13, 0], [-11, 13], [-5, 0]], lit ? '#eaf6ff' : '#8fa8d8', 3.6), { r: Math.atan2(dy, dx) }); }
+function beamLight(G) {
+  for (const b of G.beams) { const g = ctx.createLinearGradient(b.x, b.y, b.ex, b.ey); g.addColorStop(0, 'rgba(232,244,255,.66)'); g.addColorStop(1, 'rgba(206,228,255,.34)'); ctx.beginPath(); tracePoly(b.p); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(240,248,255,.7)'; ctx.stroke(); const n = Math.ceil(b.len / 90); for (let i = 0; i < n; i++) { const k = (T * 90 + i * b.len / n) % b.len, s = Math.sin(k / b.len * 3.14); drawStar(b.x + b.dx * k - b.dy * Math.sin(i * 2.7) * 13, b.y + b.dy * k + b.dx * Math.sin(i * 2.7) * 13, 6 * s, '#fff', OUT, 0); } }
+}
+// ---------- 貓頭鷹石像：頭跟著眼睛轉。照到月光就瞇起來 ----------
+function stoneHead(g) {
+  const sq = g.st === 'squint', call = g.st === 'call', c = Math.cos(g.a), s = Math.sin(g.a), up = s < -0.75, B = '#a4a8d0', D = '#7e82ae', y = g.y - 25 + (call ? Math.sin(T * 40) * 2 : 0); ctx.save(); ctx.translate(g.x, y); ctx.lineJoin = ctx.lineCap = 'round';
+  shape([[-24, 0], [-29, -26, -20, -44], [20, -44], [29, -26, 24, 0]], B, 4.4); ell(0, -16, 15, 15); ctx.fillStyle = '#c4c8e8'; ctx.fill(); for (const [x, q] of [[-7, -20], [7, -20], [0, -11]]) line([[x - 4, q], [x, q + 4, x + 4, q]], 2.6, D); for (const m of [-1, 1]) { ell(m * 25, -20, call ? 11 : 7, call ? 12 : 17); fillStroke(D, 4); ell(m * 9, 0, 7, 4.5); fillStroke('#e0b04a', 3); }
+  ctx.translate(c * 3, -50); for (const m of [-1, 1]) shape([[m * 27, -10], [m * 27, -36], [m * 8, -24]], D, 4); ell(0, -4, 31, 26); fillStroke(B, 4.4);
+  if (!up) { const ex = c * 8, ey = -4 + s * 3; for (const m of [-1, 1]) { const x = ex + m * 13; circ(x, ey, 12); fillStroke(sq ? '#c4c8e8' : '#ffe46b', 3.6); if (sq) { ctx.beginPath(); ctx.arc(x, ey - 3, 6.5, 0.12 * Math.PI, 0.88 * Math.PI); ctx.lineWidth = 3.6; ctx.strokeStyle = OUT; ctx.stroke(); } else { circ(x + c * 4, ey + s * 3.4, call || g.m > 0 ? 6.4 : 5); ctx.fillStyle = OUT; ctx.fill(); circ(x + c * 4 - 2, ey + s * 3.4 - 2.4, 1.9); ctx.fillStyle = '#fff'; ctx.fill(); } } shape([[ex - 5, ey + 7], [ex + 5, ey + 7], [ex, ey + (call ? 20 : 15)]], '#e0b04a', 3); if (call) { ell(ex, ey + 19, 5, 4); fillStroke('#7a3a4a', 2.6); } } else for (const q of [-9, 0, 9]) line([[q, -18], [q * 0.8, -8]], 3, D);
+  ctx.restore(); if (call) for (let i = 0; i < 3; i++) { const k = (T * 1.6 + i / 3) % 1; circ(g.x, y - 50, 40 + k * 60); ctx.lineWidth = 5 * (1 - k) + 1; ctx.strokeStyle = `rgba(255,226,120,${0.8 * (1 - k)})`; ctx.stroke(); }
+}
+// ---------- 夢遊關：盤子和小魚乾，放了就飄出香味 ----------
+function plateArt(G, p, a) {
+  const on = G.plate[p.i], open = forkOpen(G, p.f), K = G.king, soon = open && K && K.sec === p.sec; ctx.save(); if (!open) ctx.globalAlpha = 0.45; if (soon && !on) { const k = (T * 0.9) % 1; ell(p.x, p.y, 28 + k * 20, 17 + k * 12); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,214,120,${0.9 * (1 - k)})`; ctx.stroke(); } ell(p.x, p.y + 3, 29, 15); fillStroke('#fff', 4); ell(p.x, p.y + 2, 19, 9); ctx.lineWidth = 3; ctx.strokeStyle = on ? '#ff9fc4' : '#8fc4f0'; ctx.stroke(); if (on) { drawGlow(p.x, p.y - 6, 50, '#ffe0a0', 0.8); fishAt(p.x, p.y - 5, 1.15); } else if (open) { ctx.globalAlpha *= 0.55; fishAt(p.x, p.y, 0.8, 1); } ctx.restore();
+}
+// 香味：一條一條波浪，從盤子慢慢飄到岔路口
+function smellArt(G, p) {
+  if (!G.plate[p.i]) return; const q = G.L.walk.findIndex(w => w.f === p.f), at = G.L.walk[q - 1]; if (!at || !forkOpen(G, p.f)) return; const d = dist(p, at), a = Math.atan2(at.y - p.y, at.x - p.x), n = Math.max(2, Math.round(d / 70)); for (let i = 0; i < n; i++) { const k = (T * 0.35 + i / n) % 1; at0(p.x + (at.x - p.x) * k, p.y - 14 + (at.y - p.y) * k, () => { ctx.globalAlpha = Math.sin(k * 3.14) * 0.95; ctx.beginPath(); for (let j = 0; j <= 6; j++) ctx.lineTo(-21 + j * 7, Math.sin(j * 1.4 - T * 5) * 6); ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(120,70,40,.5)'; ctx.stroke(); ctx.lineWidth = 4.4; ctx.strokeStyle = '#ffd9a0'; ctx.stroke(); ctx.globalAlpha = 1; }, { r: a }); }
+}
+// 睡著的小貓：縮成一團，圈圈是還會睡多久
+function dozeCat(L, g) { const k = g.t / SPELLS.lull.last; ctx.beginPath(); ctx.ellipse(g.x, g.y + 2, 38, 16, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.lineWidth = 5; ctx.strokeStyle = '#ffd6ee'; ctx.stroke(); const b = Math.sin(T * 2) * 0.03; at0(g.x, g.y + 6, () => drawCat(0, 0, 1.42, { face: 'left', t: T, cap: 1, ...catLook(L, g.i), mood: 'sleep' }), { sx: 1.08 + b, sy: 0.74 - b }); }
+// ---------- 寶物 ----------
+Object.assign(TREART, {
+  gear: () => { drawGlow(0, -32, 46, '#ffe0a0', 0.6); drawGear(0, -32, 26, 9, '#ffd25a', 0.2, ctx, 4.4); circ(0, -32, 15); fillStroke('#ffb83d', 3.6); drawStar(0, -32, 9.5, '#fff6d0', OUT, 2.4); ctx.fillStyle = 'rgba(255,255,255,.65)'; ell(-14, -46, 6, 3.4); ctx.fill(); drawGear(27, -10, 9, 7, '#e8932a', 0.5, ctx, 3); },
+  quill: () => { shape([[-2, -22], [-6, -52, 22, -78], [30, -58, 22, -42], [14, -28, 2, -20]], '#5a5ea8', 4.2); shape([[4, -34], [10, -58, 22, -76], [27, -58, 20, -44], [14, -32, 5, -28]], '#8488d8', 0); line([[-3, -16], [6, -44, 20, -70]], 3.2, '#ffe9a0'); for (const [a, b] of [[24, -52], [18, -40]]) line([[a, b], [a - 8, b - 1]], 3, OUT); shape([[-20, -20], [20, -20], [26, -8, 20, 0], [-20, 0], [-26, -8, -20, -20]], '#5ad0c0', 4.2); rrect(-13, -27, 26, 10, 3); fillStroke('#ffd25a', 3.6); ctx.fillStyle = 'rgba(255,255,255,.6)'; ell(-13, -10, 3.4, 5); ctx.fill(); },
+  tome: () => { ctx.save(); ctx.rotate(-0.08); rrect(-29, -62, 60, 62, 6); fillStroke('#fff3d6', 4.2); for (const q of [-51, -40, -29, -18]) line([[25, q], [30, q]], 2, '#c8b090'); rrect(-33, -65, 57, 65, 6); fillStroke('#6a44b0', 4.4); rrect(-33, -65, 13, 65, 5); fillStroke('#4a2c86', 3.8); circ(4, -34, 14); ctx.fillStyle = '#ffe46b'; ctx.fill(); circ(10, -38, 12); ctx.fillStyle = '#6a44b0'; ctx.fill(); drawStar(12, -34, 5, '#ffe46b', OUT, 0); for (const [x, y] of [[-14, -58], [18, -58], [18, -8], [-14, -8]]) { circ(x, y, 3); ctx.fillStyle = '#ffd25a'; ctx.fill(); } line([[-6, 0], [-6, 9]], 7, OUT); line([[-6, -1], [-6, 8]], 3.4, '#ff6a84'); ctx.restore(); },
+  music: () => { shape([[-32, -28], [-28, -62], [28, -62], [32, -28]], '#ffb0d0', 4.2); rrect(-23, -57, 46, 26, 5); fillStroke('#5a4a9a', 3.2); circ(0, -46, 13); ctx.fillStyle = '#ffe46b'; ctx.fill(); circ(7, -50, 11); ctx.fillStyle = '#5a4a9a'; ctx.fill(); drawStar(12, -44, 4.6, '#fff6c0', OUT, 0); rrect(-35, -30, 70, 30, 7); fillStroke('#ff94b8', 4.4); rrect(-35, -30, 70, 9, 4); fillStroke('#ffd0e4', 3.4); drawHeart(0, -10, 7, '#fff'); for (const m of [-20, 20]) drawStar(m, -11, 5.4, '#ffe46b', OUT, 1.8); fat([[35, -14], [44, -14], [44, -24]], 4, '#ffd25a', 2.6); circ(44, -27, 4.4); fillStroke('#ffd25a', 2.6); txt('♪', -30, -74, 21, '#ffe46b', 'center', 5); txt('♫', 26, -80, 19, '#bfeaff', 'center', 5); },
+});
+// ---------- 新來的主人：鐘錶匠、渡鴉（樣子和第一篇一樣） ----------
+function drawClocker(x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = ctx.lineCap = 'round'; at0(22, -36, () => { rrect(-3, -16, 6, 16, 2); fillStroke('#c9a46a', 2.5); for (const m of [-7, 7]) { ell(m, -19, 7, 5); fillStroke('#e0c07a', 2.5); } }, { r: t * 3 }); for (const m of [-9, 9]) { ell(m, -3, 7, 4); fillStroke('#4a3d6b', 3); } ell(0, -28, 23, 22); fillStroke('#d9b56a', 3.5);
+  circ(0, -28, 12); fillStroke('#fffaf0', 2.6); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; line([[Math.cos(a) * 8, -28 + Math.sin(a) * 8], [Math.cos(a) * 10, -28 + Math.sin(a) * 10]], 2, OUT); } line([[0, -28], [Math.cos(t * 0.8) * 8, -28 + Math.sin(t * 0.8) * 8]], 2.2, OUT); line([[0, -28], [Math.cos(t * 0.1) * 5, -28 + Math.sin(t * 0.1) * 5]], 2.6, '#e8505f');
+  circ(0, -64, 19); fillStroke('#f2dcc0', 3.5); ctx.fillStyle = 'rgba(255,140,170,.45)'; ell(-12, -58, 4, 2.5); ctx.fill(); ctx.fillStyle = OUT; for (const m of [-7, 7]) { circ(m, -67, 2.6); ctx.fill(); } circ(7, -67, 6.5); ctx.lineWidth = 2.5; ctx.strokeStyle = '#c9a46a'; ctx.stroke(); line([[13, -64], [18, -56, 14, -48]], 1.6, '#c9a46a'); shape([[0, -58], [-8, -63, -15, -56], [-7, -53, 0, -56], [7, -53, 15, -56], [8, -63, 0, -58]], '#fff', 2.2); rrect(-14, -104, 28, 24, 4); fillStroke('#4a3070', 3); ctx.fillStyle = '#ffd84d'; ctx.fillRect(-12.5, -90, 25, 5); ell(0, -81, 23, 5); fillStroke('#3a2458', 3); drawGear(0, -98, 5, 6, '#e0c07a', t * 2, ctx, 2); ctx.restore();
+}
+function drawRavenW(x, y, s, t) {
+  const br = Math.sin(t * 2.4) * 1.2, b2 = br * 0.5; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = ctx.lineCap = 'round'; for (const q of [-9, 9]) { line([[q, -10], [q, -2]], 3, '#ffb03d'); line([[q - 6, -1], [q, -3], [q + 6, -1]], 3, '#ffb03d'); } fat([[26, -34], [34, -104]], 3, '#8a5a3a', 1.6); line([[34, -104], [46, -108, 48, -96]], 2.5, OUT);
+  at0(48, -96, () => { drawGlow(0, 16, 30, '#7af0e0', 0.6 + Math.sin(t * 5) * 0.1); rrect(-8, 4, 16, 22, 4); fillStroke('rgba(160,250,235,.85)', 2.5); ctx.fillStyle = '#e8fffb'; ell(0, 16, 3.5, 6); ctx.fill(); for (const q of [0, 25]) { rrect(-10, q, 20, 5, 2); fillStroke('#4a4a7a', 2); } }, { r: Math.sin(t * 2) * 0.12 });
+  ell(-22, -34, 9, 20); fillStroke('#2e2c58', 3); ell(0, -36 + b2, 25, 29); fillStroke('#3b3a6b', 3.5); ell(2, -30 + b2, 15, 19); ctx.fillStyle = '#56578f'; ctx.fill(); at0(22, -40 + b2, () => { ell(0, 6, 8, 15); fillStroke('#2e2c58', 3); }, { r: -0.5 }); shape([[-18, -58 + br], [0, -50 + br, 18, -58 + br], [18, -64 + br], [0, -56 + br, -18, -64 + br]], '#5ad0c0', 2.5); shape([[-14, -56 + br], [-20, -38 + br], [-10, -40 + br]], '#5ad0c0', 2.5);
+  const hy = -78 + br, hb = hy - 14; circ(0, hy, 21); fillStroke('#3b3a6b', 3.5); shape([[-6, hy + 1], [-30, hy + 4, -34, hy + 10], [-18, hy + 12, -4, hy + 9]], '#ffc24d', 2.5); line([[-6, hy + 6], [-26, hy + 8]], 1.6, OUT); for (const m of [-7, 9]) { circ(m, hy - 4, 6.5); fillStroke('#fff', 2); circ(m - 1, hy - 3, 3); ctx.fillStyle = OUT; ctx.fill(); } ctx.fillStyle = '#3b3a6b'; ctx.fillRect(-14, hy - 11, 28, 5); line([[-14, hy - 6], [16, hy - 6]], 2, OUT);
+  shape([[-40, hb + 4], [0, hb - 26], [40, hb + 4], [0, hb + 10, -40, hb + 4]], '#d9b56a', 3); for (const k of [-24, -10, 10, 24]) line([[0, hb - 24], [k, hb + 4]], 1.6, 'rgba(138,90,58,.6)'); line([[-20, hb - 8], [0, hb - 4, 20, hb - 8]], 3, '#5ad0c0'); shape([[4, hb - 22], [14, hb - 36, 8, hb - 44], [4, hb - 32, 0, hb - 24]], '#3b3a6b', 2); ctx.restore();
+}
+// 搖籃曲的圖示：彎彎的月亮和音符
+const lullArt = s => lullArtAt(0, 0, s);
+function lullArtAt(x, y, s) { at0(x, y, () => { circ(0, 0, 22); fillStroke('#5a4a9a', 4); circ(-1, 0, 15); ctx.fillStyle = '#ffe46b'; ctx.fill(); circ(6, -4, 13); ctx.fillStyle = '#5a4a9a'; ctx.fill(); txt('♪', 9, -3, 24, '#fff', 'center', 5); }, { s }); }
+// ============================================================
 //  房間：地板和牆（整關畫成一張圖）、窗戶和窗簾、黑暗和亮的地方、小貓的視線
 // ============================================================
 // 地板的樣子：兩種顏色、花樣
 const FLOORART = {
-  tile: { a: '#b6a6e4', b: '#c9bcf0', line: 'rgba(70,50,130,.28)' }, wood: { a: '#c99a6c', b: '#d6a97c', line: 'rgba(90,50,30,.35)' }, stone: { a: '#a9b0cc', b: '#b8bfd8', line: 'rgba(50,50,100,.32)' }, hall: { a: '#a3aee6', b: '#b3bdf0', line: 'rgba(50,50,120,.28)' }, wool: { a: '#9cc6c4', b: '#aad2cf', line: 'rgba(40,90,100,.26)' }, bath: { a: '#e6cdc6', b: '#f1ddd5', line: 'rgba(130,70,80,.22)' },
+  tile: { a: '#b6a6e4', b: '#c9bcf0', line: 'rgba(70,50,130,.28)' }, wood: { a: '#c99a6c', b: '#d6a97c', line: 'rgba(90,50,30,.35)' }, stone: { a: '#a9b0cc', b: '#b8bfd8', line: 'rgba(50,50,100,.32)' }, hall: { a: '#a3aee6', b: '#b3bdf0', line: 'rgba(50,50,120,.28)' }, wool: { a: '#9cc6c4', b: '#aad2cf', line: 'rgba(40,90,100,.26)' }, bath: { a: '#e6cdc6', b: '#f1ddd5', line: 'rgba(130,70,80,.22)' }, study: { a: '#a892b4', b: '#b8a2c2', line: 'rgba(70,40,90,.3)' },
 };
-const WALLART = { tile: ['#7f9fe0', '#92b0ea', '#e8b070'], wood: ['#a85a86', '#b96a96', '#8a5a34'], stone: ['#7a72b0', '#8a82c0', '#6a5a4a'], hall: ['#6a58b8', '#7a68c8', '#c89a50'], wool: ['#a8608c', '#b8709c', '#e0a868'], bath: ['#3f9ab4', '#4ca8c0', '#f2e2c4'] };
+const WALLART = { tile: ['#7f9fe0', '#92b0ea', '#e8b070'], wood: ['#a85a86', '#b96a96', '#8a5a34'], stone: ['#7a72b0', '#8a82c0', '#6a5a4a'], hall: ['#6a58b8', '#7a68c8', '#c89a50'], wool: ['#a8608c', '#b8709c', '#e0a868'], bath: ['#3f9ab4', '#4ca8c0', '#f2e2c4'], study: ['#2f7a6c', '#3a8a7a', '#8a5236'] };
 // 這一格的牆：'' 不是牆、top 牆頂、face 牆面（下面兩格以內是地板）
 const wallAt = (L, x, y) => { const m = (a, b) => a < 0 || b < 0 || a >= L.w || b >= L.h || L.map[b][a] === '#'; if (!m(x, y)) return ''; return !m(x, y + 1) || !m(x, y + 2) && y + 2 < L.h ? 'face' : 'top'; };
 function paintGround(L) {
@@ -3189,10 +3545,11 @@ function paintGround(L) {
     else if (kind === 'stone') { ctx.fillStyle = h2(x, y, 3) < 0.5 ? F.a : F.b; ctx.fillRect(X0, Y0, TS, TS); ctx.fillStyle = F.line; ctx.fillRect(X0, Y0 + 62, TS, 2); ctx.fillRect(X0 + (y % 2 ? 0 : 32), Y0, 2, TS); if (h2(x, y, 8) < 0.2) { ctx.fillStyle = 'rgba(60,60,110,.18)'; ell(X0 + 24, Y0 + 30, 9, 5); ctx.fill(); } }
     else if (kind === 'wool') { ctx.fillStyle = (x + y) % 2 ? F.a : F.b; ctx.fillRect(X0, Y0, TS + 1, TS + 1); ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = F.line; ctx.beginPath(); for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const a = X0 + 11 + i * 21, b = Y0 + 8 + j * 21; ctx.moveTo(a - 6, b); ctx.lineTo(a, b + 9); ctx.lineTo(a + 6, b); } ctx.stroke(); }
     else if (kind === 'bath') { for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { ctx.fillStyle = (i + j) % 2 ? F.a : F.b; ctx.fillRect(X0 + i * 32, Y0 + j * 32, 33, 33); } ctx.fillStyle = F.line; for (const q of [30, 62]) { ctx.fillRect(X0, Y0 + q, TS, 2); ctx.fillRect(X0 + q, Y0, 2, TS); } if ((x + y) % 2 === 0) { ctx.save(); ctx.translate(X0 + 31, Y0 + 31); ctx.rotate(Math.PI / 4); ctx.fillStyle = 'rgba(90,170,196,.5)'; ctx.fillRect(-6, -6, 12, 12); ctx.restore(); } }
+    else if (kind === 'study') { const v = (x + y) % 2; for (let j = 0; j < 4; j++) { ctx.fillStyle = h2(x * 4 + j, y, 3) < 0.5 ? F.a : F.b; ctx.fillRect(X0 + (v ? j * 16 : 0), Y0 + (v ? 0 : j * 16), v ? 17 : TS + 1, v ? TS + 1 : 17); ctx.fillStyle = F.line; if (v) ctx.fillRect(X0 + j * 16 + 14, Y0, 2, TS); else ctx.fillRect(X0, Y0 + j * 16 + 14, TS, 2); } }
     else { ctx.fillStyle = (x + y) % 2 ? F.a : F.b; ctx.fillRect(X0, Y0, TS, TS); ctx.fillStyle = F.line; ctx.fillRect(X0, Y0 + 62, TS, 2); ctx.fillRect(X0 + 62, Y0, 2, TS); if (kind === 'hall' && (x + y) % 2) drawStar(X0 + 31, Y0 + 32, 9, 'rgba(255,255,255,.28)', OUT, 0); }
   }
   for (const [x, y, w, h, c] of L.d.rugs || []) { rrect(x * TS + 6, y * TS + 6, w * TS - 12, h * TS - 12, 18); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(58,42,74,.55)'; ctx.stroke(); rrect(x * TS + 18, y * TS + 18, w * TS - 36, h * TS - 36, 12); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,224,140,.85)'; ctx.setLineDash([12, 9]); ctx.stroke(); ctx.setLineDash([]); }
-  for (const b of L.bells) bellRug(b); if (L.water.length) waterArt(L.water.flatMap(cellsOf), (x, y) => !!L.map[y] && ('w' === L.map[y][x] || L.map[y][x] === 'U' && L.water.some(o => inBox({ x: o.x - TS, y: o.y - TS, w: o.w + TS * 2, h: o.h + TS * 2 }, x * TS + 32, y * TS + 32)))); for (const o of L.mats) matArt(o);
+  for (const b of L.bells) bellRug(b); if (L.water.length) waterArt(L.water.flatMap(cellsOf), (x, y) => !!L.map[y] && ('w' === L.map[y][x] || L.map[y][x] === 'U' && L.water.some(o => inBox({ x: o.x - TS, y: o.y - TS, w: o.w + TS * 2, h: o.h + TS * 2 }, x * TS + 32, y * TS + 32)))); for (const o of L.mats) matArt(o); L.rails.forEach(railArt);
   // 牆
   for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) {
     const k = wallAt(L, x, y); if (!k) continue; const X0 = x * TS, Y0 = y * TS; if (k === 'top') { ctx.fillStyle = '#4a3a80'; ctx.fillRect(X0, Y0, TS + 1, TS + 1); continue; }
@@ -3205,12 +3562,12 @@ function paintGround(L) {
     if (k === 'top') { ctx.fillStyle = 'rgba(160,140,230,.5)'; if (at(0, 1) !== 'top') ctx.fillRect(X0, Y0 + TS - 10, TS + 1, 7); } for (const [i, j, p] of [[0, -1, [X0, Y0, X0 + TS, Y0]], [0, 1, [X0, Y0 + TS, X0 + TS, Y0 + TS]], [-1, 0, [X0, Y0, X0, Y0 + TS]], [1, 0, [X0 + TS, Y0, X0 + TS, Y0 + TS]]]) if (at(i, j) !== k) seg(...p);
   }
   // 牆上的畫、鍋子
-  let last = -9, used = -1; for (let y = 1; y < L.h; y++) for (let x = 0; x < L.w - 1; x++) { const ok = q => wallAt(L, q, y) === 'face' && L.map[y + 1] && L.map[y + 1][q] === '#' && L.map[y + 2] && !'#CBH'.includes(L.map[y + 2][q]); if (!ok(x) || !ok(x + 1) || Math.abs(x * TS + TS - L.start.x) < 130 && y < 3 || L.moons.some(m => m.y === (y + 2) * TS && Math.abs(m.x - x * TS - TS) < 150) || y * 100 + x - last < 4) continue; if (h2(x, y, 5) > 0.55) continue; last = y * 100 + x; let q = Math.floor(h2(x, y, 6) * WALLDECO.length); if (q === used) q = (q + 1 + x % 3) % WALLDECO.length; used = q; WALLDECO[q](x * TS + TS, y * TS + 30, kind); }
+  let last = -9, used = -1; for (let y = 1; y < L.h; y++) for (let x = 0; x < L.w - 1; x++) { const ok = q => wallAt(L, q, y) === 'face' && L.map[y + 1] && L.map[y + 1][q] === '#' && L.map[y + 2] && !'#CBHLO'.includes(L.map[y + 2][q]); if (!ok(x) || !ok(x + 1) || Math.abs(x * TS + TS - L.start.x) < 130 && y < 3 || L.moons.some(m => m.y === (y + 2) * TS && Math.abs(m.x - x * TS - TS) < 150) || y * 100 + x - last < 4) continue; if (h2(x, y, 5) > 0.55) continue; last = y * 100 + x; let q = Math.floor(h2(x, y, 6) * WALLDECO.length); if (q === used) q = (q + 1 + x % 3) % WALLDECO.length; used = q; WALLDECO[q](x * TS + TS, y * TS + 30, kind); }
 }
 const frameArt = (x, y, w, h, c) => { rrect(x - w / 2, y - h / 2, w, h, 5); fillStroke('#e0a848', 4); rrect(x - w / 2 + 7, y - h / 2 + 7, w - 14, h - 14, 3); fillStroke(c, 2.6); };
 const WALLDECO = [
   (x, y) => { frameArt(x, y, 70, 54, '#bfe8ff'); fishAt(x, y + 2, 0.95); }, (x, y) => { frameArt(x, y, 54, 62, '#2f3f86'); circ(x, y - 2, 14); ctx.fillStyle = '#ffe98a'; ctx.fill(); circ(x + 6, y - 6, 12); ctx.fillStyle = '#2f3f86'; ctx.fill(); }, (x, y) => { frameArt(x, y, 62, 56, '#ffe2c4'); at0(x + 1, y + 21, () => drawCat(0, 0, 0.95, { c: 1, t: 0.4 })); },
-  (x, y, k) => { if (k === 'wool') { rrect(x - 36, y + 8, 72, 9, 3); fillStroke('#a06a3c', 3); yarnAt(x - 22, y - 3, 11, 0.4, '#8fd0e8'); yarnAt(x, y - 5, 13, 1.4, '#ffd277'); yarnAt(x + 23, y - 3, 11, 2.2, '#ff9fc0'); return; } if (k === 'bath') { line([[x - 40, y - 18], [x + 40, y - 18]], 9, OUT); line([[x - 40, y - 18], [x + 40, y - 18]], 4, '#ffd25a'); for (const [q, c, n] of [[-22, '#ff9f8a', 40], [18, '#fff6e0', 32]]) { rrect(x + q - 15, y - 21, 30, n, 4); fillStroke(c, 3.4); line([[x + q - 11, y - 28 + n], [x + q + 11, y - 28 + n]], 3.4, q < 0 ? '#fff6e0' : '#5fb0e0'); } return; } if (k !== 'tile') { rrect(x - 32, y + 8, 64, 9, 3); fillStroke('#a06a3c', 3); jar(x - 18, y + 8, '#ff9f7a'); jar(x + 2, y + 8, '#9be07a', 18, 18); jar(x + 21, y + 8, '#8fc8ff', 14, 24); return; } line([[x - 46, y - 18], [x + 46, y - 18]], 6, OUT); for (const [q, r] of [[-28, 13], [2, 16], [32, 11]]) { line([[x + q, y - 18], [x + q, y]], 5, OUT); circ(x + q, y + r - 4, r); fillStroke('#8a92b8', 3.4); ctx.fillStyle = 'rgba(255,255,255,.4)'; ell(x + q - r * 0.35, y + r - 8, 3, 5); ctx.fill(); } },
+  (x, y, k) => { if (k === 'study') { rrect(x - 38, y + 12, 76, 9, 3); fillStroke('#a06a3c', 3); let q = x - 34; for (const [w, h, c] of [[10, 30, 0], [9, 24, 1], [12, 33, 2], [9, 27, 3]]) { rrect(q, y + 12 - h, w, h, 2); fillStroke(BOOKC[c], 2.6); q += w + 1; } drawStar(x + 24, y - 2, 11, '#ffe46b', OUT, 2.6); return; } if (k === 'wool') { rrect(x - 36, y + 8, 72, 9, 3); fillStroke('#a06a3c', 3); yarnAt(x - 22, y - 3, 11, 0.4, '#8fd0e8'); yarnAt(x, y - 5, 13, 1.4, '#ffd277'); yarnAt(x + 23, y - 3, 11, 2.2, '#ff9fc0'); return; } if (k === 'bath') { line([[x - 40, y - 18], [x + 40, y - 18]], 9, OUT); line([[x - 40, y - 18], [x + 40, y - 18]], 4, '#ffd25a'); for (const [q, c, n] of [[-22, '#ff9f8a', 40], [18, '#fff6e0', 32]]) { rrect(x + q - 15, y - 21, 30, n, 4); fillStroke(c, 3.4); line([[x + q - 11, y - 28 + n], [x + q + 11, y - 28 + n]], 3.4, q < 0 ? '#fff6e0' : '#5fb0e0'); } return; } if (k !== 'tile') { rrect(x - 32, y + 8, 64, 9, 3); fillStroke('#a06a3c', 3); jar(x - 18, y + 8, '#ff9f7a'); jar(x + 2, y + 8, '#9be07a', 18, 18); jar(x + 21, y + 8, '#8fc8ff', 14, 24); return; } line([[x - 46, y - 18], [x + 46, y - 18]], 6, OUT); for (const [q, r] of [[-28, 13], [2, 16], [32, 11]]) { line([[x + q, y - 18], [x + q, y]], 5, OUT); circ(x + q, y + r - 4, r); fillStroke('#8a92b8', 3.4); ctx.fillStyle = 'rgba(255,255,255,.4)'; ell(x + q - r * 0.35, y + r - 8, 3, 5); ctx.fill(); } },
   (x, y) => { circ(x, y, 26); fillStroke('#c98a4a', 4); circ(x, y, 19); fillStroke('#fff8e4', 3); line([[x, y], [x, y - 13]], 4, OUT); line([[x, y], [x + 8, y - 5]], 4, OUT); circ(x, y, 2.6); ctx.fillStyle = OUT; ctx.fill(); },
 ];
 const groundOf = L => { const pad = 0, res = Math.min(K, Math.sqrt(5.6e6 / (L.pw * L.ph))); return sprite('g' + L.id, L.pw + pad, L.ph + pad, 0, 0, () => paintGround(L), res); };
@@ -3227,7 +3584,7 @@ function exitArt(x, y, on, t) {
 // 燭光的形狀：和規則一樣，被高的東西擋住就照不到
 const candlePoly = (L, i) => { const c = L.candles[i]; if (c.poly) return c.poly; const p = []; for (let q = 0; q < 96; q++) { const a = q / 96 * Math.PI * 2, d = castRay(L.opaque, c.x, c.y, Math.cos(a), Math.sin(a), c.r); p.push([c.x + Math.cos(a) * d, c.y + Math.sin(a) * d]); } return c.poly = p; };
 const tracePoly = (p, c = ctx) => { p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
-const litPolys = G => [...G.L.moons.filter((_, i) => G.moon[i]).map(m => m.p), ...G.L.candles.map((_, i) => i).filter(i => G.fire[i]).map(i => candlePoly(G.L, i))];
+const litPolys = G => [...G.beams.map(b => b.p), ...G.L.moons.filter((_, i) => G.moon[i]).map(m => m.p), ...G.L.candles.map((_, i) => i).filter(i => G.fire[i]).map(i => candlePoly(G.L, i))];
 let darkCv = null;
 // 黑暗：先在小張的畫布上塗深藍，再把亮的地方擦掉，放大以後邊邊會柔柔的
 function drawDark(G, cx, cy, spots, a = 0.5) {
@@ -3237,7 +3594,7 @@ function drawDark(G, cx, cy, spots, a = 0.5) {
 // 亮的地方再加一層顏色和清楚的邊
 function drawLight(G) {
   G.L.moons.forEach((m, i) => { if (!G.moon[i]) return; const [a, , , d] = m.p, g = ctx.createLinearGradient(0, a[1], 0, d[1]); g.addColorStop(0, 'rgba(226,240,255,.5)'); g.addColorStop(1, 'rgba(206,228,255,.26)'); ctx.beginPath(); tracePoly(m.p); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(240,248,255,.6)'; ctx.stroke(); });
-  G.L.candles.forEach((c, i) => { if (!G.fire[i]) return; const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r); g.addColorStop(0, 'rgba(255,220,120,.5)'); g.addColorStop(1, 'rgba(255,196,96,.2)'); ctx.beginPath(); tracePoly(candlePoly(G.L, i)); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,226,150,.65)'; ctx.stroke(); });
+  G.L.candles.forEach((c, i) => { if (!G.fire[i]) return; const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r); g.addColorStop(0, 'rgba(255,220,120,.5)'); g.addColorStop(1, 'rgba(255,196,96,.2)'); ctx.beginPath(); tracePoly(candlePoly(G.L, i)); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,226,150,.65)'; ctx.stroke(); }); beamLight(G);
 }
 // ---------- 小貓的視線：深橘色站進去就會被看到；淺橘色只有亮的地方才會 ----------
 function drawView(G, g) {
@@ -3251,7 +3608,7 @@ function drawView(G, g) {
 let X = null;                          // 正在玩的這一關：{ id, L, G, cam, fx, ... }
 const PADB = 104;                      // 手機時，下面多留一點，角落才不會被按鈕擋住
 function openLevel(id, S) {
-  const L = getLevel(id), o = S.lv[id] || {}; X = { id, L, G: newGame(L, { diff: S.diff, spells: spellsFor(S, id), fish: o.f || 0, chest: !!o.o || !S.cfg.quiz }), cam: null, fx: [], shut: null, done: 0, t: 0, pop: 0, tre: 0, aim: null, cpT: 9, heads: {}, lit: '', litF: [], old: S.lv[id] ? S.lv[id].s : 0 }; X.shut = X.G.moon.map(m => m ? 0 : 1); X.door = X.G.doors.map(() => 0); X.jT = 0; V.parts.length = 0; snapCam();
+  const L = getLevel(id), o = S.lv[id] || {}; X = { id, get L() { return this.G.L; }, G: newGame(L, { diff: S.diff, spells: spellsFor(S, id), fish: o.f || 0, chest: !!o.o || !S.cfg.quiz }), cam: null, fx: [], shut: null, done: 0, t: 0, pop: 0, tre: 0, aim: null, cpT: 9, heads: {}, lit: '', litF: [], old: S.lv[id] ? S.lv[id].s : 0 }; X.shut = X.G.moon.map(m => m ? 0 : 1); X.door = X.G.doors.map(() => 0); X.sh = X.G.sh.slice(); X.mirT = X.G.mir.map(() => 0); X.jT = 0; V.parts.length = 0; snapCam();
 }
 const viewH = () => H;
 function camTo() { const P = X.G.P, L = X.L, b = G7.touch ? PADB : 0, lim = (v, len, size, more) => len + more <= size ? (len - size) / 2 : clamp(v, 0, len + more - size); let tx = P.x, ty = P.y - 30; if (L.walk && X.G.king) { const K = X.G.king, d = dist(K, P); if (d < 560) { tx = lerp(P.x, K.x, 0.3); ty = lerp(P.y - 30, K.y - 30, 0.25); } } return { x: lim(tx - W / 2, L.pw, W, 0), y: lim(ty - H / 2 - 10, L.ph, H, b) }; }
@@ -3262,7 +3619,7 @@ const word = (s, x, y, c = '#fff', size = 27) => fx('word', x, y, 1.3, { s, c, s
 const actKey = () => G7.touch ? '右下角的大按鈕' : '空白鍵', yarnKey = () => G7.touch ? '「毛線球」' : ' 1 鍵', vaseKey = () => G7.touch ? '「變花瓶」' : ' 2 鍵';
 const fillTip = s => s.replace('{yarn}', yarnKey()).replace('{act}', actKey()).replace('{vase}', vaseKey());
 // ---------- 發生的事 → 特效和聲音 ----------
-const STIR = { toy: '踩到玩具了！', light: '好亮！', you: '太靠近了！', loud: '好吵！', door: '撞到門了！', ring: '鬧鐘響了！', wet: '腳濕濕的！', slip: '滑了一下！' };
+const STIR = { toy: '踩到玩具了！', light: '好亮！', you: '太靠近了！', loud: '好吵！', door: '撞到門了！', ring: '鬧鐘響了！', wet: '腳濕濕的！', slip: '滑了一下！', book: '書倒了！', shelf: '撞到書架了！' };
 const onEv = {
   say: () => { SFX.hoot(); X.sayUp = X.cam.y < 70 && X.G.P.y - X.cam.y > 260; }, hide: e => { SFX.door(); spark(e.x, e.y - 60, 8, { c: ['#fff', '#d8c8ff'], v: 120 }); }, unhide: () => SFX.door(),
   take: e => { SFX.win(); X.tre = 2.6; spark(e.x, e.y - 40, 34, { c: ['#ffe46b', '#fff', '#ffb0d0'], v: 320 }); }, curtain: e => { SFX.swish(); word(e.on ? '拉開了' : '變暗了', e.x, e.y - 90, e.on ? '#fff3b0' : '#b8c8ff', 24); }, candle: e => { e.on ? SFX.lit() : SFX.puff(); if (!e.on) spark(e.x, e.y - 60, 8, { c: ['#e8e8f4', '#b8b8d0'], v: 60, g: -60 }); word(e.on ? '點亮了' : '變暗了', e.x, e.y - 96, e.on ? '#fff3b0' : '#b8c8ff', 24); },
@@ -3278,57 +3635,63 @@ const onEv = {
   splash: e => { SFX.splash(); spark(e.x, e.y, e.big ? 22 : 12, { c: ['#8fd8ff', '#fff'], v: e.big ? 230 : 150, s: 5 }); fx('ring', e.x, e.y, 0.5, { r: e.big ? 80 : 46, c: '170,226,255' }); if (!e.big) word('腳濕了！', e.x, e.y - 108, '#a8e4ff', 26); }, dry: e => { SFX.dry(); spark(e.x, e.y, 8, { c: ['#fff', '#ffd0c4'], v: 120, s: 4 }); word(e.self ? '腳乾了' : '擦乾了！', e.x, e.y - 108, '#d8ffb0', 25); }, track: e => { SFX.track(); word('有腳印……', e.x, e.y - 100, '#a8e4ff', 24); },
   mist: e => { SFX.mist(); spark(e.x, e.y - 40, 26, { c: ['#cfe0ff', '#fff', '#ffe46b'], v: 170 }); }, unmist: e => { SFX.puff(); spark(e.x, e.y - 40, 14, { c: ['#cfe0ff', '#fff'], v: 150 }); }, wipe: () => SFX.wipe(), wiped: e => { SFX.star(); spark(e.x, e.y, 16, { c: ['#fff', '#8fd8ff', '#ffe46b'], v: 170 }); word('亮晶晶！', e.x, e.y - 60, '#d8ffb0', 26); }, mat: e => { SFX.puff(); spark(e.x, e.y, 14, { c: ['#fff6e0', '#ffb8a8'], v: 160 }); word('鋪好了！', e.x, e.y - 60, '#d8ffb0', 26); }, roll: e => { SFX.coin(); word('踏墊兩張', e.x, e.y - 110, '#ffe0a0', 25); },
   pick: e => { SFX.coin(); spark(e.x, e.y - 16, 10, { c: ['#ffe46b', '#fff'], v: 160 }); }, full: e => { word('手滿了！先放進玩具箱', e.x, e.y - 110, '#ffd0a0', 25); SFX.fizzle(); }, drop: e => { SFX.star(); spark(e.x, e.y, 16, { c: ['#ffe46b', '#fff', '#9be07a'], v: 220 }); word('收好了！', e.x, e.y - 60, '#d8ffb0'); }, kick: e => { fx('toy', e.x, e.y, 0.9, { n: e.k }); SFX.boing(); },
+  mirror: e => { SFX.mirror(); X.mirT[e.i] = 1; spark(e.x, e.y - 48, 12, { c: ['#fff', '#dcecff', '#ffe46b'], v: 170, k: 'star' }); }, shelf: e => { SFX.shelf(); const o = X.L.shelves[e.i]; spark(o.cx, o.y + o.h, 10, { c: ['#e8e0f4', '#c8b8d8'], v: 90, k: 'puff', s: 8 }); }, plate: e => { e.on ? SFX.coin() : SFX.puff(); word(e.on ? '好香喔！' : '收回來了', e.x, e.y - 50, e.on ? '#ffd9a0' : '#c8f0ff', 24); },
+  squint: e => { SFX.squint(); word('好亮……', e.x, e.y - 104, '#dcecff', 24); }, stare: e => { SFX.huh(); }, call: e => { SFX.call(); V.shake = calm ? 0 : 0.15; word('咕咕咕！', e.x, e.y + 66, '#ffe46b', 34); fx('ring', e.x, e.y, 0.9, { r: 420, c: '255,226,120' }); },
+  smell: e => { SFX.sniff(); word('嗯？好香喵……', e.x, e.y - 170, '#ffd9a0', 27); }, nibble: e => { SFX.nibble(); word('啊嗚！', e.x, e.y - 60, '#ffd9a0', 25); spark(e.x, e.y - 8, 10, { c: ['#a8e0ff', '#fff'], v: 150 }); }, topple: e => { SFX.topple(); spark(e.x, e.y - 50, 20, { c: BOOKC, v: 260, s: 8 }); },
+  lull: e => { SFX.lull(); spark(X.G.P.x, X.G.P.y - 60, 12, { c: ['#ffe46b', '#ffd6ee', '#bfeaff'], v: 150, k: 'note', s: 9, life: 1.2 }); spark(e.x, e.y - 40, 12, { c: ['#ffd6ee', '#bfeaff'], v: 90, k: 'note', s: 8, life: 1.4 }); word('睡著了……', e.x, e.y - 90, '#ffd6ee', 25); }, wake: e => { SFX.yawn(); word('喵？', e.x, e.y - 84, '#fff', 24); },
   stir: e => { SFX.warn(); V.shake = calm ? 0 : 0.2; word(STIR[e.why], X.G.king.x, X.G.king.y - 170, '#ffd0a0', 30); }, wakeup: () => { SFX.meow(); }, again: () => toast('這一段再試一次'), deeper: () => { word('睡得更熟了', X.G.king.x, X.G.king.y - 170, '#d8ccff', 25); }, bed: () => SFX.heal(), sec: () => SFX.star(), murmur: () => { word('嗯……好吵喵……', X.G.king.x, X.G.king.y - 170, '#ffd0a0', 25); SFX.huh(); },
 };
 function stepView(dt) {
   if (!X) return; const G = X.G; X.t += dt; for (const e of G.ev.splice(0)) if (onEv[e.k]) onEv[e.k](e); if (!X) return; X.fx = X.fx.filter(f => (f.t += dt) < f.life); stepParts(dt); V.shake = Math.max(0, V.shake - dt); X.tre = Math.max(0, X.tre - dt); X.cpT += dt; X.shut = X.shut.map((k, i) => k + clamp((G.moon[i] ? 0 : 1) - k, -dt * 4, dt * 4));
-  X.door = X.door.map((k, i) => k + clamp((G.doors[i] ? 1 : 0) - k, -dt * 4, dt * 5)); const c = camTo(), k = 1 - Math.pow(0.004, dt); X.cam.x += (c.x - X.cam.x) * k; X.cam.y += (c.y - X.cam.y) * k; if (G.P.run && Math.random() < 0.3) spark(G.P.x, G.P.y, 1, { c: ['rgba(255,255,255,.7)'], v: 50, s: 4 });
+  X.door = X.door.map((k, i) => k + clamp((G.doors[i] ? 1 : 0) - k, -dt * 4, dt * 5)); X.sh = X.sh.map((k, i) => k + clamp(G.sh[i] - k, -dt * 3.6, dt * 3.6)); X.mirT = X.mirT.map(k => Math.max(0, k - dt * 1.6)); const c = camTo(), k = 1 - Math.pow(0.004, dt); X.cam.x += (c.x - X.cam.x) * k; X.cam.y += (c.y - X.cam.y) * k; if (G.P.run && Math.random() < 0.3) spark(G.P.x, G.P.y, 1, { c: ['rgba(255,255,255,.7)'], v: 50, s: 4 });
 }
 // ---------- 畫東西 ----------
 const moodOf = g => g.st === 'chase' ? 'angry' : g.st === 'play' ? 'happy' : g.m > 0 || g.st === 'hear' || g.st === 'sniff' || g.st === 'track' ? 'think' : '';
 function headMark(x, y, s, c, bg = '#fff', k = 0) { circ(x, y, 18); fillStroke(bg, 3.6); if (k > 0) { ctx.save(); circ(x, y, 16); ctx.clip(); ctx.fillStyle = '#ffb23d'; ctx.fillRect(x - 18, y + 17 - 34 * k, 36, 36); ctx.restore(); circ(x, y, 18); ctx.lineWidth = 3.6; ctx.strokeStyle = OUT; ctx.stroke(); } txt(s, x, y + 1, 27, c); }
 function guardMark(g) {
+  if (g.k === 'stone') { const y = g.y - 130; if (g.st === 'scan' && g.m > 0) headMark(g.x, y + Math.sin(T * 7) * 2, '？', OUT, '#fff', g.m); else if (g.st === 'call') headMark(g.x, y, '！', '#fff', '#ff5a5a'); return; } if (g.st === 'doze') { for (let i = 0; i < 3; i++) { const k = (T * 0.4 + i / 3) % 1; ctx.globalAlpha = Math.sin(k * 3.14); txt(i % 2 ? '♪' : 'z', g.x - 8 + k * 34, g.y - 56 - k * 46, 18 + k * 12, '#ffd6ee', 'center', 6); } ctx.globalAlpha = 1; return; }
   const fat = g.k === 'fat', y = g.y - (fat ? 134 : 76), b = Math.sin(T * 7) * 2; if (g.st === 'nap') { for (let i = 0; i < 3; i++) { const k = (T * 0.4 + i / 3) % 1; ctx.globalAlpha = Math.sin(k * 3.14); txt('z', g.x - 8 + k * 38, g.y - 66 - k * 46, 18 + k * 13, '#e8e0ff', 'center', 6); } ctx.globalAlpha = 1; return; } if (g.st === 'yawn') return; if (g.st === 'look' && !g.m) { headMark(g.x, y + b, '？', '#4a7ad8'); return; } if (g.bait === 'twin') { headMark(g.x, y + b * 2, '！', '#fff', '#a58af0'); return; } if (g.st === 'chase') { const k = 1 + Math.max(0, g.t) * 1.4; at0(g.x, y - 4, () => headMark(0, 0, '！', '#fff', '#ff5a5a'), { s: k }); } else if (g.m > 0) headMark(g.x, y + b, '？', OUT, '#fff', g.m); else if (g.st === 'track') { headMark(g.x, y + b, '', OUT, '#d4f2ff'); footPair(g.x, y + b + 1, 0.95, '#2f7ac0'); } else if (g.st === 'hear') headMark(g.x, y + b, '？', '#4a7ad8'); else if (g.st === 'goto' || g.st === 'play') headMark(g.x + (g.st === 'play' ? 6 : 0), y + b * 2, '♪', '#ff6fa8'); else if (g.st === 'sniff') headMark(g.x, y + b, '？', '#4a7ad8'); else if (g.st === 'lost') headMark(g.x, y, '…', '#8a7a9a');
 }
 function drawVivi(P, o = {}) { const lit = litAt(X.G, P.x, P.y), S = G7.S; if (P.form) { const sh = P.mv ? Math.sin(P.step * 2) * 0.12 : 0; at0(P.x, P.y + 4, () => vaseArt(), { s: 0.86, r: sh }); if (P.formT < 2 && Math.sin(T * 14) > 0) drawGlow(P.x, P.y - 40, 60, '#ffffff', 0.6); if (P.still > 1) { ctx.fillStyle = OUT; for (const m of [-6, 6]) { circ(P.x + m, P.y - 26, 2.6); ctx.fill(); } } return; } drawMage(P.x, P.y + 4, 0.84, palNow(), { face: P.face, t: T, step: P.mv ? P.step * 1.9 : 0, ...o }); return lit; }
 function footRing(P, lit) { const c = lit ? '255,214,90' : '120,150,255'; ell(P.x, P.y + 4, 31, 13); ctx.fillStyle = `rgba(${c},.3)`; ctx.fill(); ctx.lineWidth = 3.4; ctx.strokeStyle = `rgba(${c},.95)`; ctx.stroke(); }
-function litFurn(G) { const key = G.moon.join() + G.fire.join(); if (key !== X.lit) { X.lit = key; X.litF = X.L.furn.map(f => f.k === 'i' ? G.fire[f.i] : [[f.cx, f.y + f.h + 4], [f.x + 10, f.y + f.h + 4], [f.x + f.w - 10, f.y + f.h + 4], [f.x - 4, f.cy], [f.x + f.w + 4, f.cy]].filter(([x, y]) => litAt(G, x, y)).length > 1); } return X.litF; }
+function litFurn(G) { const key = G.moon.join() + G.fire.join() + G.mir.join() + '|' + G.sh.join(); if (key !== X.lit) { X.lit = key; X.litF = X.L.furn.map(f => f.k === 'i' ? G.fire[f.i] : [[f.cx, f.y + f.h + 4], [f.x + 10, f.y + f.h + 4], [f.x + f.w - 10, f.y + f.h + 4], [f.x - 4, f.cy], [f.x + f.w + 4, f.cy]].filter(([x, y]) => litAt(G, x, y)).length > 1); } return X.litF; }
 function aimLine(G) { const P = G.P, v = X.aim, to = v && v.x != null ? landing(G, v.x, v.y) : landing(G, Math.cos(P.ang) * 0.85, Math.sin(P.ang) * 0.85), d = Math.hypot(to.x - P.x, to.y - P.y), n = Math.max(3, Math.round(d / 24)); ell(to.x, to.y, SPELLS.yarn.hear, SPELLS.yarn.hear); ctx.fillStyle = 'rgba(255,160,200,.12)'; ctx.fill(); ctx.lineWidth = 3; ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(255,190,215,.8)'; ctx.stroke(); ctx.setLineDash([]); for (let i = 1; i < n; i++) { const p = arc({ x: P.x, y: P.y - 40 }, to, i / n, 60 + d * 0.16); circ(p.x, p.y, 5); ctx.fillStyle = '#ffd0e4'; ctx.fill(); } ell(to.x, to.y, 20, 9); ctx.lineWidth = 5; ctx.strokeStyle = '#ff8fb8'; ctx.stroke(); }
 function drawStage() {
   const { G, L, cam } = X, P = G.P, sh = V.shake > 0 ? Math.sin(T * 60) * V.shake * 22 : 0, vis = (x, y, r = 160) => x > cam.x - r && x < cam.x + W + r && y > cam.y - r && y < cam.y + H + r + 60; ctx.fillStyle = '#2c2252'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(-Math.round(cam.x * K) / K + sh, -Math.round(cam.y * K) / K); stamp(groundOf(L), 0, 0); if (!L.walk) exitArt(L.start.x, L.start.ty * TS, G.got, T); L.moons.forEach((m, i) => { if (vis(m.x, m.y - 60)) windowArt(m.wx, m.y, X.shut[i], T); });
-  const spots = [[P.x, P.y - 24, 150, P.hide >= 0 ? 0.2 : 0.3]]; if (!L.walk) spots.push([L.start.x, L.start.y - 70, 130, G.got ? 0.8 : 0.4]); if (L.tre && !G.got) spots.push([L.tre.x, L.tre.y - 20, 130, 0.65]); for (const o of [...L.water, ...L.mats, ...L.puds, ...L.slips]) spots.push([o.cx, o.cy, Math.max(o.w, o.h) * 0.62 + 40, 0.42]); for (const o of L.rolls) spots.push([o.x, o.y - 20, 100, 0.5]); L.fish.forEach((f, i) => { if (!(G.fish >> i & 1)) spots.push([f.x, f.y, 54, 0.4]); }); for (const g of G.guards) if (g.k === 'fat') spots.push([g.x, g.y - 24, 130, 0.5]); for (const o of L.doors) spots.push([o.cx, o.y + 10, 120, 0.5]); for (const o of L.alarms) spots.push([o.x, o.y - 20, 130, 0.6]); for (const o of L.bells) spots.push([o.x + o.w / 2, o.y + o.h / 2, Math.max(o.w, o.h) * 0.72, 0.42]); if (G.twin) spots.push([G.twin.x, G.twin.y - 30, 150, 0.6]); if (G.king) spots.push([G.king.x, G.king.y - 50, 190, 0.5]); if (L.boxes.length) L.boxes.forEach(b => spots.push([b.x, b.y, 100, 0.45])); drawDark(G, cam.x, cam.y, spots); drawLight(G);
+  const spots = [[P.x, P.y - 24, 150, P.hide >= 0 ? 0.2 : 0.3]]; if (!L.walk) spots.push([L.start.x, L.start.y - 70, 130, G.got ? 0.8 : 0.4]); if (L.tre && !G.got) spots.push([L.tre.x, L.tre.y - 20, 130, 0.65]); for (const o of [...L.water, ...L.mats, ...L.puds, ...L.slips]) spots.push([o.cx, o.cy, Math.max(o.w, o.h) * 0.62 + 40, 0.42]); for (const o of L.rolls) spots.push([o.x, o.y - 20, 100, 0.5]); L.fish.forEach((f, i) => { if (!(G.fish >> i & 1)) spots.push([f.x, f.y, 54, 0.4]); }); for (const g of G.guards) if (g.k === 'fat') spots.push([g.x, g.y - 24, 130, 0.5]); for (const o of L.doors) spots.push([o.cx, o.y + 10, 120, 0.5]); for (const o of L.alarms) spots.push([o.x, o.y - 20, 130, 0.6]); for (const o of L.bells) spots.push([o.x + o.w / 2, o.y + o.h / 2, Math.max(o.w, o.h) * 0.72, 0.42]); if (G.twin) spots.push([G.twin.x, G.twin.y - 30, 150, 0.6]); if (G.king) spots.push([G.king.x, G.king.y - 50, 190, 0.5]); if (L.boxes.length) L.boxes.forEach(b => spots.push([b.x, b.y, 100, 0.45])); for (const o of L.mirrors) spots.push([o.x, o.y - 30, 110, 0.6]); for (const o of L.shelves) spots.push([o.cx, o.cy - 20, Math.max(o.w, o.h) * 0.6 + 70, 0.4]); for (const o of L.stones) spots.push([o.x, o.y - 60, 110, 0.5]); for (const o of L.plates) spots.push([o.x, o.y, 90, 0.85]); for (const o of L.towers) spots.push([o.x, o.y - 40, 110, 0.5]); drawDark(G, cam.x, cam.y, spots); drawLight(G);
   if (!G.over && !G.out) for (const g of G.guards) if (vis(g.x, g.y, 440)) drawView(G, g);
   // 地上的東西
-  for (const o of L.water) if (vis(o.cx, o.cy, 320)) waterWaves(o, Math.min(4, Math.ceil(o.w * o.h / 9000))); if (L.puds.length || L.slips.length) wetFloor(G, vis); printsArt(G); twinRing(G);
+  for (const o of L.water) if (vis(o.cx, o.cy, 320)) waterWaves(o, Math.min(4, Math.ceil(o.w * o.h / 9000))); if (L.puds.length || L.slips.length) wetFloor(G, vis); printsArt(G); twinRing(G); for (const o of L.mirrors) if (vis(o.x, o.y)) mirrorArrow(G, o); for (const o of L.plates) if (vis(o.x, o.y)) plateArt(G, o); { const q = !G.over && P.hide < 0 && actionOf(G); if (q && q.k === 'shelf') shelfGhost(G, q.i); }
   for (const o of L.bells) if (vis(o.x + o.w / 2, o.y + o.h / 2, 300)) for (let i = 0; i < 3; i++) { const q = (T * 0.55 + i / 3 + o.x * 0.01) % 1, n = Math.floor(T * 0.55 + i / 3 + o.x * 0.01), a = h2(n, i, 5), c = h2(n, i, 9); drawStar(o.x + 18 + a * (o.w - 36), o.y + 18 + c * (o.h - 36), 8 * Math.sin(q * 3.14), '#fffbe0', OUT, 0); }
   L.alarms.forEach((o, i) => { if (G.snooze[i] > 0 || G.hit['a' + i]) return; const k = (T * 0.8) % 1; circ(o.x, o.y, o.r); ctx.fillStyle = 'rgba(255,120,100,.16)'; ctx.fill(); ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.strokeStyle = 'rgba(255,170,150,.8)'; ctx.stroke(); ctx.setLineDash([]); circ(o.x, o.y, o.r * k); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,190,150,${0.7 * (1 - k)})`; ctx.stroke(); });
   if (G.king) drawRoute(G); for (const f of X.fx) if (f.k === 'ring') { const k = f.t / f.life; ell(f.x, f.y, f.r * (0.15 + 0.85 * Math.sqrt(k)), f.r * (0.15 + 0.85 * Math.sqrt(k))); ctx.lineWidth = 6 * (1 - k) + 1; ctx.strokeStyle = `rgba(${f.c},${0.75 * (1 - k)})`; ctx.stroke(); } if (X.aim && P.hide < 0) aimLine(G); if (In.goal) { const q = In.goal, k = (T * 1.6) % 1; ell(q.x, q.y, 14 + k * 12, 6 + k * 5); ctx.lineWidth = 3.4; ctx.strokeStyle = `rgba(255,255,255,${0.8 - k * 0.7})`; ctx.stroke(); }
   if (G.got && !L.walk && !G.over) { const k = Math.sin(T * 5) * 7; at0(L.start.x, L.start.y + 34 + k, () => shape([[0, -18], [18, 4], [7, 4], [7, 20], [-7, 20], [-7, 4], [-18, 4]], '#ffe46b', 4)); }
   // 由後往前畫
-  const Q = [], lit = litFurn(G), a = !G.over && actionOf(G); L.furn.forEach((f, i) => { if (!vis(f.cx, f.cy, 260)) return; const o = f.k === 'H' ? { in: P.hide === f.i, open: a && a.k === 'hide' && a.i === f.i, look: P.hide === f.i ? Math.round(Math.sin(T * 1.3)) : 0 } : f.k === '$' ? { on: G.opened[f.i] } : {}; Q.push([f.r.y + f.r.h, () => { stamp(furnSprite(f.k, f, lit[i] || f.k === '*' || f.k === 'u', o), f.x, f.y + f.h); if (f.k === 'i' && G.fire[f.i]) { const y = f.cy - 48; drawGlow(f.cx, y, 46 + Math.sin(T * 9 + i) * 4, '#ffd070', 0.85); flame(f.cx, y + 7, 0.62 + Math.sin(T * 11 + i) * 0.04); } if (f.k === '*' && !G.got) { const y = f.y + 12 + Math.sin(T * 2.4) * 4; drawGlow(f.cx, y - 26, 74, '#ffe98a', 0.75); treasureAt(L.d.tre, f.cx, y, 0.86); for (let q = 0; q < 3; q++) { const w = (T * 0.7 + q / 3) % 1; drawStar(f.cx + Math.sin(q * 2.4 + 1) * 40, y - 20 - w * 40, 6 * Math.sin(w * 3.14), '#fff6c0', OUT, 0); } } if (f.k === 'a') clockArt(f.cx, f.y + f.h - 40, !(G.snooze[f.i] > 0) && !G.hit['a' + f.i], G.snooze[f.i] / snoozeOf(G), T); if (f.k === '$' && !G.opened[f.i]) drawStar(f.cx + 26, f.y + 6 + Math.sin(T * 3) * 3, 5 + Math.sin(T * 5) * 2, '#fff6c0', OUT, 0); }]); });
+  const Q = [], lit = litFurn(G), a = !G.over && actionOf(G); L.furn.forEach((f, i) => { if (!vis(f.cx, f.cy, 260)) return; const o = f.k === 'H' ? { in: P.hide === f.i, open: a && a.k === 'hide' && a.i === f.i, look: P.hide === f.i ? Math.round(Math.sin(T * 1.3)) : 0 } : f.k === '$' ? { on: G.opened[f.i] } : f.k === 'Q' ? { on: G.hit['t' + f.i] } : {}; Q.push([f.r.y + f.r.h, () => { stamp(furnSprite(f.k, f, lit[i] || f.k === '*' || f.k === 'u', o), f.x, f.y + f.h); if (f.k === 'i' && G.fire[f.i]) { const y = f.cy - 48; drawGlow(f.cx, y, 46 + Math.sin(T * 9 + i) * 4, '#ffd070', 0.85); flame(f.cx, y + 7, 0.62 + Math.sin(T * 11 + i) * 0.04); } if (f.k === '*' && !G.got) { const y = f.y + 12 + Math.sin(T * 2.4) * 4; drawGlow(f.cx, y - 26, 74, '#ffe98a', 0.75); treasureAt(L.d.tre, f.cx, y, 0.86); for (let q = 0; q < 3; q++) { const w = (T * 0.7 + q / 3) % 1; drawStar(f.cx + Math.sin(q * 2.4 + 1) * 40, y - 20 - w * 40, 6 * Math.sin(w * 3.14), '#fff6c0', OUT, 0); } } if (f.k === 'R') mirrorHead(G, L.mirrors[f.i]); if (f.k === 'O') { const g = G.guards.find(g => g.k === 'stone' && Math.abs(g.x - f.cx) < 2 && Math.abs(g.y - f.cy) < 2); if (g) stoneHead(g); } if (f.k === 'a') clockArt(f.cx, f.y + f.h - 40, !(G.snooze[f.i] > 0) && !G.hit['a' + f.i], G.snooze[f.i] / snoozeOf(G), T); if (f.k === '$' && !G.opened[f.i]) drawStar(f.cx + 26, f.y + 6 + Math.sin(T * 3) * 3, 5 + Math.sin(T * 5) * 2, '#fff6c0', OUT, 0); }]); });
+  L.shelves.forEach((o, i) => { if (!vis(o.cx, o.cy, 300)) return; const p = shelfPos(i), mv = Math.abs(X.sh[i] - G.sh[i]) > 0.01, r = L.rails[i]; Q.push([p.y + p.h - 4, () => stamp(furnSprite('s', { w: r.w, h: r.h, tx: i * 5 + 2, ty: 3 }, litAt(G, o.cx, o.y + o.h + 6) || litAt(G, o.x - 6, o.cy) || litAt(G, o.x + o.w + 6, o.cy)), p.x + (mv ? Math.sin(T * 50) * 1.5 : 0), p.y + p.h)]); });
   L.doors.forEach((o, i) => { if (vis(o.cx, o.cy, 260)) Q.push([o.y + o.h - 8, () => doorArt(o, X.door[i])]); });
   L.fish.forEach((f, i) => { if (!(G.fish >> i & 1)) Q.push([f.y, () => { const old = G.had >> i & 1; if (!old) drawGlow(f.x, f.y - 6, 34, '#bfeaff', 0.8); fishAt(f.x, f.y - 8 + Math.sin(T * 3 + i) * 3, 1.05, old); }]); });
   if (G.toys) G.toys.forEach(t => { if (t.st === 'on') Q.push([t.y, () => { shadow(t.x, t.y + 2, 24); toyAt(t.k, t.x, t.y + 6, 0.95); }]); }); for (const f of X.fx) if (f.k === 'toy') Q.push([f.y, () => { ctx.globalAlpha = 1 - f.t / f.life; at0(f.x + f.t * 70, f.y - Math.sin(f.t / f.life * 3.14) * 80, () => TOYART[f.n % 4](), { r: f.t * 7 }); ctx.globalAlpha = 1; }]);
   if (G.twin) { const b = G.twin; Q.push([b.y, () => { const k = b.left / SPELLS.twin.last; ell(b.x, b.y + 4, 34, 14); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.stroke(); ctx.beginPath(); ctx.ellipse(b.x, b.y + 4, 34, 14, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.strokeStyle = '#c8b0ff'; ctx.stroke(); drawGlow(b.x, b.y - 44, 74, '#a88aff', 0.7); ctx.globalAlpha = k < 0.25 && Math.sin(T * 24) > 0 ? 0.45 : 0.82; drawMage(b.x, b.y + 4 - Math.abs(Math.sin(T * 6)) * 9, 0.84, palNow(), { face: Math.sin(T * 3) > 0 ? 'left' : 'right', t: T }); ctx.globalAlpha = 1; }]); }
-  if (!G.out) for (const g of G.guards) if (g.k === 'fat') Q.push([g.y + (g.st === 'nap' ? 14 : 0), () => { shadow(g.x, g.y + 4, g.st === 'nap' ? 60 : 46); drawFat(g.x, g.y + (g.st === 'nap' ? 20 : 8), 1, { face: g.st === 'yawn' ? 'down' : faceOf(g.a), nap: g.st === 'nap', yawn: g.st === 'yawn', walk: g.walk, mv: g.mv, t: T, mood: moodOf(g) }); }]); else Q.push([g.y, () => { shadow(g.x, g.y + 2, 26); const o = { face: faceOf(g.a), walk: g.walk, mv: g.mv, t: T + g.i * 1.3, mood: moodOf(g), cap: 1, ...catLook(L, g.i) }; g.st === 'play' ? drawCatPlay(g.x, g.y + 4, 1.42, o) : drawCat(g.x, g.y + 4, 1.42, o); }]);
+  if (!G.out) for (const g of G.guards) if (g.k === 'fat') Q.push([g.y + (g.st === 'nap' ? 14 : 0), () => { shadow(g.x, g.y + 4, g.st === 'nap' ? 60 : 46); drawFat(g.x, g.y + (g.st === 'nap' ? 20 : 8), 1, { face: g.st === 'yawn' ? 'down' : faceOf(g.a), nap: g.st === 'nap', yawn: g.st === 'yawn', walk: g.walk, mv: g.mv, t: T, mood: moodOf(g) }); }]); else if (g.k !== 'stone') Q.push([g.y, () => { if (g.st === 'doze') { shadow(g.x, g.y + 4, 34); dozeCat(L, g); return; } shadow(g.x, g.y + 2, 26); const o = { face: faceOf(g.a), walk: g.walk, mv: g.mv, t: T + g.i * 1.3, mood: moodOf(g), cap: 1, ...catLook(L, g.i) }; g.st === 'play' ? drawCatPlay(g.x, g.y + 4, 1.42, o) : drawCat(g.x, g.y + 4, 1.42, o); }]);
   if (G.ball) { const b = G.ball; if (b.fly < b.T) { const p = arc({ x: b.x0, y: b.y0 }, { x: b.x, y: b.y - 14 }, b.fly / b.T, 90); Q.push([b.y + 200, () => yarnAt(p.x, p.y, 15, b.fly * 16)]); } else Q.push([b.y + (b.on ? 8 : 0), () => { const j = b.on ? Math.sin(T * 9) * 7 : 0; shadow(b.x, b.y + 2, 16); yarnAt(b.x + j, b.y - 12 - Math.abs(Math.sin(T * 7)) * (b.on ? 7 : 0), 15, j * 0.2); }]); }
   if (G.owl) { const b = G.owl; Q.push([b.y + 10, () => drawOwlW(b.x + Math.sin(T * 3) * 26, b.y - 46 + Math.sin(T * 6) * 8, 1.05, { face: Math.cos(T * 3) > 0 ? 'right' : 'left', t: T, fly: true })]); }
   if (P.hide < 0 && !G.out) { const lt = litAt(G, P.x, P.y); if (!P.form) { if (P.wet > 0) wetFeet(P); footRing(P, lt); } Q.push([P.y, () => { P.mist > 0 ? mistVivi(P) : P.wipe ? wipeVivi(P) : drawVivi(P); for (let q = 0; q < P.mats; q++) rollArt(P.x + 2, P.y - 104 - q * 17); if (P.bag.length) P.bag.forEach((i, n) => toyAt(G.toys[i].k, P.x + (n ? 17 : -17), P.y - 100 - n * 4, 0.62)); if (G.got && L.d.tre && !P.form && !L.walk) treasureAt(L.d.tre, P.x, P.y - 104 + Math.sin(T * 4) * 2, 0.5); if (!G.owl) drawOwlW(P.x - 44, P.y - 70 + Math.sin(T * 3) * 5, 0.66, { face: P.face === 'left' ? 'left' : 'right', t: T, fly: true }); }]); } if (G.king) kingItems(G, Q);
-  Q.sort((x, y) => x[0] - y[0]); for (const q of Q) q[1](); if (!G.out) for (const g of G.guards) guardMark(g); if (G.king) kingMark(G); drawParts(); if (L.d.floor === 'bath') { ctx.save(); ctx.translate(cam.x, cam.y); drawSteam(cam); ctx.restore(); }
+  Q.sort((x, y) => x[0] - y[0]); for (const q of Q) q[1](); for (const o of L.plates) if (vis(o.x, o.y, 400)) smellArt(G, o); if (!G.out) for (const g of G.guards) guardMark(g); if (G.king) kingMark(G); drawParts(); if (L.d.floor === 'bath') { ctx.save(); ctx.translate(cam.x, cam.y); drawSteam(cam); ctx.restore(); }
   if (X.cpT < 2.4 && X.cpAt) { const k = X.cpT, e = X.cpAt; ctx.globalAlpha = Math.min(1, (2.4 - k) * 2); const y = e.y - (P.hide >= 0 ? 252 : 182) - Math.min(1, k * 3) * 10; drawStar(e.x, y, 15, '#ffe46b', OUT, 3.6); if (G.D.back === 'hide') txt('記住這個衣櫃了', e.x, y + 28, 20, '#fff', 'center', 5); ctx.globalAlpha = 1; }
   // 可以做的事：在東西上面寫出來
-  if (a && !X.aim && UI.screen === 'play') { const y = a.k === 'out' ? P.y - 186 : a.k === 'take' ? a.y - 108 : a.k === 'moon' ? a.y - 160 : a.k === 'hide' ? a.y - 176 : a.k === 'door' ? L.doors[a.i].y - 96 : a.y - 104, s = G7.touch ? a.n : `空白鍵　${a.n}`, x = a.k === 'out' ? P.x : a.k === 'door' ? L.doors[a.i].cx : a.x; ctx.font = `900 22px ${FONT}`; const w = ctx.measureText(s).width + 32, b = Math.sin(T * 5) * 3; rrect(x - w / 2, y - 19 + b, w, 38, 15); fillStroke('#fffaf0', 3.8); shape([[x - 8, y + 18 + b], [x + 8, y + 18 + b], [x, y + 28 + b]], '#fffaf0', 0); txt(s, x, y + 1 + b, 22, '#7a4fe0'); }
+  if (a && !X.aim && UI.screen === 'play') { const y = a.k === 'out' ? P.y - 186 : a.k === 'take' ? a.y - 108 : a.k === 'moon' ? a.y - 160 : a.k === 'hide' ? a.y - 176 : a.k === 'door' ? L.doors[a.i].y - 96 : a.k === 'mirror' ? a.y - 124 : a.k === 'shelf' ? Math.max(L.shelves[a.i].y - 92, cam.y + 110) : a.k === 'plate' ? a.y - 58 : a.y - 104, s = G7.touch ? a.n : `空白鍵　${a.n}`, x = a.k === 'out' ? P.x : a.k === 'door' ? L.doors[a.i].cx : a.k === 'shelf' ? L.shelves[a.i].cx : a.x; ctx.font = `900 22px ${FONT}`; const w = ctx.measureText(s).width + 32, b = Math.sin(T * 5) * 3; rrect(x - w / 2, y - 19 + b, w, 38, 15); fillStroke('#fffaf0', 3.8); shape([[x - 8, y + 18 + b], [x + 8, y + 18 + b], [x, y + 28 + b]], '#fffaf0', 0); txt(s, x, y + 1 + b, 22, '#7a4fe0'); }
   for (const f of X.fx) if (f.k === 'word') { const k = f.t / f.life; ctx.globalAlpha = Math.min(1, (1 - k) * 3); ctx.font = `900 ${f.size}px ${FONT}`; const hw = ctx.measureText(f.s).width / 2 + 12; txt(f.s, clamp(f.x, cam.x + hw, cam.x + W - hw), Math.max(cam.y + 100, f.y - k * 34), f.size, f.c, 'center', 7); ctx.globalAlpha = 1; } ctx.restore();
   if (G.out) drawCatch(G); if (X.tre > 0) drawGet(); if (G.king && !G.over) kingArrow(G);
 }
 // ---------- 夢遊關 ----------
-function drawRoute(G) { const K = G.king, L = X.L; if (K.st === 'bed' || K.st === 'back') return; const pts = [{ x: K.x, y: K.y }, ...L.walk.slice(K.n)]; let d = 0, next = 46; for (let i = 0; i + 1 < pts.length && next < 620; i++) { const a = pts[i], b = pts[i + 1], n = dist(a, b), an = Math.atan2(b.y - a.y, b.x - a.x); while (next < d + n && next < 620) { const k = (next - d) / n, s = Math.round(next / 34) % 2 ? 9 : -9, fl = Math.sin(T * 4 - next / 60) > 0.3 ? 0.95 : 0.6; at0(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, () => { ell(0, s, 9, 6); ctx.fillStyle = `rgba(255,240,170,${fl * (1 - next / 760)})`; ctx.fill(); for (const q of [-5, 0, 5]) { circ(11, s + q * 0.9, 2.6); ctx.fill(); } }, { r: an }); next += 34; } d += n; } }
+function drawRoute(G) { const K = G.king, L = X.L; if (K.st === 'bed' || K.st === 'back') return; const pts = [{ x: K.x, y: K.y }, ...K.path.slice(K.n)]; let d = 0, next = 46; for (let i = 0; i + 1 < pts.length && next < 620; i++) { const a = pts[i], b = pts[i + 1], n = dist(a, b), an = Math.atan2(b.y - a.y, b.x - a.x); while (next < d + n && next < 620) { const k = (next - d) / n, s = Math.round(next / 34) % 2 ? 9 : -9, fl = Math.sin(T * 4 - next / 60) > 0.3 ? 0.95 : 0.6; at0(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, () => { ell(0, s, 9, 6); ctx.fillStyle = `rgba(255,240,170,${fl * (1 - next / 760)})`; ctx.fill(); for (const q of [-5, 0, 5]) { circ(11, s + q * 0.9, 2.6); ctx.fill(); } }, { r: an }); next += 34; } d += n; } }
 function kingItems(G, Q) {
   const K = G.king, L = X.L, bed = K.st === 'bed'; if (bed) { const lift = G.got ? clamp((K.t - 2.4) * 2, 0, 1) : 0; Q.push([L.bed.y + 90, () => { const x = L.bed.x, y = L.bed.y; at0(x + 2, y + 44, () => drawKing(0, 0, 0.6, T, {}), { r: 0 }); if (LV[X.id].tre !== 'quilt') { rrect(x - 86, y + 2, 172, 70, 20); fillStroke('#8f6ad0', 5); for (const q of [-52, 0, 52]) drawStar(x + q, y + 44, 12, '#ffd84d', OUT, 3); ctx.globalAlpha = 1 - lift; at0(x + 44, y + 22 - lift * 34, () => TREART[LV[X.id].tre](), { s: 0.8, r: 0.12 }); ctx.globalAlpha = 1; return; } rrect(x - 86, y + 2 - lift * 20, 172, 70, 20); ctx.globalAlpha = 1 - lift; fillStroke('#a8d0ff', 5); ctx.save(); ctx.clip(); for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#ffd0e0' : '#fff3c4'; ctx.fillRect(x - 86 + i * 26, y - 20, 12, 100); } ctx.restore(); ctx.globalAlpha = 1; if (lift > 0) { rrect(x - 86, y + 2, 172, 70, 20); fillStroke('#8f6ad0', 5); drawStar(x, y + 37, 16, '#ffd84d', OUT, 3.4); } }]); }
   else Q.push([K.y, () => { shadow(K.x, K.y + 4, 52); drawKing(K.x, K.y + 6, 0.62, T, { mv: K.mv, walk: K.walk, tilt: K.st === 'bump' ? Math.sin(K.t * 16) * 0.09 : 0, awake: K.st === 'back' && K.t > 0, mouth: K.st === 'walk' || K.st === 'wait' }); }]);
 }
 function kingMark(G) {
-  const K = G.king, a = !G.over && actionOf(G), near = K.st === 'walk' || K.st === 'wait' || K.st === 'bump' ? aheadOf(G).filter(o => o.d < 560) : []; for (const o of near) { const p = o.k === 'toy' ? { x: G.toys[o.i].x, y: G.toys[o.i].y - 62 } : o.k === 'moon' ? { x: X.L.moons[o.i].x, y: X.L.moons[o.i].y - 150 } : o.k === 'door' ? { x: X.L.doors[o.i].cx, y: X.L.doors[o.i].y - 96 } : o.k === 'alarm' ? { x: X.L.alarms[o.i].x, y: X.L.alarms[o.i].y - 104 } : o.k === 'wipe' ? { x: X.L.puds[o.i].cx, y: X.L.puds[o.i].cy - 30 } : o.k === 'mat' ? { x: X.L.slips[o.i].cx, y: X.L.slips[o.i].cy - 30 } : { x: X.L.candles[o.i].x, y: X.L.candles[o.i].y - 100 }; if (a && (a.k === o.k || a.k === 'fire' && o.k === 'candle' || a.k === 'nomat' && o.k === 'mat') && a.i === o.i) p.y -= 44; headMark(p.x, p.y + Math.sin(T * 8 + o.i) * 4, '！', '#fff', o.d < 240 ? '#ff5a5a' : '#ffa03d'); }
+  const K = G.king, a = !G.over && actionOf(G), near = K.st === 'walk' || K.st === 'wait' || K.st === 'bump' ? aheadOf(G).filter(o => o.d < 560) : []; for (const o of near) { const p = o.k === 'toy' ? { x: G.toys[o.i].x, y: G.toys[o.i].y - 62 } : o.k === 'moon' ? { x: X.L.moons[o.i].x, y: X.L.moons[o.i].y - 150 } : o.k === 'door' ? { x: X.L.doors[o.i].cx, y: X.L.doors[o.i].y - 96 } : o.k === 'alarm' ? { x: X.L.alarms[o.i].x, y: X.L.alarms[o.i].y - 104 } : o.k === 'wipe' ? { x: X.L.puds[o.i].cx, y: X.L.puds[o.i].cy - 30 } : o.k === 'mat' ? { x: X.L.slips[o.i].cx, y: X.L.slips[o.i].cy - 30 } : o.k === 'beam' ? { x: X.L.mirrors[o.i].x, y: X.L.mirrors[o.i].y - 116 } : o.k === 'tower' ? { x: X.L.towers[o.i].x, y: X.L.towers[o.i].y - 140 } : o.k === 'shelf' ? { x: X.L.shelves[o.i].cx, y: X.L.shelves[o.i].y - 84 } : { x: X.L.candles[o.i].x, y: X.L.candles[o.i].y - 100 }; if (a && (a.k === o.k || a.k === 'fire' && o.k === 'candle' || a.k === 'nomat' && o.k === 'mat' || a.k === 'mirror' && o.k === 'beam') && a.i === o.i) p.y -= 44; headMark(p.x, p.y + Math.sin(T * 8 + o.i) * 4, '！', '#fff', o.d < 240 ? '#ff5a5a' : '#ffa03d'); }
   if (K.st === 'walk' || K.st === 'wait' || K.st === 'bed') for (let i = 0; i < 3; i++) { const k = (T * 0.45 + i / 3) % 1; ctx.globalAlpha = Math.sin(k * 3.14); txt('z', K.x + 44 + k * 34, K.y - 120 - k * 54, 20 + k * 14, '#e8e0ff', 'center', 6); ctx.globalAlpha = 1; } if (K.st === 'back' && K.t > 0) { rrect(K.x - 92, K.y - 226, 184, 46, 18); fillStroke('#fffaf0', 4); txt('嗯？這是哪裡喵？', K.x, K.y - 202, 21, OUT); } if (K.st === 'wait' && G.t < 6 && K.t > 0) txt(String(Math.ceil(K.t)), K.x, K.y - 186, 44, '#ffe46b', 'center', 10);
 }
 function kingArrow(G) { const K = G.king, x = K.x - X.cam.x, y = K.y - 60 - X.cam.y; if (x > 30 && x < W - 30 && y > 80 && y < H - 20) return; const px = clamp(x, 66, W - 66), py = clamp(y, 150, H - 190), a = Math.atan2(y - py, x - px); circ(px, py, 40); fillStroke('#ffe9b0', 4.5); at0(px, py + 21, () => drawMoonCat(0, 0, 1, 4.12, { noGlow: true }), { s: 0.24 }); at0(px + Math.cos(a) * 52, py + Math.sin(a) * 52, () => shape([[-8, -12], [12, 0], [-8, 12]], '#ff9f5a', 4), { r: a }); }
@@ -3347,14 +3710,14 @@ function drawHud() {
 }
 // ---------- 右下角的按鈕（手機、滑鼠都能按；鍵盤時縮小，寫上是哪個鍵） ----------
 function PAD() {
-  if (!X) return {}; const { G, L } = X, tc = G7.touch, p = {}; if (tc) { p.act = [W - 92, H - 88, 72]; if (!L.walk) p.yarn = [W - 246, H - 68, 56]; p.run = [W - 74, H - 232, 50]; if (G.spells.vase && !L.walk) p.vase = [W - 204, H - 196, 50]; if (G.spells.twin && !L.walk) p.twin = [W - 318, H - 176, 46]; if (G.spells.mist && !L.walk) p.mist = [W - 162, H - 312, 46]; if (G.helps && !L.walk) p.owl = [W - 372, H - 60, 46]; } else { let x = W - 58; const add = k => { p[k] = [x, H - 56, 40]; x -= 98; }; if (G.helps && !L.walk) add('owl'); if (G.spells.mist && !L.walk) add('mist'); if (G.spells.twin && !L.walk) add('twin'); if (G.spells.vase && !L.walk) add('vase'); if (!L.walk) add('yarn'); } return p;
+  if (!X) return {}; const { G, L } = X, tc = G7.touch, p = {}; if (tc) { p.act = [W - 92, H - 88, 72]; if (!L.walk) p.yarn = [W - 246, H - 68, 56]; p.run = [W - 74, H - 232, 50]; if (G.spells.vase && !L.walk) p.vase = [W - 204, H - 196, 50]; if (G.spells.twin && !L.walk) p.twin = [W - 318, H - 176, 46]; if (G.spells.mist && !L.walk) p.mist = [W - 162, H - 312, 46]; if (G.spells.lull && !L.walk) p.lull = [W - 60, H - 344, 46]; if (G.helps && !L.walk) p.owl = [W - 372, H - 60, 46]; } else { let x = W - 58; const add = k => { p[k] = [x, H - 56, 40]; x -= 98; }; if (G.helps && !L.walk) add('owl'); if (G.spells.lull && !L.walk) add('lull'); if (G.spells.mist && !L.walk) add('mist'); if (G.spells.twin && !L.walk) add('twin'); if (G.spells.vase && !L.walk) add('vase'); if (!L.walk) add('yarn'); } return p;
 }
-const PADC = { act: '#ff9f7a', yarn: '#ff8fb8', run: '#8f7ae0', vase: '#5fb8d8', twin: '#a58af0', mist: '#7a94e8', owl: '#d9a05a' }, KEYN = { yarn: '1', vase: '2', twin: '3', mist: '4', owl: 'Q' };
+const PADC = { act: '#ff9f7a', yarn: '#ff8fb8', run: '#8f7ae0', vase: '#5fb8d8', twin: '#a58af0', mist: '#7a94e8', lull: '#d87ab0', owl: '#d9a05a' }, KEYN = { yarn: '1', vase: '2', twin: '3', mist: '4', lull: '5', owl: 'Q' };
 function drawPad() {
   const { G } = X, P = PAD(), a = actionOf(G), tc = G7.touch; if (tc) { const s = In.stick, x = s ? s.x : 138, y = s ? s.y : H - 138; ctx.globalAlpha = s ? 0.6 : 0.36; circ(x, y, 74); fillStroke('#4a3a8a', 5); if (!s) for (let i = 0; i < 4; i++) at0(x, y, () => shape([[50, -11], [64, 0], [50, 11]], '#cfc3f2', 0), { r: i * Math.PI / 2 }); ctx.globalAlpha = s ? 0.95 : 0.5; circ(x + (s ? s.dx * 46 : 0), y + (s ? s.dy * 46 : 0), 34); fillStroke('#cfc3f2', 5); ctx.globalAlpha = 1; }
   for (const k in P) {
-    const [x, y, r] = P[k], on = In.down[k], w = G.wait[k] || 0, off = k === 'act' ? !a : k === 'yarn' || k === 'twin' || k === 'mist' ? w > 0 || G.P.hide >= 0 || G.P.form : k === 'vase' ? w > 0 && !G.P.form || G.P.hide >= 0 : k === 'run' ? G.P.hide >= 0 || G.P.form : false; ctx.globalAlpha = off ? 0.5 : on ? 1 : 0.86; circ(x, y + 4, r); ctx.fillStyle = OUT; ctx.fill(); const dy = on ? 4 : 0; circ(x, y + dy, r); fillStroke(off ? '#8a80a4' : PADC[k], 5); ell(x - r * 0.2, y - r * 0.52 + dy, r * 0.5, r * 0.2); ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.fill(); const ic = r / 50; ctx.save(); ctx.translate(x, y + dy);
-    if (k === 'act') { if (a) txt(a.n, 0, 1, a.n.length > 2 ? 35 : 41, '#fff', 'center', 8); else txt('動作', 0, 1, 35, '#fff', 'center', 7); } else { if (k === 'yarn') yarnAt(0, -12 * ic, 18 * ic, 0.3); else if (k === 'vase') at0(0, 9 * ic, () => vaseArt(), { s: 0.4 * ic }); else if (k === 'twin') { ctx.globalAlpha *= 0.55; drawMage(-13 * ic, 9 * ic, 0.36 * ic, palNow(), { face: 'down', t: 0 }); ctx.globalAlpha /= 0.55; drawMage(10 * ic, 12 * ic, 0.38 * ic, palNow(), { face: 'down', t: 0 }); } else if (k === 'mist') { ctx.globalAlpha *= 0.5; drawMage(0, 10 * ic, 0.38 * ic, palNow(), { face: 'down', t: 0 }); ctx.globalAlpha *= 2; for (const [q, u, r] of [[-20, -18, 6], [19, -27, 5], [22, -4, 4.4], [-15, 0, 4]]) drawStar(q * ic, u * ic, r * ic, '#fff3b0', OUT, 1.6); } else if (k === 'owl') drawOwlW(0, 12 * ic, 0.8 * ic, { face: 'down', t: T }); else for (const q of [-9, 5]) line([[q - 5, -24], [q + 6, -12], [q - 5, 0]], 6, '#fff'); if (tc) txt({ yarn: '毛線球', vase: G.P.form ? '變回來' : '變花瓶', run: '跑', twin: '分身', mist: '隱身', owl: '咕咕' }[k], 0, r * 0.5, k === 'run' ? 24 : 19, '#fff', 'center', 5); else txt(KEYN[k], 0, r * 0.56, 20, '#fff', 'center', 5); }
+    const [x, y, r] = P[k], on = In.down[k], w = G.wait[k] || 0, off = k === 'act' ? !a : k === 'yarn' || k === 'twin' || k === 'mist' || k === 'lull' ? w > 0 || G.P.hide >= 0 || G.P.form : k === 'vase' ? w > 0 && !G.P.form || G.P.hide >= 0 : k === 'run' ? G.P.hide >= 0 || G.P.form : false; ctx.globalAlpha = off ? 0.5 : on ? 1 : 0.86; circ(x, y + 4, r); ctx.fillStyle = OUT; ctx.fill(); const dy = on ? 4 : 0; circ(x, y + dy, r); fillStroke(off ? '#8a80a4' : PADC[k], 5); ell(x - r * 0.2, y - r * 0.52 + dy, r * 0.5, r * 0.2); ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.fill(); const ic = r / 50; ctx.save(); ctx.translate(x, y + dy);
+    if (k === 'act') { if (a) txt(a.n, 0, 1, a.n.length > 3 ? 29 : a.n.length > 2 ? 35 : 41, '#fff', 'center', 8); else txt('動作', 0, 1, 35, '#fff', 'center', 7); } else { if (k === 'yarn') yarnAt(0, -12 * ic, 18 * ic, 0.3); else if (k === 'vase') at0(0, 9 * ic, () => vaseArt(), { s: 0.4 * ic }); else if (k === 'twin') { ctx.globalAlpha *= 0.55; drawMage(-13 * ic, 9 * ic, 0.36 * ic, palNow(), { face: 'down', t: 0 }); ctx.globalAlpha /= 0.55; drawMage(10 * ic, 12 * ic, 0.38 * ic, palNow(), { face: 'down', t: 0 }); } else if (k === 'mist') { ctx.globalAlpha *= 0.5; drawMage(0, 10 * ic, 0.38 * ic, palNow(), { face: 'down', t: 0 }); ctx.globalAlpha *= 2; for (const [q, u, r] of [[-20, -18, 6], [19, -27, 5], [22, -4, 4.4], [-15, 0, 4]]) drawStar(q * ic, u * ic, r * ic, '#fff3b0', OUT, 1.6); } else if (k === 'lull') at0(0, -11 * ic, () => lullArt(ic * 0.92)); else if (k === 'owl') drawOwlW(0, 12 * ic, 0.8 * ic, { face: 'down', t: T }); else for (const q of [-9, 5]) line([[q - 5, -24], [q + 6, -12], [q - 5, 0]], 6, '#fff'); if (tc) txt({ yarn: '毛線球', vase: G.P.form ? '變回來' : '變花瓶', run: '跑', twin: '分身', mist: '隱身', lull: '搖籃曲', owl: '咕咕' }[k], 0, r * 0.5, k === 'run' ? 24 : 19, '#fff', 'center', 5); else txt(KEYN[k], 0, r * 0.56, 20, '#fff', 'center', 5); }
     ctx.restore(); if (k !== 'act' && w > 0) { const m = SPELLS[k].wait; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r - 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * w / m); ctx.closePath(); ctx.fillStyle = 'rgba(40,28,70,.55)'; ctx.fill(); txt(String(Math.ceil(w)), x, y, 30, '#fff', 'center', 6); } if (k === 'vase' && G.P.form) { ctx.beginPath(); ctx.arc(x, y, r + 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * G.P.formT / SPELLS.vase.last); ctx.lineWidth = 6; ctx.strokeStyle = '#bfeaff'; ctx.stroke(); } if (k === 'mist' && G.P.mist > 0) { ctx.beginPath(); ctx.arc(x, y, r + 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * G.P.mist / SPELLS.mist.last); ctx.lineWidth = 6; ctx.strokeStyle = '#dfe8ff'; ctx.stroke(); } ctx.globalAlpha = 1;
   }
 }
@@ -3418,7 +3781,7 @@ function drawTitle() {
   const st = Math.sin(T * 0.9); line([[-196, 0], [-196, -150]], 0.01, OUT); shadow(-262, 4, 40); drawMage(-262, 2, 1.06, WIZ_PAL, { face: 'right', t: T, step: st > 0.2 ? T * 5 : 0 }); drawOwlW(-196, -120 + Math.sin(T * 2.4) * 9, 1.2, { face: 'right', t: T, fly: true }); shadow(232, 4, 40); drawCat(232, 2, 2.2, { face: 'left', t: T, c: 0, cap: 1, mood: Math.sin(T * 0.5) > 0.3 ? 'sleep' : '' }); ctx.restore(); ctx.fillStyle = '#241a52'; ctx.fillRect(0, 662, W, 60); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, 662, W, 5);
   const lx = Math.min(W * 0.3, 390); txt('星帽小法師', lx, 108, Math.min(80, W * 0.066), '#ffe46b', 'center', 20); txt('月貓王的夜間寶庫', lx, 192, Math.min(52, W * 0.044), '#ffffff', 'center', 15);
   if (!UI.slotMode) {
-    const last = G7.lastSlot(); let y = 280; if (last) { button('t0', lx - 190, y, 380, 90, '繼續', () => { audio(); SFX.star(); G7.load(last); }, { color: '#ff9f7a', size: 38, main: true }); y += 110; } button('t1', lx - 190, y, 380, last ? 78 : 92, last ? '選存檔、新的開始' : '開始', () => { audio(); SFX.click(); if (last) UI.slotMode = 'pick'; else G7.start(1); }, { color: last ? '#8f7ae0' : '#ff9f7a', size: last ? 30 : 40, main: !last }); y += last ? 96 : 110; button('t2', lx - 190, y, 182, 70, '聲音：' + (save.muted ? '關' : '開'), () => { audio(); save.muted = save.musicOff = !save.muted; G7.storeSet(); SFX.click(); }, { color: '#6aa8e0', size: 26 }); button('t3', lx + 8, y, 182, 70, '家長設定', () => { UI.pinFor = 'open'; UI.pin = ''; SFX.click(); }, { color: '#6aa8e0', size: 26 }); txt('試玩版：先做好前三層 12 關', lx, y + 104, 22, '#d8ccff', 'center', 6); if (last) txt(cloudNote()[0], lx, y + 136, 20, '#ffffff', 'center', 6); return;
+    const last = G7.lastSlot(); let y = 280; if (last) { button('t0', lx - 190, y, 380, 90, '繼續', () => { audio(); SFX.star(); G7.load(last); }, { color: '#ff9f7a', size: 38, main: true }); y += 110; } button('t1', lx - 190, y, 380, last ? 78 : 92, last ? '選存檔、新的開始' : '開始', () => { audio(); SFX.click(); if (last) UI.slotMode = 'pick'; else G7.start(1); }, { color: last ? '#8f7ae0' : '#ff9f7a', size: last ? 30 : 40, main: !last }); y += last ? 96 : 110; button('t2', lx - 190, y, 182, 70, '聲音：' + (save.muted ? '關' : '開'), () => { audio(); save.muted = save.musicOff = !save.muted; G7.storeSet(); SFX.click(); }, { color: '#6aa8e0', size: 26 }); button('t3', lx + 8, y, 182, 70, '家長設定', () => { UI.pinFor = 'open'; UI.pin = ''; SFX.click(); }, { color: '#6aa8e0', size: 26 }); txt('試玩版：先做好前四層 16 關', lx, y + 104, 22, '#d8ccff', 'center', 6); if (last) txt(cloudNote()[0], lx, y + 136, 20, '#ffffff', 'center', 6); return;
   }
   const w = Math.min(900, W - 60), x = W / 2 - w / 2; layer(); veil(0.55); card(x, 60, w, 600); txt('選一格', W / 2, 104, 34, '#7a4fe0'); SLOT_IDS.forEach((n, i) => { const s = G7.slots[n], y = 140 + i * 134, has1 = s && s.save; button('s' + n, x + 26, y, w - (has1 ? 170 : 52), 116, '', () => { audio(); SFX.star(); has1 ? G7.load(n) : G7.start(n); }, { color: has1 ? '#fffdf6' : '#efe6ff', main: !i, draw: (a, b, c, d) => { txt(String(n), a + 34, b + d / 2, 40, '#a58af0'); if (has1) { slotLine(s, a + 66, b + 16); drawCat(a + c - 56, b + 88, 1.5, { t: T, c: n, cap: 1 }); } else txt('空的：新的開始', a + 84, b + d / 2, 30, '#8a7a9a', 'left'); } }); if (has1) button('d' + n, x + w - 128, y + 22, 100, 72, '刪掉', () => { SFX.click(); UI.ask = { title: `刪掉第 ${n} 格？`, text: '刪掉就找不回來了。', yes: ['刪掉', () => G7.erase(n), '#ff8a8a'], no: '不要刪' }; }, { size: 24, color: '#e8a0a8' }); }); button('sb', x + 26, 562, 190, 74, '返回', () => { UI.slotMode = ''; SFX.click(); }, { color: '#b9aec8', cancel: true });
 }
@@ -3439,7 +3802,7 @@ function drawHouse() {
 }
 // ---------- 怎麼玩 ----------
 function drawHelp() {
-  layer(); if (UI.helpBack === 'play' && X) drawStage(); else nightBack(); veil(0.5); const w = Math.min(1080, W - 40), x = W / 2 - w / 2, tc = G7.touch; card(x, 16, w, H - 32); const can = spellsOf(G7.S ? Math.max(beatOf(G7.S), G7.S.all ? 2 : 0) : 0), pages = can.twin ? 3 : can.vase ? 2 : 1, pg = Math.min(UI.helpP || 0, pages - 1), R = [
+  layer(); if (UI.helpBack === 'play' && X) drawStage(); else nightBack(); veil(0.5); const w = Math.min(1080, W - 40), x = W / 2 - w / 2, tc = G7.touch; card(x, 16, w, H - 32); const can = spellsOf(G7.S ? Math.max(beatOf(G7.S), G7.S.all ? 3 : 0) : 0), pages = can.mist ? 4 : can.twin ? 3 : can.vase ? 2 : 1, pg = Math.min(UI.helpP || 0, pages - 1), R = [
     [(a, b) => drawMage(a, b + 36, 0.5, WIZ_PAL, { face: 'right', t: T, step: T * 8 }), '走、跑', tc ? '左手按住滑動就會走。按住「跑」比較快，可是小貓會聽到' : '方向鍵或 WASD，也可以用滑鼠按住地板。按 Shift 用跑的，小貓會聽到'],
     [(a, b) => { ctx.beginPath(); ctx.moveTo(a - 40, b); ctx.arc(a - 40, b, 84, -0.42, 0.42); ctx.closePath(); ctx.fillStyle = 'rgba(255,206,120,.55)'; ctx.fill(); ctx.beginPath(); ctx.moveTo(a - 40, b); ctx.arc(a - 40, b, 50, -0.42, 0.42); ctx.closePath(); ctx.fillStyle = 'rgba(255,128,24,.8)'; ctx.fill(); drawCat(a - 40, b + 20, 1, { face: 'right', t: T, cap: 1 }); }, '小貓的眼睛', '深橘色走進去就會被看到。淺橘色是遠的地方，站在亮處才會被看到'],
     [(a, b) => at0(a, b + 34, () => { ctx.translate(-30, 0); wardrobe(60, 40, { in: 1, look: Math.round(Math.sin(T)) }); }, { s: 0.68 }), '衣櫃', `走到前面按${tc ? '「躲進去」' : '空白鍵'}。被小貓叼走，會回到最後躲過的衣櫃`],
@@ -3461,7 +3824,14 @@ function drawHelp() {
     [(a, b) => { at0(a, b + 34, () => wipeVivi({ x: 0, y: 0, ang: 0 }), { s: 0.62 }); }, '擦地板', `月貓王夢遊的時候，走到水灘旁邊按${tc ? '大按鈕' : '空白鍵'}，把水擦乾`],
     [(a, b) => at0(a - 24, b + 32, () => FURNART.M(), { s: 0.8 }), '鋪踏墊', '一直流水的地方擦不乾。去籃子拿踏墊，一次兩張，鋪上去就好'],
     can.mist ? [(a, b) => at0(a, b + 34, () => mistVivi({ x: 0, y: 0, mist: 2, face: 'right', mv: true, step: T * 5 }), { s: 0.62 }), '星霧隱身', `按${tc ? '「隱身」' : ' 4'}，3 秒內小貓看不見你。跑步的聲音和濕腳印還是會被發現`] : [(a, b) => stampAt(a, b, 28, 0, 1), '新的魔法', '過了第三層的四關，會學到一個新魔法']);
-  R.forEach(([d, n, t], i) => { const y = 122 + i * 84; ctx.fillStyle = i % 2 ? '#fdf3e2' : '#f6ecff'; rrect(x + 22, y - 39, w - 44, 80, 16); ctx.fill(); ctx.save(); rrect(x + 22, y - 39, 128, 80, 16); ctx.clip(); ctx.fillStyle = 'rgba(90,70,150,.18)'; ctx.fillRect(x + 22, y - 39, 128, 80); d(x + 86, y); ctx.restore(); txt(n, x + 164, y + 2, 26, '#7a4fe0', 'left'); const l = lines(t, w - 366, 22); l.slice(0, 2).forEach((q, j) => txt(q, x + 326, y + 2 + (j - (Math.min(2, l.length) - 1) / 2) * 27, 22, OUT, 'left')); }); if (pages > 1) button('hp', W / 2 - 250, H - 88, 220, 62, pg === pages - 1 ? '回第一頁' : '下一頁', () => { UI.helpP = (pg + 1) % pages; SFX.click(); }, { color: '#8f7ae0' }); button('hk', pages > 1 ? W / 2 + 30 : W / 2 - 110, H - 88, 220, 62, '知道了', () => { UI.helpP = 0; UI.screen = UI.helpBack || 'house'; if (UI.screen === 'play') UI.over = 'menu'; SFX.click(); }, { color: '#ff9f7a', main: true, cancel: true });
+  if (pg === 3) R.splice(0, 6,
+    [(a, b) => { const k = Math.sin(T * 1.2) > 0 ? 1 : -1; ctx.fillStyle = 'rgba(232,244,255,.75)'; ctx.fillRect(k > 0 ? a : a - 70, b - 15, 70, 30); at0(a - 21, b + 33, () => FURNART.R(), { s: 0.66 }); at0(a, b - 2, () => { ctx.scale(k, 1); ell(-4, 0, 16, 23); fillStroke('#c98a2a', 3.4); ell(2, 0, 12, 20); fillStroke('#f4faff', 3.2); line([[-4, 10], [8, -11]], 4, 'rgba(170,200,240,.8)'); }); }, '鏡子', `月光照到鏡子會轉彎。按${tc ? '「轉鏡子」' : '空白鍵'}換方向，箭頭指著光要去的地方`],
+    [(a, b) => at0(a, b + 34, () => { at0(-32, 10, () => FURNART.O()); stoneHead({ x: 0, y: 0, a: Math.PI / 2 + Math.sin(T), st: Math.sin(T * 0.6) > 0.3 ? 'squint' : 'scan', m: 0 }); }, { s: 0.6 }), '貓頭鷹石像', '不會走，眼睛左右掃。看到你就叫小貓來。照到月光會瞇起眼睛'],
+    [(a, b) => at0(a - 34 + Math.sin(T * 1.6) * 16, b + 36, () => FURNART.s({ tx: 2, ty: 3 }, 128, 64), { s: 0.42 }), '有輪子的書架', `按${tc ? '「推開」' : '空白鍵'}滑到另一邊，可以擋住視線、擋住光，也可以讓出路來`],
+    [(a, b) => { ell(a, b + 8, 34, 17); fillStroke('#fff', 4); ell(a, b + 7, 22, 10); ctx.lineWidth = 3; ctx.strokeStyle = '#ff9fc4'; ctx.stroke(); fishAt(a, b + 1 + Math.sin(T * 3) * 2, 1.25); }, '小魚乾盤子', `月貓王會往香香的那一邊走。牠走到岔路以前，先按${tc ? '「放小魚乾」' : '空白鍵'}放好`],
+    [(a, b) => at0(a - 20, b + 36, () => FURNART.Q({ tx: 3, ty: 4 }, 64, 64, {}), { s: 0.62 }), '高高的書堆', '收不走，月貓王一碰就倒下來。用小魚乾帶牠走另一條路'],
+    can.lull ? [(a, b) => { lullArtAt(a - 20, b - 4, 1); at0(a + 28, b + 26, () => drawCat(0, 0, 1, { face: 'left', t: T, cap: 1, mood: 'sleep' }), { sy: 0.76 }); }, '搖籃曲', `按${tc ? '「搖籃曲」' : ' 5'}，最近的小貓睡 8 秒，正在追你的也會睡。石像聽不見`] : [(a, b) => stampAt(a, b, 28, 0, 1), '新的魔法', '過了第四層的四關，會學到一個新魔法']);
+  R.forEach(([d, n, t], i) => { const y = 122 + i * 84; ctx.fillStyle = i % 2 ? '#fdf3e2' : '#f6ecff'; rrect(x + 22, y - 39, w - 44, 80, 16); ctx.fill(); ctx.save(); rrect(x + 22, y - 39, 128, 80, 16); ctx.clip(); ctx.fillStyle = 'rgba(90,70,150,.18)'; ctx.fillRect(x + 22, y - 39, 128, 80); d(x + 86, y); ctx.restore(); txt(n, x + 164, y + 2, n.length > 5 ? 24 : 26, '#7a4fe0', 'left'); const l = lines(t, w - 366, 22); l.slice(0, 2).forEach((q, j) => txt(q, x + 326, y + 2 + (j - (Math.min(2, l.length) - 1) / 2) * 27, 22, OUT, 'left')); }); if (pages > 1) button('hp', W / 2 - 250, H - 88, 220, 62, pg === pages - 1 ? '回第一頁' : '下一頁', () => { UI.helpP = (pg + 1) % pages; SFX.click(); }, { color: '#8f7ae0' }); button('hk', pages > 1 ? W / 2 + 30 : W / 2 - 110, H - 88, 220, 62, '知道了', () => { UI.helpP = 0; UI.screen = UI.helpBack || 'house'; if (UI.screen === 'play') UI.over = 'menu'; SFX.click(); }, { color: '#ff9f7a', main: true, cancel: true });
 }
 // ---------- 暫停 ----------
 function drawPause() {
@@ -3473,7 +3843,7 @@ function drawResult(dt) {
   const x = Math.min(W * 0.45, 600), cw = Math.min(640, W - x - 30); card(x, 40, cw, 640); txt(boss ? '好好睡吧！' : `${TREASURES[l.tre].n}，拿回來了！`, x + cw / 2, 90, Math.min(40, (cw - 60) / (boss ? 5 : TREASURES[l.tre].n.length + 6)), '#7a4fe0'); txt(`${R.id}　${l.name}　（${DIFFS[S.diff].n}）`, x + cw / 2, 134, 24, '#8a7a9a'); let y = 206;
   for (let i = 0; i < 3; i++) { const k = clamp((R.t - 0.3 - i * 0.3) * 4, 0, 1), got = R.stamps >> i & 1, px = x + cw / 2 + (i - 1) * 160; if (got && k > 0 && !(R.snd >> i & 1)) { R.snd |= 1 << i; SFX.star(); } stampAt(px, y, 46 * (got ? 0.5 + 0.5 * k + Math.sin(k * 3.14) * 0.3 : 0.9), i, got && k > 0, boss); txt(STAMPN(boss)[i], px, y + 66, 21, got ? OUT : '#a89cb0'); } y += 108;
   const row = (n, v, c) => { txt(n, x + 54, y + 14, 25, '#8a7a9a', 'left'); txt(v, x + cw - 54, y + 14, 28, c || OUT, 'right'); y += 42; }; row(R.best ? '時間（新紀錄！）' : '時間', secs(R.time), R.best ? '#e0703a' : OUT); if (boss) { row('吵到月貓王', R.bumps ? `${R.bumps} 次` : '一次都沒有！', R.bumps ? OUT : '#4a9a3a'); } else { row('小魚乾', `${R.fishN}／3`, R.fishN === 3 ? '#4a9a3a' : OUT); row('被叼走', R.caught ? `${R.caught} 次` : '一次都沒有！', R.caught ? OUT : '#4a9a3a'); } y += 10;
-  if (R.gain) { rrect(x + 34, y, cw - 68, 118, 20); fillStroke('#fff0b0', 4.5, '#e0a030'); if (R.gain === 'twin') { ctx.globalAlpha = 0.5; drawMage(x + 72, y + 100, 0.68, palNow(), { face: 'down', t: T }); ctx.globalAlpha = 1; drawMage(x + 108, y + 106, 0.72, palNow(), { face: 'down', t: T }); } else if (R.gain === 'mist') at0(x + 90, y + 100, () => mistVivi({ x: 0, y: 0, mist: 3, face: 'down' }), { s: 0.82 }); else at0(x + 92, y + 100, () => vaseArt(), { s: 0.8 }); txt(`學會了：${GAINS[R.gain][0]}`, x + 148, y + 30, 28, '#c0601c', 'left'); lines(GAINS[R.gain][1], cw - 230, 19).slice(0, 3).forEach((q, i) => txt(q, x + 148, y + 60 + i * 23, 19, OUT, 'left')); y += 124; txt(n ? `第 ${LV[n.id].f + 1} 層打開了！` : '可以回前面的關卡用用看！第四層還在整理中', x + cw / 2, y + 16, 20, '#8a7a9a'); } else if (boss && !n) txt('第四層還在整理中，做好了再來！', x + cw / 2, y + 34, 24, '#8a7a9a');
+  if (R.gain) { rrect(x + 34, y, cw - 68, 118, 20); fillStroke('#fff0b0', 4.5, '#e0a030'); if (R.gain === 'twin') { ctx.globalAlpha = 0.5; drawMage(x + 72, y + 100, 0.68, palNow(), { face: 'down', t: T }); ctx.globalAlpha = 1; drawMage(x + 108, y + 106, 0.72, palNow(), { face: 'down', t: T }); } else if (R.gain === 'lull') { lullArtAt(x + 74, y + 50, 1.3); at0(x + 100, y + 104, () => drawCat(0, 0, 1.3, { face: 'left', t: T, cap: 1, mood: 'sleep' }), { sy: 0.76 }); } else if (R.gain === 'mist') at0(x + 90, y + 100, () => mistVivi({ x: 0, y: 0, mist: 3, face: 'down' }), { s: 0.82 }); else at0(x + 92, y + 100, () => vaseArt(), { s: 0.8 }); txt(`學會了：${GAINS[R.gain][0]}`, x + 148, y + 30, 28, '#c0601c', 'left'); lines(GAINS[R.gain][1], cw - 230, 19).slice(0, 3).forEach((q, i) => txt(q, x + 148, y + 60 + i * 23, 19, OUT, 'left')); y += 124; txt(n ? `第 ${LV[n.id].f + 1} 層打開了！` : '可以回前面的關卡用用看！第五層還在整理中', x + cw / 2, y + 16, 20, '#8a7a9a'); } else if (boss && !n) txt('第五層還在整理中，做好了再來！', x + cw / 2, y + 34, 24, '#8a7a9a');
   else if (R.stamps !== 7) txt('少的印章，下次再來拿也可以', x + cw / 2, y + 44, 22, '#8a7a9a');
   const bw = (cw - 84) / 3; if (n) button('r0', x + 30 + bw + 12, 582, bw * 2 + 12, 76, boss ? `去第 ${LV[n.id].f + 1} 層` : '下一關', () => G7.play(n.id), { color: '#ff9f7a', size: 34, main: true }); else button('r0', x + 30 + bw + 12, 582, bw * 2 + 12, 76, '回到選關', goS('house'), { color: '#ff9f7a', size: 32, main: true, cancel: true }); button('r1', x + 30, 582, bw, 76, n ? '選關' : '再玩', n ? goS('house') : () => G7.play(R.id), { color: '#8f7ae0', size: 28, cancel: !!n });
 }
@@ -3489,6 +3859,7 @@ function drawQuiz(dt) {
 const CASTART = {
   master: (x, y) => { drawMage(x, y, 1.62, MASTER_PAL, { face: 'left', t: T }); }, yuki: (x, y) => drawYukiW(x, y, 1.42, { face: 'left', t: T, bare: UI.tale && UI.tale.k === 'e2-2' }), hook: (x, y) => drawHookW(x, y, 1.45, { face: 'left', t: T }), deer: (x, y) => drawFoeArt('boss11', x + 10, y, 1.12, { t: T, calm: true, moving: false }), dragon: (x, y) => drawFoeArt('boss2', x + 20, y - 4, 1.12, { t: T, calm: true }), barton: (x, y) => drawBartonW(x, y, 1.75, { face: 'left', t: T, bare: UI.tale && UI.tale.k === 'e2-1' }), tuan: (x, y) => at0(x, y, () => tuanArt(62, { rot: Math.sin(T * 1.6) * 0.2 })), shade: (x, y) => { drawGlow(x, y - 70, 130, '#7a5ae0', 0.5); drawMage(x, y, 1.5, SHADE_PAL, { face: 'left', t: T }); },
   kraken: (x, y) => drawFoeArt('boss8', x + 10, y, 0.98, { t: T, calm: true }), whale: (x, y) => at0(x, y - 74 + Math.sin(T * 2) * 8, () => drawWhale(0, 0, 1, T), { sx: -1 }), keeper: (x, y) => drawKeeper(x, y, 1.62, T), noxx: (x, y) => drawFoeArt('boss5', x + 6, y, 0.98, { t: T, calm: true }),
+  clocker: (x, y) => drawClocker(x, y, 1.72, T), raven: (x, y) => drawRavenW(x, y, 1.62, T), moen: (x, y) => drawFoeArt('boss3', x + 4, y, 1.12, { t: T, calm: true }), mama: (x, y) => drawMage(x, y, 1.6, MAMA, { face: 'left', t: T }),
 };
 function drawStory(dt) {
   layer(); const Z = UI.tale, L = STORY[Z.k], [who, text] = L[Z.i]; Z.t += dt; const dawn = Z.k === 'intro' ? Z.i !== 7 : !(/-4$/.test(Z.k) && Z.i === 0), seen = L.slice(0, Z.i + 1).map(q => q[0]).filter(q => CASTART[q]), cur = seen[seen.length - 1], base = 480, talk = k => who === k ? Math.abs(Math.sin(T * 7)) * 7 : 0; nightBack(dawn);
@@ -3560,7 +3931,7 @@ function pickSong() { const s = UI.screen; if (s === 'play' && X) { const G = X.
 // ---------- 按鍵、手指、滑鼠的狀態 ----------
 // stick 左手的搖桿、aim 正在瞄準毛線球、goal 滑鼠點的地方
 const In = { keys: {}, down: {}, press: {}, ptr: new Map(), stick: null, goal: null, mouse: null, path: null };
-const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ShiftLeft: 'run', ShiftRight: 'run', Space: 'act', Enter: 'act', NumpadEnter: 'act', KeyE: 'act', Digit1: 'yarn', Numpad1: 'yarn', KeyJ: 'yarn', Digit2: 'vase', Numpad2: 'vase', KeyK: 'vase', Digit3: 'twin', Numpad3: 'twin', KeyL: 'twin', Digit4: 'mist', Numpad4: 'mist', Semicolon: 'mist', KeyQ: 'owl', KeyH: 'owl' };
+const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ShiftLeft: 'run', ShiftRight: 'run', Space: 'act', Enter: 'act', NumpadEnter: 'act', KeyE: 'act', Digit1: 'yarn', Numpad1: 'yarn', KeyJ: 'yarn', Digit2: 'vase', Numpad2: 'vase', KeyK: 'vase', Digit3: 'twin', Numpad3: 'twin', KeyL: 'twin', Digit4: 'mist', Numpad4: 'mist', Semicolon: 'mist', Digit5: 'lull', Numpad5: 'lull', KeyO: 'lull', KeyQ: 'owl', KeyH: 'owl' };
 function readIn() { const d = {}; for (const k in In.keys) d[In.keys[k]] = 1; for (const o of In.ptr.values()) d[o.k] = 1; In.down = d; }
 const letGo = () => { In.keys = {}; In.press = {}; In.ptr.clear(); In.stick = In.goal = In.mouse = In.path = null; if (X) X.aim = null; readIn(); UI.press = null; };
 const padAt = p => { const P = PAD(); let b = '', bd = 1e9; for (const k in P) { const [x, y, r] = P[k], d = Math.hypot(p.x - x, p.y - y) / r; if (d < bd) { bd = d; b = k; } } return bd < (G7.touch ? 1.28 : 1.1) ? b : ''; };
@@ -3613,7 +3984,7 @@ function moveFocus([a, b]) { const list = UI.btns.filter(o => !o.nokey), cur = l
 window.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const d = DIRS[e.code], ok = e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space' || e.code === 'KeyZ', no = e.code === 'Escape' || e.code === 'Backspace' || e.code === 'KeyX', num = /^(Digit|Numpad)\d$/.test(e.code), k = KEYS[e.code], ps = e.code === 'KeyP'; if (!d && !ok && !no && !num && !k && !ps) return; e.preventDefault(); audio(); G7.touch = false;
   if (UI.pinFor && num) { const b = UI.btns.find(o => o.id === 'p' + e.code.slice(-1)); if (b) b.fn(); return; }
-  if (playing()) { if (e.repeat) return; if (e.code === 'Escape' || ps) { UI.over = 'menu'; letGo(); SFX.click(); return; } if (k && !X.G.over) { if (k === 'yarn') { if (!canYarn()) return; X.aim = {}; } else if (k === 'act' || k === 'vase' || k === 'twin' || k === 'mist' || k === 'owl') In.press[k] = 1; In.keys[e.code] = k; readIn(); } return; }
+  if (playing()) { if (e.repeat) return; if (e.code === 'Escape' || ps) { UI.over = 'menu'; letGo(); SFX.click(); return; } if (k && !X.G.over) { if (k === 'yarn') { if (!canYarn()) return; X.aim = {}; } else if (k === 'act' || k === 'vase' || k === 'twin' || k === 'mist' || k === 'lull' || k === 'owl') In.press[k] = 1; In.keys[e.code] = k; readIn(); } return; }
   UI.keys = true; if (d) { moveFocus(d); return; } if (e.repeat) return; if (UI.pinFor && no && UI.pin) { UI.pin = UI.pin.slice(0, -1); return; } if (ps && UI.over === 'menu') { UI.over = ''; return; } const b = no ? UI.btns.filter(o => o.cancel).pop() : ok ? UI.btns.find(o => o.id === UI.focus) : null; if (b) b.fn();
 });
 window.addEventListener('keyup', e => { const k = In.keys[e.code]; if (k) { delete In.keys[e.code]; readIn(); if (k === 'yarn') aimOff(); } });
