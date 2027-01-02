@@ -10,6 +10,11 @@ const STEP = 1 / 60;                // 規則一次走多久
 const PV = { walk: 184, run: 300, vase: 84, bx: 15, by: 10, noise: 200, bell: 320, jingle: 420, reach: 78 };
 // 小貓：巡邏和追人的速度、轉頭多快、看多遠（暗處一定看到 near，亮處看到 far）、看多寬（半角）
 const CAT = { walk: 114, hurry: 170, chase: 236, turn: 6.2, near: 215, far: 420, half: 0.42, grab: 40, bump: 34, give: 3 };
+// 密道：爬多快（比跑步快）、咕咕的羅盤多近開始亮（有風、很近）
+const TUN = { v: 420, warm: 620, hot: 250 };
+// 每一種房間用什麼東西蓋住密道（畫面照這個畫，咕咕也照這個說）
+const COVER = { tile: 'pic', wood: 'pic', stone: 'brick', hall: 'cloth', wool: 'cloth', bath: 'vent', study: 'book' };
+const COVERN = { pic: '歪歪的月貓畫', brick: '紫色的磚頭', cloth: '飄來飄去的掛毯', vent: '圓圓的通風口', book: '有一本紅書的小書架', mat: '翹起一角的小地毯' };
 // 胖胖貓：睡著時擋路的大小（半寬半高），醒來以後走得慢、追得慢
 const FAT = { w: 56, h: 34, walk: 0.82, chase: 0.84, see: 0.92, yawn: 0.9, look: 2.6 };
 // 濕腳印：濕了以後走多遠才會自己乾、每隔多遠一個腳印、腳印留幾秒。雙胞胎貓：站在中心旁邊多遠、一秒轉多少（弧度）
@@ -18,9 +23,9 @@ const PAIR = { r: 21, spin: 0.66 };
 // 貓頭鷹石像：視線多窄、看多遠（比小貓遠）、叫多久、叫聲傳多遠、光移走以後多久才醒；sweep 掃過去幾秒，hold 在兩邊停多久
 const STONE = { half: 0.88, see: 2, call: 1.5, hear: 1000, wake: 1, sweep: 2.1, hold: 0.5 };
 const DIFFS = {
-  easy: { n: '輕鬆', t: '小貓走得慢、看得近。快被看到時，咕咕會先叫你', see: 2, walk: 0.8, range: 0.82, chase: 0.8, king: 50, warn: 1, bait: 1, help: 1, back: 'hide' },
-  normal: { n: '普通', t: '被看到還有一點時間躲。被抓到，回上一個衣櫃', see: 1.2, walk: 1, range: 1, chase: 1, king: 60, warn: 0, bait: 1, help: 1, back: 'hide' },
-  hard: { n: '挑戰', t: '小貓比較快，一下子就認出你。被抓到，回到窗邊', see: 0.7, walk: 1.16, range: 1, chase: 1.1, king: 72, warn: 0, bait: 0, help: 0, back: 'start' },
+  easy: { n: '輕鬆', t: '小貓走得慢、看得近。快被看到時，咕咕會先叫你', see: 2, walk: 0.8, range: 0.82, chase: 0.8, king: 58, warn: 1, bait: 1, help: 1, back: 'hide' },
+  normal: { n: '普通', t: '被看到還有一點時間躲。被抓到，回上一個衣櫃', see: 1.2, walk: 1, range: 1, chase: 1, king: 69, warn: 0, bait: 1, help: 1, back: 'hide' },
+  hard: { n: '挑戰', t: '小貓比較快，一下子就認出你。被抓到，回到窗邊', see: 0.7, walk: 1.16, range: 1, chase: 1.1, king: 83, warn: 0, bait: 0, help: 0, back: 'start' },
 };
 // 魔法：用過以後等幾秒
 const SPELLS = {

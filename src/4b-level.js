@@ -6,6 +6,7 @@
 //  第二層：Y 大毛線球 A 貓跳台（高）　S 沙發 V 真的花瓶（矮）　~ 鈴鐺地毯（走得過去）　d 門　a 鬧鐘
 //  第三層：F 屏風（高）　U 大浴缸（矮）　w 積水　m 踏墊　夢遊關：w 水灘（擦得乾）　= 濕滑的地方（要鋪踏墊）　M 踏墊籃
 //  第四層：L 書櫃 O 貓頭鷹石像（高）　N 書桌 E 扶手椅 G 地球儀 R 鏡子（矮）　夢遊關：Q 高高的書堆
+//  密道寫在 tun：a、b 是兩個入口的格子。上面是牆的話，洞開在牆上；不然就是地上的小地毯
 //  推得動的書架寫在 shelves：a、b 是兩個位置的左上角，s 一開始在哪一邊；岔路寫在 walk 的 fork
 // ============================================================
 const TALL = { C: 1, B: 1, H: 1, Y: 1, A: 1, F: 1, L: 1, O: 1 };
@@ -37,6 +38,8 @@ function buildLevel(d) {
     if (k === 'u') { f.i = L.boxes.length; L.boxes.push({ x: cx, y: cy, f }); } if (k === 'a') { f.i = L.alarms.length; L.alarms.push({ x: cx, y: cy + 4, r: 124, f }); } if (k === 'M') L.rolls.push({ x: cx, y: cy, f }); if (k === 'Q') { f.i = L.towers.length; L.towers.push({ i: f.i, x: cx, y: cy, f }); } if (k === 'O') L.stones.push({ x: cx, y: cy, r, f });
     if (k === 'R') { const m = (d.mirrors || []).find(m => m.x === b.x && m.y === b.y); if (!m) throw new Error(d.id + ' 鏡子沒有設定 ' + b.x + ',' + b.y); f.i = L.mirrors.length; L.mirrors.push({ i: f.i, x: cx, y: cy, dirs: m.dirs, to: m.to || 0, f }); } if (k === '*') L.tre = { x: cx, y: cy, f, id: d.tre }; if (k === 'D') L.bed = { x: cx, y: cy, f };
   }
+  // 密道的兩個入口也是躲藏的地方（放在衣櫃後面，tun 是哪一端），但是不會變成檢查點
+  L.closets = L.hides.length; if (d.tun) ['a', 'b'].forEach((k, n) => { const [x, y] = d.tun[k], wall = map[y - 1][x] === '#'; L.hides.push({ x: mid(x), y: wall ? y * TS + 26 : mid(y), tun: n, wall, tx: x, ty: y }); });
   L.solid.push(...L.walls); L.opaque.push(...L.walls);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = map[y][x]; if (c === 'f') L.fish.push({ x: mid(x), y: mid(y) }); if (c === '@') L.start = { x: mid(x), y: mid(y) + 6, tx: x, ty: y }; if (c === 'o') L.toys.push({ x: mid(x), y: mid(y), k: L.toys.length % 4 }); }
   // 月光：從窗戶往下照的一塊斜斜的地方。x 是窗戶左邊那一格，len 是照多長，lean 是往左邊斜幾格

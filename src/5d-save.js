@@ -4,17 +4,19 @@
 const VER = 1, SLOT_IDS = [1, 2, 3], KEY = 'starhat_vault_v1', KEY_REST = 'starhat_vault_rest', KEY_SET = 'starhat_vault_set';
 const fin = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d;
 const int = (v, a, b, d) => Math.floor(fin(v, a, b, d));
-// lv：每一關 { c 過關、s 印章（1 寶物、2 小魚乾、4 沒被叼走）、f 找到的小魚乾（三個位元）、t 最快幾秒、o 開過的鎖箱 }
+// lv：每一關 { c 過關、s 印章（1 寶物、2 小魚乾、4 沒被叼走）、f 找到的小魚乾（三個位元）、t 最快幾秒、o 開過的鎖箱、p 找到密道 }
 const newSave = () => ({ v: VER, id: '', at: 0, time: 0, diff: 'easy', w: 0, n: 0, lv: {}, seen: {}, all: false, words: { ok: 0, n: 0, wrong: {} }, cfg: { quiz: true, mode: 'mix' } });
 function cleanSave(raw) {
   raw = obj(raw); if (raw.v !== VER) return null; const S = newSave();
   S.id = typeof raw.id === 'string' ? raw.id.slice(0, 40) : ''; S.at = fin(raw.at, 0, 1e14, 0); S.time = fin(raw.time, 0, 1e8, 0); if (has(DIFFS, raw.diff)) S.diff = raw.diff; S.all = raw.all === true;
-  for (const k of Object.keys(obj(raw.lv)).slice(0, 60)) if (has(LV, k)) { const o = obj(raw.lv[k]); S.lv[k] = { c: o.c ? 1 : 0, s: int(o.s, 0, 7, 0), f: int(o.f, 0, 7, 0), t: int(o.t, 0, 1e5, 0), o: o.o ? 1 : 0 }; }
+  for (const k of Object.keys(obj(raw.lv)).slice(0, 60)) if (has(LV, k)) { const o = obj(raw.lv[k]); S.lv[k] = { c: o.c ? 1 : 0, s: int(o.s, 0, 7, 0), f: int(o.f, 0, 7, 0), t: int(o.t, 0, 1e5, 0), o: o.o ? 1 : 0, p: o.p ? 1 : 0 }; }
   S.w = int(raw.w, 0, 4, 0); S.n = int(raw.n, 0, 3, 0);
   for (const k of Object.keys(obj(raw.seen)).slice(0, 60)) if (raw.seen[k] && /^[a-z0-9-]{1,12}$/.test(k)) S.seen[k] = 1;
   const w = obj(raw.words); S.words.ok = int(w.ok, 0, 1e7, 0); S.words.n = int(w.n, 0, 1e7, 0); for (const k of Object.keys(obj(w.wrong)).slice(0, 400)) if (VOCAB.some(v => v.w === k)) S.words.wrong[k] = int(w.wrong[k], 0, 9, 0);
   const c = obj(raw.cfg); S.cfg.quiz = c.quiz !== false; if (['mix', 'zh', 'en'].includes(c.mode)) S.cfg.mode = c.mode; return S;
 }
+const newRec = () => ({ c: 0, s: 0, f: 0, t: 0, o: 0, p: 0 });
+const tunsOf = S => LEVELS.filter(l => S.lv[l.id] && S.lv[l.id].p).length;
 const bitsOf = s => (s & 1) + (s >> 1 & 1) + (s >> 2 & 1);
 const stampsOf = S => Object.values(S.lv).reduce((a, o) => a + bitsOf(o.s), 0);
 const fishOf = S => LEVELS.filter(l => !l.boss).reduce((a, l) => a + bitsOf((S.lv[l.id] || {}).f || 0), 0);
@@ -28,10 +30,10 @@ function levelOpen(S, id) { const i = idxOf(id); if (i <= 0 || S.all) return i >
 const nextOpen = S => { const l = LEVELS.find(l => !(S.lv[l.id] && S.lv[l.id].c)); return l ? l.id : LEVELS[LEVELS.length - 1].id; };
 // 這一關玩完了，記到存檔。回傳哪些是新的紀錄
 function recordLevel(S, id, G) {
-  const o = S.lv[id] || (S.lv[id] = { c: 0, s: 0, f: 0, t: 0, o: 0 }), was = o.c, t = Math.max(1, Math.floor(G.t)), best = !o.t || t < o.t; o.c = 1; o.f |= G.fish; o.s |= G.stamps | (!LV[id].boss && o.f === 7 ? 2 : 0); if (best) o.t = t; if (G.opened[0]) o.o = 1; return { first: !was, best: best && !!was };
+  const o = S.lv[id] || (S.lv[id] = newRec()), was = o.c, t = Math.max(1, Math.floor(G.t)), best = !o.t || t < o.t; o.c = 1; o.f |= G.fish; o.s |= G.stamps | (!LV[id].boss && o.f === 7 ? 2 : 0); if (best) o.t = t; if (G.opened[0]) o.o = 1; if (G.tun) o.p = 1; return { first: !was, best: best && !!was };
 }
-// 小魚乾和鎖箱一拿到就先記下來，沒走到終點也不會不見
-const keepFinds = (S, id, G) => { if (!G.fish && !G.opened[0]) return; const o = S.lv[id] || (S.lv[id] = { c: 0, s: 0, f: 0, t: 0, o: 0 }); o.f |= G.fish; if (G.opened[0]) o.o = 1; };
+// 小魚乾、鎖箱和密道一拿到就先記下來，沒走到終點也不會不見
+const keepFinds = (S, id, G) => { if (!G.fish && !G.opened[0] && !G.tun) return; const o = S.lv[id] || (S.lv[id] = newRec()); o.f |= G.fish; if (G.opened[0]) o.o = 1; if (G.tun) o.p = 1; };
 
 // 三個存檔格。每一格 { at, save }；刪掉的格子留下 { at, save: null }，雲端才知道是刪掉的
 const cleanSlots = r => { const o = {}; for (const n of SLOT_IDS) { const s = obj(obj(r)[n]); const save = cleanSave(s.save); o[n] = save ? { at: fin(s.at, 0, 1e14, 0), save } : s.at && s.save === null ? { at: fin(s.at, 0, 1e14, 0), save: null } : null; } return o; };

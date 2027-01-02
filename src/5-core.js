@@ -36,10 +36,28 @@ function findPath(L, x0, y0, x1, y1) {
   if (from[E] < 0) return null; const p = []; for (let c = E; c !== S; c = from[c]) p.push({ x: mid(c % w), y: mid(Math.floor(c / w)) }); p.reverse(); const len = p.length;
   const out = []; let cur = { x: x0, y: y0 }, i = 0; while (i < p.length) { let j = i; while (j + 1 < p.length && j - i < 7 && clear(L.fat, cur, p[j + 1])) j++; out.push(p[j]); cur = p[j]; i = j + 1; } out.len = len; return out;
 }
+// ---------- 密道 ----------
+const tunOf = L => L.hides.slice(L.closets);
+// 地底下的路：先離開入口，再橫著走，再到另一個入口（畫面也照這條畫）
+function tunPath(L) {
+  if (L.tunP) return L.tunP; const [a, b] = tunOf(L), up = a.wall || b.wall ? Math.min(a.y, b.y) - (Math.min(a.y, b.y) === a.y ? a.wall : b.wall) * 88 : (a.y + b.y) / 2 + (Math.abs(a.y - b.y) < 20 ? 70 : 0), p = [{ x: a.x, y: a.y }, { x: a.x, y: up }, { x: b.x, y: up }, { x: b.x, y: b.y }]; p.len = 0; for (let i = 0; i < 3; i++) p.len += dist(p[i], p[i + 1]); return L.tunP = p;
+}
+const tunAt = (L, s) => { const p = tunPath(L); for (let i = 0; i < 3; i++) { const d = dist(p[i], p[i + 1]); if (s <= d || i === 2) { const k = d ? Math.min(1, s / d) : 1; return { x: p[i].x + (p[i + 1].x - p[i].x) * k, y: p[i].y + (p[i + 1].y - p[i].y) * k }; } s -= d; } };
+// 在密道裡爬：小貓看不到。爬到另一端先躲著看外面，再按一次才出來
+function stepDig(G, dt) { const P = G.P, q = P.dig, n = tunPath(G.L).len; q.s = Math.min(n, q.s + TUN.v * dt); const at = tunAt(G.L, q.to ? q.s : n - q.s); P.face = Math.abs(at.x - P.x) > Math.abs(at.y - P.y) ? at.x > P.x ? 'right' : 'left' : at.y > P.y ? 'down' : 'up'; P.x = at.x; P.y = at.y; P.step += TUN.v * dt * 0.055; if (q.s >= n) { P.hide = G.L.closets + q.to; P.dig = null; note(G, 'dug', { x: P.x, y: P.y }); } }
+// 還沒找到的時候，現在離密道多近：0 遠、1 有一點風、2 很近、3 就在旁邊（道具欄的羅盤）
+function tunSense(G) { const P = G.P, L = G.L; let k = 0; if (!P.dig) for (const h of tunOf(L)) { const d = Math.hypot(h.x - P.x, h.y - P.y), see = clear(L.walls, P, h); k = Math.max(k, d < PV.reach && see ? 3 : d < TUN.hot && see ? 2 : d < TUN.warm ? 1 : 0); } return k; }
+// 問咕咕密道在哪裡：說最近的入口在哪一邊、長什麼樣子
+const DIRN = ['右邊', '右下方', '下面', '左下方', '左邊', '左上方', '上面', '右上方'];
+const coverOf = (L, h) => h.wall ? COVER[L.d.floor || 'tile'] : 'mat';
+function askTun(G) {
+  const P = G.P; if (G.tun || P.dig) return false; const h = tunOf(G.L).slice().sort((a, b) => dist(a, P) - dist(b, P))[0], d = dist(h, P), n = COVERN[coverOf(G.L, h)], q = DIRN[Math.round(Math.atan2(h.y - P.y, h.x - P.x) / (Math.PI / 4) + 8) % 8];
+  speak(G, d < TUN.hot ? `很近了咕！找找看，旁邊有沒有「${n}」？` : d < TUN.warm ? `有風從${q}吹過來咕。找找看「${n}」！` : `風好像是從${q}吹來的，還有點遠咕。要找的是「${n}」。`, 6); return true;
+}
 // ---------- 開始一關 ----------
 function newGame(L, o = {}) {
-  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0, mist: 0, lull: 0 }, mir: L.mirrors.map(m => m.to), sh: L.rails.map(r => r.s), plate: L.plates.map(() => 0), beams: [], daz: [], twin: null, prints: [], printN: 0, pud: L.puds.map(() => false), slip: L.slips.map(() => false), bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
-    P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [], wet: 0, pd: 0, mist: 0, mats: 0, wipe: null }, guards: [] };
+  const D = DIFFS[o.diff] || DIFFS.easy, G = { L, diff: o.diff || 'easy', D, t: 0, ev: [], over: false, spells: o.spells || { yarn: true }, moon: L.moons.map(m => m.open), fire: L.candles.map(() => true), fish: 0, had: o.fish || 0, tun: !!o.tun, tunHad: !!o.tun, got: false, cp: -1, helps: 0, opened: L.chests.map((_, i) => !!(o.chest && i === 0)), caught: 0, seg: 0, offers: 0, out: null, ball: null, owl: null, wait: { yarn: 0, vase: 0, twin: 0, mist: 0, lull: 0 }, mir: L.mirrors.map(m => m.to), sh: L.rails.map(r => r.s), plate: L.plates.map(() => 0), beams: [], daz: [], twin: null, prints: [], printN: 0, pud: L.puds.map(() => false), slip: L.slips.map(() => false), bellT: 0, doors: L.doors.map(() => false), snooze: L.alarms.map(() => 0), said: {}, say: null, tips: L.tips.map(() => false), noiseT: 0, seen: 0, stamps: 0,
+    P: { x: L.start.x, y: L.start.y, face: 'down', ang: Math.PI / 2, mv: false, run: false, hide: -1, form: '', formT: 0, step: 0, still: 0, bag: [], wet: 0, pd: 0, mist: 0, mats: 0, wipe: null, dig: null }, guards: [] };
   G.L = L = shelfAt(L, G.sh); relight(G); if (L.walk) startWalk(G); else resetGuards(G); return G;
 }
 const note = (G, k, o = {}) => G.ev.push({ k, ...o });
@@ -65,8 +83,8 @@ function moveBody(L, P, dx, dy, G) {
 }
 // ---------- 現在按下去會做什麼 ----------
 function actionOf(G) {
-  const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form || P.wipe) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
-  if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 34); L.hides.forEach((h, i) => add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
+  const P = G.P, L = G.L; if (G.over || G.out) return null; if (P.dig) return null; if (P.hide >= 0) return { k: 'out', n: '出來' }; if (P.form || P.wipe) return null; let b = null, bd = PV.reach; const add = (x, y, o, more = 0) => { const d = Math.hypot(P.x - x, (P.y - y) * 1.1) - more; if (d < bd && clear(L.walls, P, { x, y })) { bd = d; b = { ...o, x, y }; } };
+  if (L.tre && !G.got) add(L.tre.x, L.tre.y, { k: 'take', n: '拿走' }, 34); L.hides.forEach((h, i) => h.tun != null ? add(h.x, h.y, G.tun ? { k: 'dive', i, n: '鑽進去' } : { k: 'find', i, n: h.wall ? '看一看' : '掀開看' }) : add(clamp(P.x, h.x - 40, h.x + 40), h.y, { k: 'hide', i, n: '躲進去' })); L.moons.forEach((m, i) => add(clamp(P.x, m.x - 46, m.x + 46), m.y + 18, { k: 'moon', i, n: G.moon[i] ? '拉窗簾' : '開窗簾' }));
   L.candles.forEach((c, i) => add(c.x, c.y, { k: 'fire', i, n: G.fire[i] ? '吹熄' : '點亮' })); L.chests.forEach((c, i) => { if (!G.opened[i]) add(c.x, c.y, { k: 'chest', i, n: '打開' }); });
   L.doors.forEach((o, i) => { if (!G.doors[i]) for (const y of [o.y - 14, o.y + o.h + 14]) add(clamp(P.x, o.x + 20, o.x + o.w - 20), y, { k: 'door', i, n: '開門' }, 14); }); L.alarms.forEach((o, i) => { if (G.snooze[i] < snoozeOf(G) - 1) add(o.x, o.y, { k: 'alarm', i, n: '按掉' }, 10); });
   L.puds.forEach((o, i) => { if (!G.pud[i] && !G.hit['w' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), { k: 'wipe', i, n: '擦乾' }); }); L.slips.forEach((o, i) => { if (!G.slip[i] && !G.hit['s' + i]) add(clamp(P.x, o.x + 14, o.x + o.w - 14), clamp(P.y, o.y + 14, o.y + o.h - 14), P.mats ? { k: 'mat', i, n: '鋪踏墊' } : { k: 'nomat', i, n: '要踏墊' }); }); L.rolls.forEach((o, i) => { if (P.mats < KING.mats) add(o.x, o.y, { k: 'roll', i, n: '拿踏墊' }, 20); });
@@ -79,6 +97,8 @@ function act(G, a, P) {
   if (a.k === 'mirror') { G.mir[a.i] = (G.mir[a.i] + 1) % G.L.mirrors[a.i].dirs.length; note(G, 'mirror', { i: a.i, x: a.x, y: a.y }); return; } if (a.k === 'shelf') { pushShelf(G, a.i); return; } if (a.k === 'plate') { G.plate[a.i] = G.plate[a.i] ? 0 : 1; reroute(G); note(G, 'plate', { i: a.i, on: !!G.plate[a.i], x: a.x, y: a.y }); return; }
   if (a.k === 'out') { const h = G.L.hides[P.hide]; P.hide = -1; P.x = h.x; P.y = h.y; P.face = 'down'; note(G, 'unhide', { x: P.x, y: P.y }); }
   else if (a.k === 'hide') { const h = G.L.hides[a.i]; P.hide = a.i; P.x = h.x; P.y = h.y; P.mv = false; setCp(G, a.i); note(G, 'hide', { x: P.x, y: P.y }); }
+  else if (a.k === 'find') { G.tun = true; note(G, 'found', { i: a.i, x: a.x, y: a.y }); if (!G.L.walk) speak(G, '找到密道了！鑽進去，小貓就看不到我們咕。', 4); else speak(G, '找到密道了！從這裡可以走到月貓王前面咕。', 4); }
+  else if (a.k === 'dive') { const h = G.L.hides[a.i]; P.hide = a.i; P.x = h.x; P.y = h.y; P.mv = false; P.dig = { to: 1 - h.tun, s: 0 }; if (P.wet > 0) { P.wet = 0; note(G, 'dry', { x: P.x, y: P.y, self: 1 }); } note(G, 'dive', { x: P.x, y: P.y }); }
   else if (a.k === 'take') { G.got = true; note(G, 'take', { x: a.x, y: a.y }); if (G.L.walk) return; swapGuards(G); if (G.L.d.reopen) G.moon = G.moon.map((_, i) => G.L.moons[i].open); }
   else if (a.k === 'moon') { G.moon[a.i] = !G.moon[a.i]; note(G, 'curtain', { i: a.i, on: G.moon[a.i], x: a.x, y: a.y }); } else if (a.k === 'fire') { G.fire[a.i] = !G.fire[a.i]; note(G, 'candle', { i: a.i, on: G.fire[a.i], x: a.x, y: a.y }); }
   else if (a.k === 'chest') note(G, 'ask', { i: a.i });
@@ -117,26 +137,27 @@ function callOwl(G) {
 // ---------- 被抓到 ----------
 function catchUp(G, g) { if (G.out) return; G.caught++; G.seg++; G.out = { t: 0, g: g.i }; G.P.mv = false; G.ball = null; G.owl = null; G.twin = null; note(G, 'catch', { x: G.P.x, y: G.P.y, i: g.i }); }
 function sendBack(G) {
-  const P = G.P, L = G.L, c = G.D.back === 'hide' ? G.cp : -1, at = c >= 0 ? L.hides[c] : L.start; Object.assign(P, { x: at.x, y: at.y, hide: c, form: '', mv: false, run: false, face: 'down', ang: Math.PI / 2, wet: 0, mist: 0 }); G.prints = []; for (const k in G.wait) G.wait[k] = 0; resetGuards(G); note(G, 'back', { x: P.x, y: P.y });
+  const P = G.P, L = G.L, c = G.D.back === 'hide' ? G.cp : -1, at = c >= 0 ? L.hides[c] : L.start; Object.assign(P, { x: at.x, y: at.y, hide: c, dig: null, form: '', mv: false, run: false, face: 'down', ang: Math.PI / 2, wet: 0, mist: 0 }); G.prints = []; for (const k in G.wait) G.wait[k] = 0; resetGuards(G); note(G, 'back', { x: P.x, y: P.y });
   if (G.D.help && G.seg >= 3) { G.seg = 0; note(G, 'offer'); }
 }
 // ---------- 一格 ----------
 function step(G, inp = {}) {
   const dt = STEP, P = G.P; let L = G.L; if (G.over) return; G.t += dt; if (G.say && (G.say.t += dt) > G.say.life) G.say = null; for (const k in G.wait) G.wait[k] = Math.max(0, G.wait[k] - dt);
   if (G.out) { G.out.t += dt; if (G.out.t > 1.8) { G.out = null; sendBack(G); } return; }
-  if (inp.act) { doAction(G); L = G.L; } if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.mist) callMist(G); if (inp.lull) callLull(G); if (inp.owl) callOwl(G);
+  if (inp.act) { doAction(G); L = G.L; } if (inp.vase) turnVase(G); if (inp.yarn) throwYarn(G, inp.yarn); if (inp.twin) callTwin(G); if (inp.mist) callMist(G); if (inp.lull) callLull(G); if (inp.owl) callOwl(G); if (inp.hint) askTun(G);
   let dx = inp.dx || 0, dy = inp.dy || 0; if (P.wipe) { dx = dy = 0; if ((P.wipe.t += dt) >= KING.wipe) { const o = L.puds[P.wipe.i]; G.pud[P.wipe.i] = true; P.wipe = null; note(G, 'wiped', { x: o.cx, y: o.cy }); } } const m = Math.hypot(dx, dy); P.mv = false; P.run = false; P.push = m > 0.2 && P.hide < 0;
   if (m > 0.2 && P.hide < 0) { dx /= m; dy /= m; const run = !!inp.run && !P.form, v = (P.form ? PV.vase : run ? PV.run : PV.walk) * dt; P.ang = Math.atan2(dy, dx); P.face = faceOf(P.ang); P.mv = moveBody(L, P, dx * v, dy * v, G); P.run = run && P.mv; if (P.mv) { P.step += v * 0.055; footWet(G, v); } }
+  if (P.dig) stepDig(G, dt);
   P.still = P.mv ? 0 : P.still + dt; if (P.form) { P.formT -= dt; if (P.formT <= 0) turnVase(G); }
   if (P.run) { G.noiseT -= dt; if (G.noiseT <= 0) { G.noiseT = 0.34; const r = L.bell && G.got ? PV.bell : PV.noise; note(G, 'noise', { x: P.x, y: P.y, r }); makeNoise(G, P.x, P.y, r); } } else G.noiseT = Math.min(G.noiseT, 0.1);
   if (P.mv && L.bells.length && bellAt(L, P.x, P.y)) { G.bellT -= dt; if (G.bellT <= 0) { G.bellT = 0.36; jingle(G, P.x, P.y); } } else G.bellT = Math.min(G.bellT, 0.05);
   if (G.prints.length) { for (const p of G.prints) p.t += dt; if (G.prints[0].t > WET.life) G.prints.shift(); } if (P.mist > 0 && (P.mist -= dt) <= 0) { P.mist = 0; note(G, 'unmist', { x: P.x, y: P.y }); }
   if (P.hide < 0) pickUp(G); if (G.twin && (G.twin.left -= dt) <= 0) endTwin(G); stepBall(G, dt); if (G.owl && (G.owl.left -= dt) <= 0) G.owl = null; if (L.walk) stepWalk(G, dt); else for (const g of G.guards) stepGuard(G, g, dt);
-  L.tips.forEach((q, i) => { if (!G.tips[i] && !(q.got && !G.got) && !(q.before && G.got) && Math.hypot(P.x - q.x, P.y - q.y) < q.r) { G.tips[i] = true; speak(G, q.t, q.life || 5); } });
+  if (!P.dig) L.tips.forEach((q, i) => { if (!G.tips[i] && !(q.tun && G.tun) && !(q.got && !G.got) && !(q.before && G.got) && Math.hypot(P.x - q.x, P.y - q.y) < q.r) { G.tips[i] = true; speak(G, q.t, q.life || 5); } });
 }
 function pickUp(G) {
   const P = G.P, L = G.L; L.fish.forEach((f, i) => { if (!(G.fish >> i & 1) && Math.hypot(P.x - f.x, P.y - f.y) < 40) { G.fish |= 1 << i; note(G, 'fish', { x: f.x, y: f.y, old: G.had >> i & 1 }); } });
-  L.hides.forEach((h, i) => { if (G.cp !== i && Math.hypot(P.x - h.x, P.y - h.y) < 96 && clear(L.walls, P, h)) setCp(G, i); });
+  L.hides.forEach((h, i) => { if (h.tun == null && G.cp !== i && Math.hypot(P.x - h.x, P.y - h.y) < 96 && clear(L.walls, P, h)) setCp(G, i); });
   if (!L.walk && Math.hypot(P.x - L.exit.x, P.y - L.exit.y) < 46) { if (G.got) finish(G, (((G.fish | G.had) === 7) ? 2 : 0) | (G.caught ? 0 : 4)); }
 }
 const finish = (G, more) => { G.over = true; G.stamps = 1 | more; note(G, 'clear'); };
