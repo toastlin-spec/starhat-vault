@@ -14,11 +14,13 @@ const G7 = { S: null, slot: 1, slots: cleanSlots(readJson(KEY)), rest: cleanRest
   tell(k, then) { const S = this.S; if (!STORY[k] || S.seen[k]) { then(); return; } UI.tale = { k, i: 0, t: 0, then }; UI.screen = 'story'; UI.focus = ''; },
   taleDone() { const Z = UI.tale; if (!Z) return; this.S.seen[Z.k] = 1; UI.tale = null; this.store(); Z.then(); },
   play(id) { const S = this.S; S.w = LV[id].f; S.n = LV[id].n; SFX.star(); openLevel(id, S); UI.screen = 'play'; UI.over = ''; letGo(); snapCam(); this.store(); },
+  // 結局：說完故事，就是大家晚安的畫面。看過還可以再看
+  ending() { this.S.seen.end = 0; SFX.star(); UI.endT = 0; this.tell('end', () => { UI.screen = 'ending'; UI.focus = ''; UI.endT = 0; }); },
   keep() { if (X) { keepFinds(this.S, X.id, X.G); this.store(); } },
   finish() { const S = this.S, id = X.id, G = X.G, boss = LV[id].boss, had = beatOf(S), r = recordLevel(S, id, G), gain = beatOf(S) > had ? FLOORS[LV[id].f].gain : ''; UI.res = { t: 0, id, stamps: S.lv[id].s, time: G.t, best: r.best, caught: G.caught, bumps: G.king ? G.king.bumps : 0, fishN: bitsOf(S.lv[id].f), tun: G.tun, tunNew: G.tun && !G.tunHad, gain, snd: 0, cheer: CHEERS[Math.floor(Math.random() * CHEERS.length)] }; X = null; if (gain && FLOORS[S.w + 1] && FLOORS[S.w + 1].open) S.w++; this.store(true); this.tell('e' + id, () => { UI.screen = 'result'; UI.focus = ''; }); } };
 Object.assign(save, (s => ({ muted: s.muted === true, musicOff: s.musicOff === true }))(obj(readJson(KEY_SET))));
 const frozen = () => UI.over || UI.quiz || UI.ask || UI.pinFor || G7.stopWhy, playing = () => UI.screen === 'play' && X && !frozen();
-function pickSong() { const s = UI.screen; if (s === 'play' && X) { const G = X.G; if (G.king) return 'walk'; if (G.guards.some(g => g.st === 'chase')) return 'chase'; return G.got ? 'home' : FLOORS[LV[X.id].f].song; } return s === 'story' ? 'dream' : 'vault'; }
+function pickSong() { const s = UI.screen; if (s === 'play' && X) { const G = X.G; if (G.king) return 'walk'; if (G.guards.some(g => g.st === 'chase')) return 'chase'; return G.got ? 'home' : FLOORS[LV[X.id].f].song; } if (s === 'ending' || s === 'story' && UI.tale && ((STORY[UI.tale.k][UI.tale.i] || [])[2] || {}).at) return 'party'; return s === 'story' ? 'dream' : 'vault'; }
 
 // ---------- 按鍵、手指、滑鼠的狀態 ----------
 // stick 左手的搖桿、aim 正在瞄準毛線球、goal 滑鼠點的地方
@@ -48,7 +50,7 @@ function update(dt) {
   if (UI.screen !== 'title' && S) { G7.restT += dt; if (G7.restT >= 1) { const w = tickRest(G7.rest, G7.restT, Date.now()); G7.restT = 0; if ((G7.saveT = (G7.saveT || 0) + 1) % 10 === 0) { G7.storeRest(); if (G7.saveT % 30 === 0) G7.store(); } if (w && !G7.stopWhy) { G7.store(true); G7.storeRest(); G7.stopWhy = w; letGo(); } } }
   if (G7.stopWhy) { const c = G7.rest.cfg; if (!c.on || (G7.stopWhy === 'rest' ? G7.rest.until <= Date.now() : G7.rest.key !== dayKey(new Date()) || !c.day || G7.rest.today < c.day * 60)) { G7.stopWhy = ''; SFX.star(); } } pushCloud(G7); setMusic(pickSong()); Music.duck = !!UI.over || !!G7.stopWhy || !!UI.quiz;
 }
-const SCREENS = { title: drawTitle, diff: drawDiff, house: drawHouse, help: drawHelp, result: drawResult, story: drawStory };
+const SCREENS = { title: drawTitle, diff: drawDiff, house: drawHouse, help: drawHelp, result: drawResult, story: drawStory, ending: drawEnding };
 function render(dt) {
   ctx.setTransform(K, 0, 0, K, 0, 0); ctx.globalAlpha = 1; ctx.lineJoin = ctx.lineCap = 'round'; layer();
   if (UI.screen === 'play' && X) { drawStage(); drawHud(); if (!frozen()) { if (!X.G.over && !X.G.out) drawPad(); if (!X.G.over) button('pause', W - 86, 14, 70, 60, '', () => { UI.over = 'menu'; letGo(); SFX.click(); }, { nokey: true, color: '#8f7ae0', draw: (x, y, w, h) => { ctx.fillStyle = '#fff'; for (const m of [-1, 1]) { rrect(x + w / 2 + m * 9 - 5, y + 16, 10, h - 32, 4); ctx.fillStyle = '#fff'; ctx.fill(); } } }); } if (UI.quiz) drawQuiz(dt); if (UI.over === 'menu') drawPause(); }
@@ -62,7 +64,7 @@ const ptAt = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX
 const btnAt = p => { for (let i = UI.btns.length - 1, low = null; i >= -1; i--) { if (i < 0) return low; const b = UI.btns[i]; if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) { if (!b.under) return b; low = low || b; } } return null; };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio(); cv.focus({ preventScroll: true }); G7.touch = e.pointerType !== 'mouse'; UI.keys = false; const p = ptAt(e), b = btnAt(p); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
-  if (b && !UI.press) { UI.press = { id: b.id, pid: e.pointerId }; return; } if (!playing() || X.G.over) return; const k = padAt(p);
+  if (b && !UI.press) { UI.press = { id: b.id, pid: e.pointerId }; return; } if (!playing() || X.G.over) return; if (X.G.P.sing) { In.press.act = 1; return; } const k = padAt(p);
   if (k) { if (k === 'yarn') { if (canYarn()) { X.aim = {}; In.ptr.set(e.pointerId, { k, x: p.x, y: p.y, far: 0 }); } } else { In.ptr.set(e.pointerId, { k }); if (k !== 'run') In.press[k] = 1; } readIn(); return; }
   const B = barOf(); if (!G7.touch && p.x > B.x && p.x < B.x + B.w && p.y > B.y) return;
   // 直接點可以做事的東西
@@ -88,7 +90,7 @@ function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1
 resize(); openCloud(G7);
 // 作品頁更新版本時會重新載入：回到剛剛玩的那一格
 try { const hot_ = window.claude && window.claude.hot; if (hot_) { hot_.snapshot(() => { G7.store(true); return { slot: G7.S ? G7.slot : 0 }; }); hot_.ready(d => { if (d && d.slot && G7.slots[d.slot] && G7.slots[d.slot].save && !G7.S) G7.load(d.slot); }); } } catch (_) {}
-if (/[?&#]test/.test(location.search + location.hash)) window.GAME = { G: G7, UI, V, In, Cloud, X: () => X, update, render, step: stepView, W: () => W, PAD, R: { LEVELS, LV, STORY, DIFFS, TS, newSave, cleanSave, openLevel, askWord, snapCam, chestDone, step, KEY, getLevel, SFX, catchUp, actionOf, findPath, newGame, tunOf, tunSense, tunPath, askTun, barOf, sayText: (t, k) => { const b = sayBox(fillTip(t), k); return { ...b, all: lines(fillTip(t), b.w - 156, 25).length }; }, litAt, canSee, makeNoise, setLow: () => { lowFx = true; resize(); } } };
+if (/[?&#]test/.test(location.search + location.hash)) window.GAME = { G: G7, UI, V, In, Cloud, X: () => X, update, render, step: stepView, W: () => W, PAD, R: { LEVELS, LV, STORY, DIFFS, TS, newSave, cleanSave, openLevel, askWord, snapCam, chestDone, step, KEY, getLevel, SFX, catchUp, actionOf, findPath, newGame, tunOf, tunSense, tunPath, askTun, barOf, sayText: (t, k) => { const b = sayBox(fillTip(t), k); return { ...b, all: lines(fillTip(t), b.w - 156, 25).length }; }, litAt, canSee, makeNoise, SONG, setLow: () => { lowFx = true; resize(); } } };
 requestAnimationFrame(frame);
 })();
 </script>

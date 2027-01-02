@@ -43,6 +43,39 @@ const SC = {
   v4: () => TALE('e4-4', 1),
   v5: () => TALE('e4-4', 0),
   res8: () => { ALL(); PLAY('2-4'); const G = GAME.X().G; G.over = true; G.stamps = 7; G.t = 96; GAME.G.S.seen['e2-4'] = 1; GAME.G.finish(); },
+  house7: () => { GOT4(); GAME.G.S.w = 4; GAME.UI.screen = 'house'; },
+  house8: () => { GOT5(); GAME.G.S.w = 4; GAME.UI.screen = 'house'; },
+  help8: () => { GOT5(); GAME.UI.helpP = 4; GAME.UI.screen = 'help'; },
+  help9: () => { GOT5(); GAME.UI.helpP = 5; GAME.UI.screen = 'help'; },
+  res20: () => { GOT5(); delete GAME.G.S.lv['5-4']; PLAY('5-4'); const G = GAME.X().G; G.over = true; G.stamps = 7; G.t = 128; GAME.G.S.seen['e5-4'] = 1; GAME.G.finish(); },
+  ending: () => { GOT5(); GAME.UI.screen = 'ending'; GAME.UI.endT = 3; },
+  title5: () => { GOT5(); GAME.G.toTitle(); GAME.UI.slotMode = 'pick'; },
+  x1: () => TALE('e5-1', 0),
+  x2: () => TALE('e5-2', 2),
+  x3: () => TALE('e5-3', 3),
+  x4: () => TALE('e5-4', 0),
+  x5: () => TALE('e5-4', 3),
+  x6: () => TALE('e5-4', 5),
+  y0: () => TALE('end', 0),
+  y1: () => TALE('end', 2),
+  y2: () => TALE('end', 5),
+  y3: () => TALE('end', 7),
+  y4: () => TALE('end', 8),
+  y5: () => TALE('end', 9),
+  y6: () => TALE('end', 11),
+  y7: () => TALE('end', 14),
+  // 最後一關：月貓王躺在床上睡不著、唱歌
+  bed0: () => { BED(); },
+  bed1: () => { BED(); GAME.In.press.act = 1; RUN(1.1); },
+  bed2: () => { BED(); GAME.In.press.act = 1; RUN(1.7); },
+  bed3: () => { BED(); GAME.In.press.act = 1; RUN(0.1); GAME.X().G.P.sing.k = 3.5; GAME.X().G.P.sing.n = 4; GAME.X().G.P.sing.last = 1; RUN(0.7); },
+  bed4: () => { BED(); GAME.In.press.act = 1; RUN(0.1); GAME.X().G.P.sing.k = 4.9; RUN(4.6); },
+  // 雲：影子飄過來、暗暗的、快要亮了；大王吹哨子、叼走維維
+  sky1: () => { PRE(); PLAY('5-1'); PUT(8, 4); RUN(2.3); PUT(12, 3.6); RUN(0.02); },
+  sky2: () => { PRE(); PLAY('5-1'); PUT(8, 7); RUN(5); PUT(14, 5); RUN(0.02); },
+  sky3: () => { PRE(); PLAY('5-1'); PUT(8, 7); RUN(7.1); PUT(14, 5); RUN(0.02); },
+  boss1: () => { PRE(); PLAY('5-2'); const g = GAME.X().G.guards.find(g => g.k === 'chief'); g.a = Math.PI; g.x = 22.5 * 64; g.y = 12.5 * 64; PUT(18, 12); for (let i = 0; i < 200 && g.st !== 'chase'; i++) GAME.update(1 / 60); RUN(0.25); },
+  boss2: () => { PRE(); PLAY('5-2'); const g = GAME.X().G.guards.find(g => g.k === 'chief'); g.a = Math.PI; g.x = 20.5 * 64; g.y = 12.5 * 64; PUT(18, 12); for (let i = 0; i < 500 && !GAME.X().G.out; i++) GAME.update(1 / 60); RUN(0.8); },
   t1: () => TALE('e2-1', 1),
   t2: () => TALE('e2-2', 1),
   t3: () => TALE('e2-3', 0),
@@ -52,7 +85,7 @@ const SC = {
 //  1-1@start、1-1@tre（寶物）、1-1@tun0（密道）、1-1@hide0、1-1@tip2、1-1@fish1、1-1@12_9（格子）
 //  後面可以加 :act（按空白鍵）:act2（按兩次）:hint（問咕咕）:vase :twin :mist :lull :run秒數 :all（全部的魔法）
 const AT = (id, at, opts) => { const o = new Set(opts); PRE(); for (const l of GAME.R.LEVELS) GAME.G.S.lv[l.id] = { c: 1, s: 7, f: 0, t: 72, o: 1, p: 0 }; if (!o.has('all')) for (const l of GAME.R.LEVELS) if (l.f >= +id[0] - 1) delete GAME.G.S.lv[l.id]; PLAY(id); const L = GAME.X().L, m = /^([a-z]+)(\d*)$/.exec(at), k = m && m[1], i = m ? +m[2] || 0 : 0, q = k === 'start' ? L.start : k === 'tre' ? { x: L.tre.x, y: L.tre.y + 70 } : k === 'tun' ? GAME.R.tunOf(L)[i] : k === 'hide' ? L.hides[i] : k === 'tip' ? L.tips[i] : k === 'fish' ? L.fish[i] : null, [a, b] = q ? [q.x / 64 - 0.5, q.y / 64 - 0.5] : at.split('_').map(Number); PUT(a, b + (q && k !== 'start' ? 0.1 : 0)); RUN(0.2); if (o.has('act') || o.has('act2')) { GAME.In.press.act = 1; RUN(0.5); } if (o.has('act2')) { GAME.In.press.act = 1; RUN(0.9); } for (const k of ['hint', 'vase', 'twin', 'mist', 'lull']) if (o.has(k)) GAME.In.press[k] = 1; const r = opts.find(x => x.startsWith('run')); RUN(r ? +r.slice(3) : 0.4); };
-const LIB = () => { window.ALL4 = () => { ALL3(); for (const i of ['3-1', '3-2', '3-3', '3-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '3-4' ? 0 : 7, t: 91, o: 1 }; }; window.GOT4 = () => { ALL4(); for (const i of ['4-1', '4-2', '4-3', '4-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '4-4' ? 0 : 7, t: 95, o: 1 }; }; window.PRE = () => { GAME.G.start(1); GAME.G.S.seen.intro = 1; GAME.G.S.diff = 'normal'; }; window.ALL = () => { PRE(); for (const i of ['1-1', '1-2', '1-3', '1-4', '2-1']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '1-4' ? 0 : 7, t: 72, o: 1 }; }; window.ALL3 = () => { ALL(); for (const i of ['2-2', '2-3', '2-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '2-4' ? 0 : 7, t: 88, o: 1 }; }; window.GOT3 = () => { for (const i of ['3-1', '3-2', '3-3', '3-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: 7, t: 88, o: 1 }; }; window.PLAY = id => GAME.G.play(id); window.PUT = (x, y) => { const P = GAME.X().G.P; P.x = (x + 0.5) * 64; P.y = (y + 0.5) * 64; GAME.R.snapCam(); }; window.RUN = s => { for (let i = 0; i < s * 60; i++) GAME.update(1 / 60); }; window.TALE = (k, i) => { PRE(); GAME.G.S.seen = {}; GAME.G.tell(k, () => {}); GAME.UI.tale.i = i; GAME.UI.tale.t = 9; }; };
+const LIB = () => { window.ALL4 = () => { ALL3(); for (const i of ['3-1', '3-2', '3-3', '3-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '3-4' ? 0 : 7, t: 91, o: 1 }; }; window.GOT4 = () => { ALL4(); for (const i of ['4-1', '4-2', '4-3', '4-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '4-4' ? 0 : 7, t: 95, o: 1 }; }; window.GOT5 = () => { GOT4(); for (const i of ['5-1', '5-2', '5-3', '5-4']) GAME.G.S.lv[i] = { c: 1, s: i === '5-2' ? 5 : 7, f: i === '5-4' ? 0 : i === '5-2' ? 3 : 7, t: 95, o: 1, p: i < '5-3' ? 1 : 0 }; }; window.BED = () => { GOT4(); PLAY('5-4'); const G = GAME.X().G, K = G.king; G.toys.forEach(t => { t.st = 'in'; }); K.n = K.path.length - 1; K.x = K.path[K.n].x; K.y = K.path[K.n].y - 4; K.st = 'walk'; K.sec = 2; PUT(45.4, 18); RUN(1.4); }; window.PRE = () => { GAME.G.start(1); GAME.G.S.seen.intro = 1; GAME.G.S.diff = 'normal'; }; window.ALL = () => { PRE(); for (const i of ['1-1', '1-2', '1-3', '1-4', '2-1']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '1-4' ? 0 : 7, t: 72, o: 1 }; }; window.ALL3 = () => { ALL(); for (const i of ['2-2', '2-3', '2-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: i === '2-4' ? 0 : 7, t: 88, o: 1 }; }; window.GOT3 = () => { for (const i of ['3-1', '3-2', '3-3', '3-4']) GAME.G.S.lv[i] = { c: 1, s: 7, f: 7, t: 88, o: 1 }; }; window.PLAY = id => GAME.G.play(id); window.PUT = (x, y) => { const P = GAME.X().G.P; P.x = (x + 0.5) * 64; P.y = (y + 0.5) * 64; GAME.R.snapCam(); }; window.RUN = s => { for (let i = 0; i < s * 60; i++) GAME.update(1 / 60); }; window.TALE = (k, i) => { PRE(); GAME.G.S.seen = {}; GAME.G.tell(k, () => {}); GAME.UI.tale.i = i; GAME.UI.tale.t = 9; }; };
 (async () => {
   const b = await chromium.launch(), list = (process.argv[2] || 'title').split(','), pages = 3; let i = 0, errs = []; const work = async () => { while (i < list.length) { const s = list[i++], c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: touch }), p = await c.newPage(); p.on('pageerror', e => errs.push(s + '：' + e.stack.split('\n').slice(0, 3).join(' | '))); await p.goto('file://' + path.join(__dirname, '..', 'index.html') + '?test'); await p.evaluate(LIB); await p.evaluate(t => { GAME.G.touch = t; }, touch); try { if (s.includes('@')) { const [id, r] = s.split('@'), [at, ...opts] = r.split(':'); await p.evaluate(`(${AT})(${JSON.stringify(id)}, ${JSON.stringify(at)}, ${JSON.stringify(opts)})`); } else await p.evaluate(`(${SC[s].toString()})()`); } catch (e) { errs.push(s + '：' + e.message.split('\n')[0]); } await p.waitForTimeout(s.startsWith('res') ? 1700 : 260); await p.screenshot({ path: path.join(OUT, `${s.replace(/[@:,]/g, '_')}${touch ? '-t' : ''}${w === 1280 ? '' : '-' + w}.png`) }); await c.close(); } };
   await Promise.all(Array.from({ length: pages }, work)); await b.close(); console.log(errs.length ? errs.join('\n') : '沒有錯誤', list.length + ' 張');

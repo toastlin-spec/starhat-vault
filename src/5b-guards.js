@@ -1,6 +1,7 @@
 // ============================================================
 //  守衛小貓：巡邏 → 看到了（？慢慢滿）→ 追（！）→ 找不到就放棄 → 回去巡邏
 //  胖胖貓：nap 睡覺 → 聽到聲音 yawn 打哈欠 → look 走去看一看 → back → nap
+//  毛線貓大王（chief）：和毛線貓一樣，可是看得遠、走得慢。追人以前先吹哨子。玩毛線球只玩一下下
 //  雙胞胎貓（pair）：兩隻背對背，phi 是現在該看的方向，一起慢慢轉。被引開的那一隻回來以後，還是跟另一隻背對背
 //  st：patrol 巡邏、track 跟著濕腳印走、hear 聽到聲音、goto 去找毛線球或咕咕、play 在玩、chase 追、lost 找不到、sniff 在衣櫃前聞聞、back 走回去
 // ============================================================
@@ -11,6 +12,8 @@ const pairAt = (c, phi, spin) => ({ phi, spin, a: phi, x: c.x + Math.cos(phi) * 
 const resetGuards = G => { G.guards = G.L.guards.map(r => newGuard(r, G.got ? r.path2 : r.path)); };
 // 拿到寶物：小貓換路線，自己走過去
 function swapGuards(G) { G.guards.forEach((g, i) => { g.path = G.L.guards[i].path2; g.n = 0; if (['patrol', 'hear', 'nap', 'yawn', 'look', 'track'].includes(g.st)) { g.st = 'back'; g.go = null; } }); note(G, 'swap'); }
+// 大叫一聲（石像）、吹哨子（毛線貓大王）：附近的小貓都跑到維維現在的地方看一看
+function rally(G, g, r) { const P = G.P; for (const c of G.guards) { if (c === g || c.k === 'stone' || dist(c, g) > r) continue; if (c.k === 'fat') wakeFat(G, c, P.x, P.y); else if (['patrol', 'back', 'hear', 'lost', 'track'].includes(c.st)) { c.st = 'hear'; c.hearN = 4; c.hx = P.x; c.hy = P.y; c.aim = Math.atan2(P.y - c.y, P.x - c.x); c.t = 1.5; c.go = null; c.goT = 0; } } }
 const turnTo = (g, a, v) => { const d = angTo(g.a, a); g.a += clamp(d, -v, v); return Math.abs(d) <= v + 0.02; };
 // 往一個點走。轉頭轉到差不多才開始走。到了回傳 true
 function walkTo(g, x, y, v, dt, turn = CAT.turn) {
@@ -33,22 +36,22 @@ function stepStone(G, g, dt) {
   const P = G.P, D = G.D; g.mv = false; g.see = false; if (G.daz[g.i]) { if (g.st !== 'squint') { g.st = 'squint'; note(G, 'squint', { i: g.i, x: g.x, y: g.y }); } g.t = STONE.wake; g.m = g.peek = 0; g.sw += dt * D.walk; g.a = sweepAt(g); return; }
   if (g.st === 'squint') { g.sw += dt * D.walk; g.a = sweepAt(g); if ((g.t -= dt) <= 0) { g.st = 'scan'; note(G, 'stare', { i: g.i, x: g.x, y: g.y }); } return; } if (g.st === 'call') { if ((g.t -= dt) <= 0) g.st = 'scan'; return; }
   g.see = !hidden(P) && canSee(G, g, P.x, P.y); if (g.see) { if (g.m <= 0) { note(G, 'see', { i: g.i, x: g.x, y: g.y }); G.seen++; } g.m += dt / D.see; g.aim = Math.atan2(P.y - g.y, P.x - g.x); g.peek = 0.5; } else { g.m = Math.max(0, g.m - dt * 0.5); g.peek = Math.max(0, g.peek - dt); }
-  if (g.m >= 1) { g.st = 'call'; g.t = STONE.call; g.m = g.peek = 0; note(G, 'call', { i: g.i, x: g.x, y: g.y }); for (const c of G.guards) { if (c.k === 'stone' || dist(c, g) > STONE.hear) continue; if (c.k === 'fat') wakeFat(G, c, P.x, P.y); else if (['patrol', 'back', 'hear', 'lost', 'track'].includes(c.st)) { c.st = 'hear'; c.hearN = 4; c.hx = P.x; c.hy = P.y; c.aim = Math.atan2(P.y - c.y, P.x - c.x); c.t = 1.5; c.go = null; c.goT = 0; } } return; }
+  if (g.m >= 1) { g.st = 'call'; g.t = STONE.call; g.m = g.peek = 0; note(G, 'call', { i: g.i, x: g.x, y: g.y }); rally(G, g, STONE.hear); return; }
   if (g.peek > 0) { turnTo(g, g.aim, 1.6 * dt); return; } g.sw += dt * D.walk; turnTo(g, sweepAt(g), 3 * dt);
 }
 function stepGuard(G, g, dt) {
   if (g.k === 'stone') { stepStone(G, g, dt); return; }
-  const P = G.P, D = G.D, fat = g.k === 'fat', v = CAT.walk * D.walk * (fat ? FAT.walk : 1), run = CAT.chase * D.chase * (fat ? FAT.chase : 1), d = Math.hypot(P.x - g.x, P.y - g.y); g.mv = false; if (g.k === 'pair') g.phi += g.spin * PAIR.spin * D.walk * dt; const free = !hidden(P); g.see = free && canSee(G, g, P.x, P.y);
+  const P = G.P, D = G.D, fat = g.k === 'fat', big = g.k === 'chief', v = CAT.walk * D.walk * (fat ? FAT.walk : big ? CHIEF.walk : 1), run = CAT.chase * D.chase * (fat ? FAT.chase : big ? CHIEF.chase : 1), d = Math.hypot(P.x - g.x, P.y - g.y); g.mv = false; if (g.k === 'pair') g.phi += g.spin * PAIR.spin * D.walk * dt; const free = !hidden(P); g.see = free && canSee(G, g, P.x, P.y);
   if (g.st === 'nap') { const p = g.path[0]; g.m = 0; g.peek = 0; if (p.look != null) turnTo(g, p.look, 3 * dt); if (free && P.push && Math.abs(P.x - g.x) < FAT.w + 8 && Math.abs(P.y - g.y) < FAT.h + 8) { g.poke += dt; if (g.poke > 0.5) wakeFat(G, g, P.x, P.y); } else g.poke = Math.max(0, g.poke - dt); return; }
   if (g.st === 'yawn') { turnTo(g, Math.atan2(g.hy - g.y, g.hx - g.x), 2.5 * dt); g.t -= dt; if (g.t <= 0) { g.st = 'look'; g.t = 0; g.go = null; } return; }
   if (g.st === 'doze') { g.m = g.peek = 0; g.see = false; if ((g.t -= dt) <= 0) { note(G, 'wake', { i: g.i, x: g.x, y: g.y }); goBack(g); } return; }
   // 追分身：眼睛只看著它，除非維維就在旁邊
   if (G.twin && !g.bait && ['patrol', 'back', 'hear', 'look', 'lost'].includes(g.st) && canSee(G, g, G.twin.x, G.twin.y)) toTwin(G, g); if (g.bait === 'twin' && d > 90) g.see = false;
   // 撞到小貓，牠當然會發現
-  if (free && d < CAT.bump + (fat ? 10 : 0) && g.st !== 'chase') { g.m += dt * 3; g.aim = Math.atan2(P.y - g.y, P.x - g.x); g.peek = 0.6; }
+  if (free && d < CAT.bump + (fat || big ? 10 : 0) && g.st !== 'chase') { g.m += dt * 3; g.aim = Math.atan2(P.y - g.y, P.x - g.x); g.peek = 0.6; }
   if (g.st !== 'chase') {
     if (g.see) { if (g.m <= 0) { note(G, 'see', { i: g.i, x: g.x, y: g.y }); G.seen++; } g.m += dt / D.see * (d < 90 ? 2 : 1); g.aim = Math.atan2(P.y - g.y, P.x - g.x); g.peek = 0.7; } else { g.m = Math.max(0, g.m - dt * 0.5); g.peek = Math.max(0, g.peek - dt); }
-    if (g.m >= 1) { g.st = 'chase'; g.m = 1; g.lost = 0; g.last = { x: P.x, y: P.y }; g.go = null; g.bait = ''; g.t = 0.35; note(G, 'alert', { i: g.i, x: g.x, y: g.y }); return; }
+    if (g.m >= 1) { g.st = 'chase'; g.m = 1; g.lost = 0; g.last = { x: P.x, y: P.y }; g.go = null; g.bait = ''; g.t = 0.35; note(G, 'alert', { i: g.i, x: g.x, y: g.y }); if (big) { note(G, 'whistle', { i: g.i, x: g.x, y: g.y }); rally(G, g, CHIEF.call); } return; }
     if (g.peek > 0) { turnTo(g, g.aim, 2.4 * dt); return; }                         // 停下來，歪著頭看
   }
   if (G.prints.length && !fat && !g.bait && ['patrol', 'back', 'hear', 'lost'].includes(g.st) && spotPrint(G, g)) return;
@@ -67,14 +70,14 @@ function stepGuard(G, g, dt) {
   } else if (g.st === 'goto' && g.bait === 'twin') {
     const b = G.twin; if (b && !(dist(g, b) < 50 && clear(G.L.walls, g, b)) && !goTo(G, g, b.x, b.y, run, dt, 0.5)) return; if (b) endTwin(G); g.bait = ''; g.st = 'lost'; g.t = 1.3; g.m = 0; g.go = null; note(G, 'lost', { i: g.i, x: g.x, y: g.y });
   } else if (g.st === 'goto') {
-    const b = g.bait === 'owl' ? G.owl : G.ball; if (!b) { goBack(g); return; } const near = g.bait === 'owl' ? 52 : 42; if (Math.hypot(b.x - g.x, b.y - g.y) < near && clear(G.L.walls, g, b) || goTo(G, g, b.x, b.y, CAT.hurry * D.walk, dt, 0.5)) { g.st = 'play'; if (!b.on) { b.on = true; b.left = g.bait === 'owl' ? 7 : SPELLS.yarn.play; } note(G, 'play', { i: g.i, x: g.x, y: g.y }); }
+    const b = g.bait === 'owl' ? G.owl : G.ball; if (!b) { goBack(g); return; } const near = g.bait === 'owl' ? 52 : 42; if (Math.hypot(b.x - g.x, b.y - g.y) < near && clear(G.L.walls, g, b) || goTo(G, g, b.x, b.y, CAT.hurry * D.walk, dt, 0.5)) { g.st = 'play'; g.t = big ? CHIEF.play : 99; if (!b.on) { b.on = true; b.left = g.bait === 'owl' ? 7 : SPELLS.yarn.play; } note(G, 'play', { i: g.i, x: g.x, y: g.y }); }
   } else if (g.st === 'play') {
-    const b = g.bait === 'owl' ? G.owl : G.ball; if (!b) { note(G, 'bored', { i: g.i, x: g.x, y: g.y }); goBack(g); return; } turnTo(g, Math.atan2(b.y - g.y, b.x - g.x), 5 * dt);
+    const b = g.bait === 'owl' ? G.owl : G.ball; if (!b || g.bait === 'yarn' && (g.t -= dt) <= 0) { note(G, 'bored', { i: g.i, x: g.x, y: g.y }); goBack(g); return; } turnTo(g, Math.atan2(b.y - g.y, b.x - g.x), 5 * dt);
   } else if (g.st === 'chase') {
     if (g.t > 0) { g.t -= dt; turnTo(g, Math.atan2(P.y - g.y, P.x - g.x), 9 * dt); if (g.see) g.last = { x: P.x, y: P.y }; return; }                // 先「！」一下再追
     if (P.hide >= 0) { const h = G.L.hides[P.hide]; g.st = 'sniff'; g.go = null; g.t = 2; g.sx = clamp(g.x, h.x - 40, h.x + 40); g.sy = h.y + 26; g.sy = freeAt(G.L, g.sx, g.sy) ? g.sy : h.y + 10; return; }
     if (g.see || free && d < 70 && clear(G.L.opaque, g, P)) { g.last = { x: P.x, y: P.y }; g.lost = 0; } else g.lost += dt;
-    if (free && d < CAT.grab + (fat ? 8 : 0) && clear(G.L.walls, g, P)) { catchUp(G, g); return; } if (g.lost > CAT.give) { g.st = 'lost'; g.t = 1.3; g.m = 0; g.go = null; note(G, 'lost', { i: g.i, x: g.x, y: g.y }); return; }
+    if (free && d < CAT.grab + (fat || big ? 8 : 0) && clear(G.L.walls, g, P)) { catchUp(G, g); return; } if (g.lost > CAT.give) { g.st = 'lost'; g.t = 1.3; g.m = 0; g.go = null; note(G, 'lost', { i: g.i, x: g.x, y: g.y }); return; }
     if (g.see && clear(G.L.fat, g, P)) { g.go = null; const a = Math.atan2(P.y - g.y, P.x - g.x), s = run * dt; turnTo(g, a, 9 * dt); if (Math.abs(angTo(g.a, a)) < 0.9) { const q = Math.min(s, d); g.x += (P.x - g.x) / d * q; g.y += (P.y - g.y) / d * q; g.mv = true; g.walk += q; } } else if (goTo(G, g, g.last.x, g.last.y, run, dt, 0.25)) g.a += Math.sin(g.lost * 5) * 2.6 * dt;
   } else if (g.st === 'sniff') {
     g.m = Math.max(0, g.m - dt * 0.6); if (P.hide < 0 && g.see) { g.st = 'chase'; g.t = 0; g.m = 1; g.go = null; return; } if (goTo(G, g, g.sx, g.sy, CAT.hurry, dt, 0.6)) { turnTo(g, -Math.PI / 2, 6 * dt); g.t -= dt; if (g.t <= 0) { note(G, 'lost', { i: g.i, x: g.x, y: g.y }); g.st = 'lost'; g.t = 0.6; g.m = 0; } }
